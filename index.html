@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fábula Digital — Em breve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-deep:#5E4FE0;
+    --purple-mid:#7B6EF0;
+    --ink:#332C55;
+    --ink-soft:#665F87;
+    --paper:#F6F4FF;
+    --blob-blue:#A9E0FB;
+    --blob-lilac:#CBBBFF;
+    --blob-pink:#FFC3E4;
+    --blob-mint:#BFF5DE;
+    --blob-peach:#FFE1B0;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:var(--paper);
+    font-family:'Nunito Sans', sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  .aurora{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:0;
+    overflow:hidden;
+  }
+  .aurora span{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:0.65;
+    will-change:transform;
+  }
+  .aurora span:nth-child(1){ width:38vw; height:38vw; top:-10%; left:-8%; background:var(--blob-blue); animation:drift1 26s ease-in-out infinite alternate; }
+  .aurora span:nth-child(2){ width:30vw; height:30vw; top:5%; right:-10%; background:var(--blob-pink); animation:drift2 22s ease-in-out infinite alternate; }
+  .aurora span:nth-child(3){ width:34vw; height:34vw; bottom:-14%; left:8%; background:var(--blob-lilac); animation:drift3 30s ease-in-out infinite alternate; }
+  .aurora span:nth-child(4){ width:26vw; height:26vw; bottom:-6%; right:6%; background:var(--blob-mint); animation:drift1 24s ease-in-out infinite alternate-reverse; }
+  .aurora span:nth-child(5){ width:20vw; height:20vw; top:38%; left:42%; background:var(--blob-peach); opacity:0.45; animation:drift2 28s ease-in-out infinite alternate; }
+
+  @keyframes drift1{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(4%,6%) scale(1.08); } }
+  @keyframes drift2{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(-5%,4%) scale(1.06); } }
+  @keyframes drift3{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(3%,-5%) scale(1.05); } }
+
+  @media (prefers-reduced-motion: reduce){
+    .aurora span{ animation:none !important; }
+  }
+
+  main{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:8vh 24px 6vh;
+  }
+
+  .logo{
+    width:84px;
+    height:84px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 10px 30px rgba(94,79,224,0.25);
+    padding:6px;
+    margin-bottom:28px;
+  }
+  .logo img{ width:100%; height:100%; display:block; border-radius:50%; }
+
+  h1{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:clamp(2.1rem, 6vw, 3.4rem);
+    line-height:1.08;
+    margin:0 0 18px;
+    color:var(--purple-deep);
+    max-width:14ch;
+  }
+
+  p.lead{
+    font-size:1.08rem;
+    line-height:1.55;
+    color:var(--ink);
+    max-width:38ch;
+    margin:0 auto;
+  }
+
+  p.lead-en{
+    font-size:0.92rem;
+    line-height:1.5;
+    color:var(--ink-soft);
+    max-width:40ch;
+    margin:10px auto 0;
+    font-style:italic;
+  }
+
+  .actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin:34px 0 14px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 30px;
+    border-radius:999px;
+    font-family:'Nunito Sans', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    text-decoration:none;
+    color:#fff;
+    background:linear-gradient(135deg, var(--purple-mid), var(--purple-deep));
+    box-shadow:0 8px 20px rgba(94,79,224,0.32);
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(94,79,224,0.4); }
+  .btn:focus-visible{ outline:3px solid var(--purple-deep); outline-offset:3px; }
+  .btn.secondary{
+    background:#fff;
+    color:var(--purple-deep);
+    border:2px solid var(--purple-mid);
+    box-shadow:0 6px 16px rgba(94,79,224,0.16);
+  }
+
+  .socials{
+    display:flex;
+    gap:14px;
+    margin-top:38px;
+  }
+  .socials a{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:var(--purple-mid);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    text-decoration:none;
+    transition:transform 0.18s ease, background 0.18s ease;
+  }
+  .socials a:hover{ transform:translateY(-3px); background:var(--purple-deep); }
+  .socials a:focus-visible{ outline:3px solid var(--purple-deep); outline-offset:3px; }
+  .socials svg{ width:20px; height:20px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+  @media (max-width:480px){
+    .actions{ flex-direction:column; width:100%; max-width:280px; }
+    .btn{ width:100%; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<main>
+  <div class="logo">
+    <img src="logo.svg" alt="Fábula Digital">
+  </div>
+
+  <h1>Em breve, uma nova fábula</h1>
+
+  <p class="lead">Estamos preparando novidades por aqui. Enquanto isso, fale com a gente ou dê uma olhada no nosso catálogo.</p>
+  <p class="lead-en">New things are on the way — feel free to reach out or check our catalog in the meantime.</p>
+
+  <div class="actions">
+    <a class="btn" href="https://wa.me/5521997787956" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn secondary" href="https://wa.me/c/5521997787956" target="_blank" rel="noopener">Catálogo</a>
+  </div>
+
+  <nav class="socials" aria-label="Redes sociais">
+    <a href="mailto:contato@fabuladigital.com.br" aria-label="E-mail">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+    </a>
+    <a href="https://www.instagram.com/fabuladigitall/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="0.9" fill="#fff" stroke="none"/></svg>
+    </a>
+    <a href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Pinterest">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 18c1-3 1.6-6 2.2-8.6.5-2 3.4-1.7 3.2.4-.2 2.1-1.2 4.6-3 4.6-1 0-1.5-.7-1.3-1.7"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@fabuladigital" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M14 4v9.6a3 3 0 1 1-2.4-2.94"/><path d="M14 4c.5 2.3 2.1 3.7 4.3 3.9"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@fabuladigital" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="#fff" stroke="none"/></svg>
+    </a>
+  </nav>
+</main>
+
+</body>
+</html>
