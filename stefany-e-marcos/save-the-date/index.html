@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Save the date</title>
+  <!-- Prévia do link no WhatsApp/Instagram (edite aqui; robôs de prévia não leem o painel) -->
+  <meta property="og:title" content="Save the date · Stefany & Marcos Jr" />
+  <meta property="og:description" content="14.02.2027 · Nova Iguaçu | RJ" />
+  <meta property="og:image" content="midia/capa-compartilhamento.jpg" />
+  <meta name="theme-color" content="#f5e3e2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/convite.css" />
+</head>
+<body>
+  <div class="fundo-desktop" id="fundoDesktop"></div>
+
+  <div class="abertura fechada" id="abertura" role="button" aria-label="Abrir convite">
+    <img id="abLogo" alt="" hidden />
+    <h1 id="abTitulo"></h1>
+    <p id="abSub"></p>
+  </div>
+
+  <main class="palco" id="palco">
+    <div class="fatias" id="fatias"></div>
+    <div class="regua" id="regua"></div>
+  </main>
+
+  <button class="musica" id="btnMusica" hidden aria-label="Música">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="ondas"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></svg>
+  </button>
+  <audio id="audio" loop preload="none"></audio>
+
+  <div class="etiqueta-y" id="etiquetaY"></div>
+
+  <script src="conteudo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/convite.js"></script>
+</body>
+</html>
