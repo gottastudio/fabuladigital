@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Fábula Digital</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      min-height: 100%;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    img {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+    img.carregada { opacity: 1; }
+  </style>
+</head>
+<body>
+  <img id="arte" alt="">
+
+  <script>
+    // Uso: arte.html?a=Presentes.png  (a imagem precisa estar na pasta /artes)
+    var nome = new URLSearchParams(location.search).get('a') || '';
+    // Aceita só nomes de arquivo simples de imagem (segurança)
+    if (/^[\w\-. ]+\.(png|jpe?g|webp|gif)$/i.test(nome)) {
+      var img = document.getElementById('arte');
+      img.onload = function () { img.classList.add('carregada'); };
+      img.src = 'artes/' + encodeURIComponent(nome);
+      img.alt = nome.replace(/\.[^.]+$/, '');
+    }
+  </script>
+</body>
+</html>
