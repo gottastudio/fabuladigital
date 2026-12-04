@@ -20,7 +20,7 @@ window.CONTEUDO = {
     "subtitulo": "Toque para abrir",
     "corFundo": "#f5e3e2",
     "corTexto": "#a87b05",
-    "imagem": "monograma.png",
+    "imagem": "monograma.svg",
     "imagemTipo": "logo"
   },
   "fontes": [
