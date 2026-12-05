@@ -44,7 +44,9 @@
 
   <div class="etiqueta-y" id="etiquetaY"></div>
 
-  <script src="conteudo.js"></script>
+  <!-- conteudo.js sempre na versão mais recente (evita o celular mostrar link/texto antigo guardado em cache) -->
+  <script>document.write('<script src="conteudo.js?v=' + Date.now() + '"><\/script>');</script>
+  <noscript><p>Ative o JavaScript para ver o convite.</p></noscript>
   <script src="js/comum.js"></script>
   <script src="js/convite.js"></script>
 </body>
