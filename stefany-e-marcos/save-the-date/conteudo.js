@@ -66,7 +66,7 @@ window.CONTEUDO = {
       "id": "area-rsvp",
       "tipo": "area",
       "rotulo": "Confirme sua presença",
-      "url": "http://bit.ly/4jhG8Gv",
+      "url": "https://w.app/f03m14",
       "x": 357,
       "y": 2092,
       "largura": 290,
