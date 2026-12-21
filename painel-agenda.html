@@ -149,13 +149,19 @@
       <h2 style="margin-top:28px;">Projetos reservados</h2>
       <div id="resLista"></div>
     </div>
+
+    <div class="card">
+      <h2>Respostas de aprovação de artes</h2>
+      <p class="hint" style="margin-bottom:6px;">As 30 respostas mais recentes das clientes nas páginas de aprovação.</p>
+      <div id="apLista"></div>
+    </div>
   </div>
 </main>
 
 <script type="module">
   import { auth, db } from './assets/firebase-config.js';
   import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import { collection, onSnapshot, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import { collection, onSnapshot, doc, getDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
   import { CONFIG, chave, formatarChave, formatarCurta, dataDeChave, statusProjeto, limiteDoDia, pacotePorId, ehUtil } from './assets/agenda.js';
   import { reservarProjeto, cancelarReservaProjeto, salvarDia, aplicarLimiteEmLote, bloquearDias } from './assets/agenda-admin.js';
   import { criarCalendario } from './assets/calendario.js';
@@ -206,6 +212,9 @@
       const d = {}; snap.forEach(x => { d[x.id] = x.data(); });
       agenda = d; desenhar(); previa();
     }, (e) => { console.error(e); aviso('Não consegui carregar a agenda (' + (e.code || 'erro') + ').', 'erro'); }));
+    paradores.push(onSnapshot(query(collection(db, 'aprovacoes'), orderBy('criadoEm', 'desc'), limit(30)), (snap) => {
+      listarAprovacoes(snap.docs.map(d => d.data()));
+    }, (e) => { console.error(e); $('apLista').innerHTML = '<p class="hint">Não consegui carregar as respostas (' + esc(e.code || 'erro') + ').</p>'; }));
     paradores.push(onSnapshot(collection(db, 'reservasProjetos'), (snap) => {
       reservas = snap.docs.map(d => ({ id: d.id, r: d.data() })); listar();
     }, (e) => console.error(e)));
@@ -299,6 +308,16 @@
     }catch(e){ aviso(e.message || 'Não consegui reservar.', 'erro'); }
     b.disabled = false;
   });
+  function listarAprovacoes(lista){
+    const quando = (t) => { try{ return (t && t.toDate ? t.toDate() : new Date(t)).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }); }catch(e){ return ''; } };
+    $('apLista').innerHTML = lista.length ? lista.map(a => `
+      <div class="res" style="align-items:flex-start;flex-direction:column;gap:6px;">
+        <div><strong>${esc(a.projeto)}</strong> · ${esc(a.cliente)}
+          <span class="tag" style="background:${a.resultado === 'Tudo aprovado' ? '#C2F9DC' : '#FFE7B8'}">${esc(a.resultado)}</span>
+          <span class="hint"> ${a.rodada ? esc(a.rodada) + 'ª rodada · ' : ''}${esc(quando(a.criadoEm))}</span></div>
+        <div style="font-size:.84rem;">${(a.itens || []).map(i => `<div>${i.status === 'aprovado' ? '✓' : '✎'} <strong>${esc(i.titulo)}</strong>${i.comentario ? ': ' + esc(i.comentario) : ''}</div>`).join('')}</div>
+      </div>`).join('') : '<p class="hint">Nenhuma resposta ainda.</p>';
+  }
   function listar(){
     const at = reservas.filter(({ r }) => r.status === 'ativo').sort((a, b) => String(a.r.entrega).localeCompare(String(b.r.entrega)));
     $('resLista').innerHTML = at.length ? at.map(({ id, r }) => `

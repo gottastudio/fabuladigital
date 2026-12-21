@@ -93,11 +93,11 @@
   .adjust-panel label{ display:block; font-size:0.78rem; font-weight:700; color:#9A6A15; margin-bottom:8px;}
   .adjust-panel textarea{ width:100%; min-height:110px; padding:13px 15px; border-radius:14px; border:1.5px solid #F5D9A8;
     font-family:'Quicksand'; font-size:0.9rem; color:var(--ink); background:var(--white); resize:vertical;}
+  .audio-row[hidden]{ display:none; }
   .audio-row{ display:flex; align-items:center; gap:12px; margin-top:16px; flex-wrap:wrap;}
   .btn-rec{ background:var(--white); border:2px solid var(--warn); color:#9A6A15; padding:10px 20px; border-radius:22px; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:'Quicksand';}
   .btn-rec.recording{ background:#E85D5D; border-color:#E85D5D; color:#fff;}
   .rec-time{ font-size:0.82rem; font-weight:700; color:#E85D5D;}
-  .audio-row audio{ height:38px;}
   .send-row{ margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
   .hint{ font-size:0.76rem; color:#A8996C;}
 
@@ -181,7 +181,6 @@
     .adjust-panel{ padding:18px 16px;}
     .adjust-panel textarea{ min-height:130px; font-size:1rem;} /* 1rem evita zoom automático no iPhone */
     .audio-row{ gap:10px;}
-    .audio-row audio{ width:100%;}
     .btn-rec{ width:100%; padding:14px;}
     .send-row{ flex-direction:column;}
     .send-row .btn, .send-row .btn-undo{ width:100%;}
@@ -230,7 +229,7 @@
       <li><strong>Diga também o que você gostou:</strong> assim sabemos o que manter.</li>
       <li><strong>Use referências:</strong> um exemplo ou uma cor que você viu e amou vale mais que mil palavras.</li>
       <li><strong>Confira com atenção:</strong> nomes, idades, datas, horários e endereços. É a parte mais importante de revisar.</li>
-      <li><strong>Prefere falar?</strong> Grave um áudio explicando item por item, com calma. A fala é transcrita para a caixa de texto.</li>
+      <li><strong>Prefere falar?</strong> Toque em "Falar em vez de escrever" e explique com calma. Sua fala vira texto na caixa e você pode corrigir antes de enviar.</li>
     </ul>
   </div>
 </div>
@@ -284,7 +283,6 @@ const PROJETO = {
   prazoResposta: "Retorno esperado até [EDITAR: data]",
   rodada: 1,                                     // rodada atual: 1, 2, 3...
   rodadasTotal: 3,                               // total de rodadas incluídas (apague a linha para mostrar só "1ª rodada")
-  whatsapp: window.FABULA.WHATSAPP,              // número da Fábula (assets/config-formularios.js)
 
   itens: [
     {
@@ -325,7 +323,8 @@ const PROJETO = {
 };
 
 /* Respostas e controle de gravação (não mexer) */
-const respostas = {};   // { itemId: {status, comentario, audioURL} }
+const TemVoz = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+const respostas = {};   // { itemId: {status, comentario} }
 const gravadores = {};
 
 /* ---------- monta a página a partir dos dados ---------- */
@@ -382,18 +381,16 @@ document.getElementById('itemsWrap').innerHTML = PROJETO.itens.map(it => `
     <div class="adjust-panel" id="panel-${it.id}">
       <label>O que você gostaria de ajustar?</label>
       <textarea id="txt-${it.id}" placeholder="Descreva aqui o que precisa mudar..."></textarea>
-      <div class="audio-row">
-        <button class="btn-rec" id="rec-${it.id}" onclick="toggleGravacao('${it.id}')">🎤 Gravar áudio</button>
+      <div class="audio-row" id="voz-${it.id}" ${TemVoz ? '' : 'hidden'}>
+        <button class="btn-rec" id="rec-${it.id}" onclick="toggleGravacao('${it.id}')">🎤 Falar em vez de escrever</button>
         <span class="rec-time" id="rectime-${it.id}"></span>
-        <audio id="audio-${it.id}" controls style="display:none;"></audio>
-        <button class="btn-undo" id="delaudio-${it.id}" style="display:none;" onclick="apagarAudio('${it.id}')">Apagar áudio</button>
       </div>
-      <p class="hint transc" id="transc-${it.id}" style="display:none;">✍️ Transcrevendo sua fala para a caixa acima — você pode corrigir o texto depois de parar.</p>
+      <p class="hint transc" id="transc-${it.id}" style="display:none;">✍️ Estamos transformando sua fala em texto na caixa acima. Toque em "Parar" quando terminar e corrija o que precisar.</p>
       <div class="send-row">
         <button class="btn btn-adj" onclick="enviarAjuste('${it.id}')">Enviar pedido de ajuste</button>
         <button class="btn-undo" onclick="fecharAjustes('${it.id}')">Cancelar</button>
       </div>
-      <p class="hint" style="margin-top:12px;">Prefere explicar falando? Grave um áudio — às vezes é mais fácil que escrever.</p>
+      <p class="hint" style="margin-top:12px;">Prefere explicar falando? Toque no microfone e fale: o que você disser vira texto na caixa.</p>
     </div>
   </div>`).join('');
 
@@ -433,7 +430,7 @@ function irPara(id, i){
 
 /* ---------- aprovar / ajustes ---------- */
 function aprovar(id, silencioso){
-  respostas[id] = { status:'aprovado', comentario:'', audio:null, quando:new Date().toISOString() };
+  respostas[id] = { status:'aprovado', comentario:'', quando:new Date().toISOString() };
   const item = document.getElementById('item-'+id);
   item.classList.add('approved'); item.classList.remove('revision');
   const st = document.getElementById('status-'+id);
@@ -459,8 +456,7 @@ function marcarAjustes(id, comentario){
 }
 function enviarAjuste(id){
   const txt = document.getElementById('txt-'+id).value.trim();
-  const temAudio = respostas[id] && respostas[id].audioURL;
-  if(!txt && !temAudio){ toast('Escreva ou grave o que precisa ajustar'); return; }
+  if(!txt){ toast('Escreva o que precisa ajustar'); return; }
   respostas[id] = Object.assign({}, respostas[id], {
     status:'ajustes', comentario:txt, quando:new Date().toISOString()
   });
@@ -482,79 +478,48 @@ function desfazer(id){
   atualizarProgresso();
 }
 
-/* ---------- gravação de áudio ---------- */
-/* A transcrição usa o reconhecimento de voz do próprio navegador
-   (Web Speech API). Funciona em Chrome, Edge, Safari (macOS 14.1+ /
-   iOS 14.5+) e Samsung Internet. No Firefox não roda — nesse caso a
-   gravação continua funcionando normalmente, só não transcreve. */
-const TemTranscricao = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
-
-async function toggleGravacao(id){
+/* ---------- falar em vez de escrever ---------- */
+/* Usa o reconhecimento de voz do próprio navegador (Chrome, Edge, Safari e
+   Samsung Internet). A fala vira texto na caixa; nenhum áudio é guardado.
+   Onde o navegador não suporta (ex.: Firefox), o botão some e a pessoa escreve. */
+function toggleGravacao(id){
   const btn = document.getElementById('rec-'+id);
-  if(gravadores[id] && gravadores[id].rec.state === 'recording'){
-    gravadores[id].rec.stop();
-    clearInterval(gravadores[id].timer);
-    if(gravadores[id].sr){ try{ gravadores[id].sr.stop(); }catch(e){} }
-    btn.classList.remove('recording'); btn.textContent = '🎤 Gravar novamente';
-    document.getElementById('rectime-'+id).textContent = '';
+  const g = gravadores[id];
+  if(g){
+    try{ g.sr.stop(); }catch(e){}
     return;
   }
-  try{
-    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
-    const rec = new MediaRecorder(stream);
-    const chunks = [];
-    rec.ondataavailable = e => chunks.push(e.data);
-    rec.onstop = () => {
-      const blob = new Blob(chunks, { type:'audio/webm' });
-      const url = URL.createObjectURL(blob);
-      const player = document.getElementById('audio-'+id);
-      player.src = url; player.style.display = 'block';
-      document.getElementById('delaudio-'+id).style.display = 'inline-block';
-      respostas[id] = Object.assign({}, respostas[id], { audioBlob:blob, audioURL:url });
-      stream.getTracks().forEach(t => t.stop());
-    };
-    rec.start();
-
-    // --- transcrição ao vivo, escrevendo direto na caixa de texto ---
-    let sr = null;
-    if(TemTranscricao){
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      sr = new SR();
-      sr.lang = 'pt-BR';
-      sr.continuous = true;
-      sr.interimResults = true;
-      const campo = document.getElementById('txt-'+id);
-      const textoBase = campo.value ? campo.value.trim() + ' ' : '';
-      sr.onresult = e => {
-        let finalTxt = '', parcial = '';
-        for(let i = 0; i < e.results.length; i++){
-          if(e.results[i].isFinal) finalTxt += e.results[i][0].transcript;
-          else parcial += e.results[i][0].transcript;
-        }
-        campo.value = textoBase + finalTxt + parcial;
-      };
-      sr.onerror = () => {};
-      try{ sr.start(); document.getElementById('transc-'+id).style.display = 'block'; }catch(e){}
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ toast('Seu navegador não permite falar para escrever'); return; }
+  const sr = new SR();
+  sr.lang = 'pt-BR'; sr.continuous = true; sr.interimResults = true;
+  const campo = document.getElementById('txt-'+id);
+  const textoBase = campo.value ? campo.value.trim() + ' ' : '';
+  sr.onresult = e => {
+    let finalTxt = '', parcial = '';
+    for(let i = 0; i < e.results.length; i++){
+      if(e.results[i].isFinal) finalTxt += e.results[i][0].transcript;
+      else parcial += e.results[i][0].transcript;
     }
-
-    let seg = 0;
-    const timer = setInterval(()=>{
-      seg++;
-      document.getElementById('rectime-'+id).textContent =
-        `● ${String(Math.floor(seg/60)).padStart(2,'0')}:${String(seg%60).padStart(2,'0')}`;
-    },1000);
-    gravadores[id] = { rec, timer, sr };
-    btn.classList.add('recording'); btn.textContent = '⏹ Parar gravação';
-  }catch(err){
-    toast('Não conseguimos acessar o microfone');
-  }
-}
-function apagarAudio(id){
-  const player = document.getElementById('audio-'+id);
-  player.src = ''; player.style.display = 'none';
-  document.getElementById('delaudio-'+id).style.display = 'none';
-  document.getElementById('rec-'+id).textContent = '🎤 Gravar áudio';
-  if(respostas[id]){ delete respostas[id].audioBlob; delete respostas[id].audioURL; }
+    campo.value = textoBase + finalTxt + parcial;
+  };
+  let seg = 0;
+  const timer = setInterval(() => {
+    seg++;
+    document.getElementById('rectime-'+id).textContent = `● ${String(Math.floor(seg/60)).padStart(2,'0')}:${String(seg%60).padStart(2,'0')}`;
+  }, 1000);
+  const fim = () => {
+    clearInterval(timer); delete gravadores[id];
+    btn.classList.remove('recording'); btn.textContent = '🎤 Falar em vez de escrever';
+    document.getElementById('rectime-'+id).textContent = '';
+    document.getElementById('transc-'+id).style.display = 'none';
+  };
+  sr.onend = fim;
+  sr.onerror = (e) => { if(e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Não conseguimos acessar o microfone'); };
+  try{ sr.start(); }catch(e){ toast('Não conseguimos iniciar o microfone'); return; }
+  gravadores[id] = { sr };
+  btn.classList.add('recording'); btn.textContent = '⏹ Parar';
+  document.getElementById('transc-'+id).style.display = 'block';
 }
 
 /* ---------- progresso ---------- */
@@ -594,45 +559,55 @@ function salvarResposta(id){
 }
 
 /* ---------- envio final ---------- */
-let jaEnviou = false;
-function enviarFinal(){
+let jaEnviou = false, enviando = false;
+async function enviarFinal(){
+  if(enviando) return;
   const agora = new Date().toLocaleString('pt-BR');
-  const linhas = [];
-  let msg = `*Aprovação de artes: ${PROJETO.nome}*\nCliente: ${PROJETO.cliente}\nRodada: ${PROJETO.rodada}${PROJETO.rodadasTotal ? ' de ' + PROJETO.rodadasTotal : ''}\nData: ${agora}\n\n`;
-  PROJETO.itens.forEach(it => {
-    const r = respostas[it.id];
-    if(!r) return;
-    const resumo = r.status === 'aprovado' ? 'APROVADO' : 'AJUSTES' + (r.comentario ? ': ' + r.comentario : '') + (r.audioURL ? ' (+ áudio)' : '');
-    linhas.push([it.titulo, resumo]);
-    msg += (r.status === 'aprovado' ? '✓ ' : '✎ ') + it.titulo + ': ' + resumo + '\n';
-  });
-  const temAudio = Object.values(respostas).some(r => r.audioURL);
-  if(temAudio) msg += '\n(Gravei áudio(s): vou enviar em seguida por aqui.)';
+  const btn = document.getElementById('finalBtn');
+  const todasAprovadas = Object.values(respostas).every(r => r.status === 'aprovado');
 
   if(PROJETO.demo){
     toast('Modo exemplo: nada foi enviado');
-    document.getElementById('afterSend').innerHTML = '';
+    document.getElementById('afterSend').textContent = 'Na página real, aqui a cliente vê a confirmação de que as respostas foram enviadas.';
     return;
   }
-  document.getElementById('signedInfo').textContent = 'Registrado em ' + agora + ' por ' + PROJETO.cliente;
-  const btn = document.getElementById('finalBtn'); btn.textContent = 'Enviar de novo'; btn.classList.add('enviado');
-  // 1) grava na planilha da Fábula (sem travar a tela se falhar)
-  try{
-    const campos = [['Projeto', PROJETO.nome], ['Cliente', PROJETO.cliente], ['Rodada', PROJETO.rodada + 'ª' + (PROJETO.rodadasTotal ? ' de ' + PROJETO.rodadasTotal : '')],
-      ['Resultado', Object.values(respostas).every(r => r.status === 'aprovado') ? 'Tudo aprovado' : 'Pedidos de ajuste']]
-      .concat(linhas);
-    if(typeof fabulaEnviar === 'function') fabulaEnviar('aprovacao', campos).catch(()=>{});
-  }catch(e){}
-  // 2) abre o WhatsApp com o resumo pronto
-  window.open('https://wa.me/' + PROJETO.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
-  jaEnviou = true;
+  enviando = true; btn.disabled = true; btn.textContent = 'Enviando...';
 
-  // 3) se há áudio, deixa baixar para mandar no WhatsApp
-  const audios = PROJETO.itens.filter(it => respostas[it.id] && respostas[it.id].audioURL);
-  document.getElementById('afterSend').innerHTML =
-    'Suas respostas foram registradas. Se o WhatsApp não abriu, <a href="https://wa.me/' + esc(PROJETO.whatsapp) + '" target="_blank" rel="noopener">clique aqui</a>.' +
-    (audios.length ? '<div style="margin-top:10px;">Você gravou áudio: baixe e envie no WhatsApp junto com a mensagem:<br>' +
-      audios.map(it => '<a class="btn-dl" style="color:#fff" download="audio-' + esc(it.id) + '.webm" href="' + respostas[it.id].audioURL + '">' + esc(it.titulo) + '</a>').join('') + '</div>' : '');
+  const itens = PROJETO.itens.filter(it => respostas[it.id]).map(it => ({
+    id: it.id, titulo: it.titulo, status: respostas[it.id].status, comentario: String(respostas[it.id].comentario || '').slice(0, 2000)
+  }));
+  const dados = {
+    projeto: String(PROJETO.nome).slice(0, 160), pagina: location.pathname.slice(0, 200), cliente: String(PROJETO.cliente).slice(0, 160),
+    rodada: Number(PROJETO.rodada) || 1,
+    resultado: todasAprovadas ? 'Tudo aprovado' : 'Pedidos de ajuste',
+    itens
+  };
+  if(PROJETO.rodadasTotal) dados.rodadasTotal = Number(PROJETO.rodadasTotal);
+
+  // 1) Firebase (painel) e 2) planilha (aba "Aprovações" + e-mail de aviso), ao mesmo tempo
+  const campos = [['Projeto', PROJETO.nome], ['Cliente', PROJETO.cliente],
+    ['Rodada', PROJETO.rodada + 'ª' + (PROJETO.rodadasTotal ? ' de ' + PROJETO.rodadasTotal : '')], ['Resultado', dados.resultado]]
+    .concat(itens.map(i => [i.titulo, i.status === 'aprovado' ? 'APROVADO' : 'AJUSTES: ' + i.comentario]));
+  const comTempo = (p) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('tempo')), 12000))]);
+  const fb = (typeof window.fabulaSalvarFirebase === 'function') ? comTempo(window.fabulaSalvarFirebase(dados)) : Promise.reject(new Error('sem-firebase'));
+  const pl = (typeof fabulaEnviar === 'function') ? comTempo(fabulaEnviar('aprovacao', campos)) : Promise.reject(new Error('sem-planilha'));
+  const [rFb, rPl] = await Promise.allSettled([fb, pl]);
+  if(rFb.status === 'rejected') console.warn('Firebase:', rFb.reason && (rFb.reason.code || rFb.reason.message));
+
+  enviando = false;
+  if(rFb.status === 'rejected' && rPl.status === 'rejected'){
+    btn.disabled = false; btn.textContent = 'Tentar enviar de novo';
+    document.getElementById('afterSend').textContent = 'Não conseguimos enviar agora. Confira sua internet e tente de novo. Suas respostas continuam salvas nesta página.';
+    toast('Não foi possível enviar');
+    return;
+  }
+  jaEnviou = true;
+  btn.disabled = false; btn.textContent = 'Enviar de novo'; btn.classList.add('enviado');
+  document.getElementById('summaryTxt').textContent = 'Recebemos suas respostas. Obrigada!';
+  document.getElementById('signedInfo').textContent = 'Registrado em ' + agora + ' por ' + PROJETO.cliente;
+  document.getElementById('afterSend').textContent = todasAprovadas
+    ? 'A equipe da Fábula já foi avisada e seguimos para a próxima etapa.'
+    : 'A equipe da Fábula já foi avisada dos ajustes e vai preparar a próxima versão. Se quiser mudar algo, altere acima e clique em "Enviar de novo".';
   toast('Respostas enviadas!');
 }
 
@@ -663,6 +638,13 @@ window.addEventListener('beforeunload', e => {
   atualizarProgresso();
 })();
 
+</script>
+
+<script type="module">
+  /* Guarda a resposta no Firebase (o painel lê daqui). */
+  import { db } from '../assets/firebase-config.js';
+  import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  window.fabulaSalvarFirebase = (dados) => addDoc(collection(db, 'aprovacoes'), Object.assign({}, dados, { criadoEm: serverTimestamp() }));
 </script>
 
 </body>
