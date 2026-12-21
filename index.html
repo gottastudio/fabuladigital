@@ -3,235 +3,732 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fábula Digital — Em breve</title>
-<meta name="description" content="Fábula: design para eventos. Identidade visual, convites e papelaria personalizada para festas.">
+<title>Fábula Digital ✶ Branding Party</title>
+<meta name="description" content="Identidade visual, convites e papelaria personalizada para festas. Conheça a Fábula Digital e peça seu orçamento.">
 <link rel="canonical" href="https://fabuladigital.com.br/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#7D79D8">
-
-<!-- Prévia do link (WhatsApp, Instagram, Pinterest, Google) -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Fábula Digital">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Fábula">
 <meta property="og:title" content="Fábula · design para eventos">
-<meta property="og:description" content="Identidade visual, convites e papelaria personalizada para festas.">
+<meta property="og:description" content="Identidade visual, convites e papelaria personalizada para festas. Conheça a Fábula Digital e peça seu orçamento.">
 <meta property="og:url" content="https://fabuladigital.com.br/">
 <meta property="og:image" content="https://fabuladigital.com.br/midia/capa-compartilhamento.jpg">
-<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fábula, design para eventos">
+<meta property="og:image:alt" content="Fábula Digital — design para eventos">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fábula · design para eventos">
-<meta name="twitter:description" content="Identidade visual, convites e papelaria personalizada para festas.">
+<meta name="twitter:description" content="Identidade visual, convites e papelaria personalizada para festas. Conheça a Fábula Digital e peça seu orçamento.">
 <meta name="twitter:image" content="https://fabuladigital.com.br/midia/capa-compartilhamento.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* =====================================================================
+     FONTE DE TÍTULO — Guyot Headline (Black/Bold)
+     Guyot Headline é uma fonte comercial (não está no Google Fonts). Se
+     vocês já tiverem a licença e os arquivos da fonte, é só soltar os
+     arquivos em /assets/fonts/ e descomentar o bloco abaixo — o site
+     passa a usá-la automaticamente em todos os títulos grandes.
+     Enquanto isso não acontece, o fallback é Playfair Display Black,
+     que tem a mesma personalidade (serifada, forte, editorial) pra não
+     deixar a página sem título "vestida".
+     ===================================================================== */
+  /*
+  @font-face{
+    font-family:'Guyot Headline';
+    src:url('assets/fonts/GuyotHeadline-Black.woff2') format('woff2');
+    font-weight:900; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Guyot Headline';
+    src:url('assets/fonts/GuyotHeadline-Bold.woff2') format('woff2');
+    font-weight:700; font-style:normal; font-display:swap;
+  }
+  */
+
   :root{
-    --purple-deep:#5E4FE0;
-    --purple-mid:#7B6EF0;
-    --ink:#332C55;
-    --ink-soft:#665F87;
-    --paper:#F6F4FF;
-    --blob-blue:#A9E0FB;
-    --blob-lilac:#CBBBFF;
-    --blob-pink:#FFC3E4;
-    --blob-mint:#BFF5DE;
-    --blob-peach:#FFE1B0;
+    --purple:#7D79D8;
+    --purple-deep:#5F58C4;
+    --blue:#B3DBFF;
+    --lavender:#BDB7FF;
+    --pink:#F1B3FF;
+    --mint:#C2F9DC;
+    --ink:#3B2E73;
+    --bg-tint:#F6F4FE;
+    --white:#FFFFFF;
+    --placeholder-border:#C9BEEF;
+    --section-gap:90px; /* espaçamento padrão entre TODAS as seções da página */
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:'Quicksand', sans-serif; color:var(--ink); background:var(--white); line-height:1.55; }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+
+  .font-display{ font-family:'Guyot Headline','Playfair Display', Georgia, serif; font-weight:900; }
+
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 6%; }
+
+  /* ===== placeholders de foto ===== */
+  .photo-slot{
+    width:100%; height:100%; min-height:220px; border-radius:22px;
+    border:2px dashed rgba(59,46,115,.28);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:18px; font-size:0.8rem; font-weight:600; color:var(--ink); opacity:.75;
   }
 
-  *{ box-sizing:border-box; }
-
-  html,body{
-    margin:0;
-    padding:0;
-    height:100%;
-    background:var(--paper);
-    font-family:'Nunito Sans', sans-serif;
-    color:var(--ink);
-    overflow-x:hidden;
-    position:relative;
-  }
-
-  .aurora{
-    position:absolute;
-    top:0;
-    left:0;
-    right:0;
-    bottom:0;
-    z-index:0;
-    overflow:hidden;
-  }
-  .aurora span{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(70px);
-    opacity:0.65;
-    will-change:transform;
-  }
-  .aurora span:nth-child(1){ width:38vw; height:38vw; top:-10%; left:-8%; background:var(--blob-blue); animation:drift1 26s ease-in-out infinite alternate; }
-  .aurora span:nth-child(2){ width:30vw; height:30vw; top:5%; right:-10%; background:var(--blob-pink); animation:drift2 22s ease-in-out infinite alternate; }
-  .aurora span:nth-child(3){ width:34vw; height:34vw; bottom:-14%; left:8%; background:var(--blob-lilac); animation:drift3 30s ease-in-out infinite alternate; }
-  .aurora span:nth-child(4){ width:26vw; height:26vw; bottom:-6%; right:6%; background:var(--blob-mint); animation:drift1 24s ease-in-out infinite alternate-reverse; }
-  .aurora span:nth-child(5){ width:20vw; height:20vw; top:38%; left:42%; background:var(--blob-peach); opacity:0.45; animation:drift2 28s ease-in-out infinite alternate; }
-
-  @keyframes drift1{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(4%,6%) scale(1.08); } }
-  @keyframes drift2{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(-5%,4%) scale(1.06); } }
-  @keyframes drift3{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(3%,-5%) scale(1.05); } }
-
+  /* =====================================================================
+     ANIMAÇÕES AO ROLAR A PÁGINA — leves de propósito: só opacidade +
+     um pequeno deslocamento, sem biblioteca nenhuma. Usa
+     IntersectionObserver (nativo do navegador), então não pesa no
+     carregamento nem trava o scroll. Quem prefere menos animação
+     (configuração de acessibilidade do sistema) não vê movimento algum.
+     ===================================================================== */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .reveal-d1{ transition-delay:.12s; }
+  .reveal-d2{ transition-delay:.24s; }
+  .reveal-d3{ transition-delay:.36s; }
+  .reveal-d4{ transition-delay:.48s; }
   @media (prefers-reduced-motion: reduce){
-    .aurora span{ animation:none !important; }
+    .reveal{ opacity:1; transform:none; transition:none; }
   }
 
-  main{
-    position:relative;
-    z-index:1;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:8vh 24px 6vh;
-  }
+  /* leve interação de hover nos quadros/fotos — já funciona bem quando
+     as fotos reais entrarem no lugar dos placeholders */
+  .cell, .bento-cta, .pin-grid .photo-slot{ transition:transform .35s ease, box-shadow .35s ease; }
+  .cell:hover, .pin-grid .photo-slot:hover{ transform:translateY(-6px); box-shadow:0 14px 30px rgba(59,46,115,.18); }
+  .bento-cta:hover{ box-shadow:0 14px 34px rgba(59,46,115,.22); }
 
-  .logo{
-    width:84px;
-    height:84px;
-    border-radius:50%;
-    background:#fff;
-    box-shadow:0 10px 30px rgba(94,79,224,0.25);
-    padding:6px;
-    margin-bottom:28px;
+  /* ===== HEADER ===== */
+  header{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding:20px 6% 22px; background:var(--purple);
   }
-  .logo img{ width:100%; height:100%; display:block; border-radius:50%; }
+  .nav-pill, .user-pill{
+    display:flex; align-items:center; background:var(--bg-tint);
+    border-radius:999px; box-shadow:0 4px 16px rgba(125,121,216,.14);
+  }
+  .nav-pill{ gap:30px; padding:10px 30px 10px 10px; }
+  .logo-badge{ width:40px; height:40px; border-radius:50%; overflow:hidden; flex-shrink:0;
+    background:linear-gradient(135deg, var(--blue), var(--purple)); display:flex; align-items:center; justify-content:center;}
+  .logo-badge img{ width:60%; height:60%; object-fit:contain; }
+  nav ul{ list-style:none; display:flex; gap:26px; font-weight:600; font-size:0.92rem; }
+  nav a{ text-decoration:none; color:var(--ink); transition:color .15s; }
+  nav li.active a, nav a:hover{ color:var(--pink); }
+  .user-pill{ gap:14px; padding:8px 14px 8px 20px; font-weight:600; font-size:0.9rem; }
+  .icon-btn{ position:relative; width:38px; height:38px; border-radius:50%; background:var(--white); display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(125,121,216,.2); border:none; cursor:pointer; text-decoration:none; }
+  .icon-btn svg{ width:18px; height:18px; stroke:var(--purple); }
+  .badge{ position:absolute; top:-4px; right:-4px; background:#E8A1F8; color:var(--white); font-size:0.65rem; font-weight:700; min-width:17px; height:17px; border-radius:999px; display:flex; align-items:center; justify-content:center; padding:0 4px; }
 
-  h1{
-    font-family:'Baloo 2', sans-serif;
-    font-weight:800;
-    font-size:clamp(2.1rem, 6vw, 3.4rem);
-    line-height:1.08;
-    margin:0 0 18px;
-    color:var(--purple-deep);
-    max-width:14ch;
-  }
+  /* ===== LOGIN / CADASTRO ===== */
+  .auth-guest-btn{ background:none; border:none; font-family:'Quicksand'; font-weight:600; font-size:0.9rem; color:var(--ink); cursor:pointer; }
+  .auth-user-wrap{ position:relative; }
+  .auth-user-btn{ background:none; border:none; font-family:'Quicksand'; font-weight:600; font-size:0.9rem; color:var(--ink); cursor:pointer; }
+  .auth-user-menu{ position:absolute; top:calc(100% + 10px); right:0; background:var(--white); border-radius:16px; box-shadow:0 10px 28px rgba(59,46,115,.18); padding:8px; display:none; flex-direction:column; min-width:160px; z-index:10; }
+  .auth-user-menu.show{ display:flex; }
+  .auth-user-menu a, .auth-user-menu button{ text-align:left; background:none; border:none; padding:10px 12px; border-radius:10px; font-family:'Quicksand'; font-size:0.85rem; color:var(--ink); text-decoration:none; cursor:pointer; }
+  .auth-user-menu a:hover, .auth-user-menu button:hover{ background:var(--bg-tint); }
 
-  p.lead{
-    font-size:1.08rem;
-    line-height:1.55;
-    color:var(--ink);
-    max-width:38ch;
-    margin:0 auto;
-  }
+  .auth-modal{ position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center; padding:20px; }
+  .auth-modal.show{ display:flex; }
+  .auth-modal-backdrop{ position:absolute; inset:0; background:rgba(59,46,115,.45); }
+  .auth-modal-card{ position:relative; background:var(--white); border-radius:28px; padding:36px 32px; width:100%; max-width:380px; max-height:90vh; overflow-y:auto; }
+  .auth-modal-close{ position:absolute; top:16px; right:16px; width:32px; height:32px; border:none; background:var(--bg-tint); border-radius:50%; font-size:1.2rem; cursor:pointer; color:var(--purple); line-height:1; }
+  .auth-tabs{ display:flex; gap:8px; background:var(--bg-tint); border-radius:999px; padding:4px; margin-bottom:24px; }
+  .auth-tab{ flex:1; border:none; background:transparent; padding:10px; border-radius:999px; font-family:'Quicksand'; font-weight:700; font-size:0.85rem; color:var(--purple); cursor:pointer; }
+  .auth-tab.active{ background:var(--purple); color:var(--white); }
+  .auth-form{ display:none; flex-direction:column; }
+  .auth-form.active{ display:flex; }
+  .auth-form .field-label{ font-size:0.78rem; font-weight:700; color:var(--purple); margin:12px 0 4px; }
+  .auth-form input{ padding:12px 16px; border-radius:14px; border:1.5px solid var(--placeholder-border); font-family:'Quicksand'; font-size:0.9rem; color:var(--ink); }
+  .auth-forgot{ align-self:flex-end; font-size:0.76rem; color:var(--purple); margin-top:8px; text-decoration:none; }
+  .auth-form .btn{ margin-top:18px; width:100%; text-align:center; }
+  .auth-divider{ display:flex; align-items:center; gap:10px; margin:18px 0 4px; font-size:0.75rem; color:#A79CD6; }
+  .auth-divider::before, .auth-divider::after{ content:''; flex:1; height:1px; background:var(--placeholder-border); }
+  .auth-google{ background:var(--white); border:1.5px solid var(--placeholder-border); color:var(--ink); }
+  .auth-error{ background:#FFE9E9; color:#C0392B; font-size:0.78rem; padding:10px 14px; border-radius:12px; margin-bottom:4px; }
 
-  p.lead-en{
-    font-size:0.92rem;
-    line-height:1.5;
-    color:var(--ink-soft);
-    max-width:40ch;
-    margin:10px auto 0;
-    font-style:italic;
-  }
+  /* ===== GAVETA DO CARRINHO ===== */
+  .cart-drawer{ position:fixed; inset:0; z-index:300; display:none; }
+  .cart-drawer.show{ display:block; }
+  .cart-drawer-backdrop{ position:absolute; inset:0; background:rgba(59,46,115,.45); }
+  .cart-drawer-panel{ position:absolute; top:0; right:0; height:100%; width:100%; max-width:420px; background:var(--white); display:flex; flex-direction:column; padding:28px; box-shadow:-10px 0 30px rgba(59,46,115,.2); }
+  .cart-drawer-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+  .cart-drawer-head h3{ color:var(--purple); font-size:1.2rem; }
+  .cart-close{ width:32px; height:32px; border:none; background:var(--bg-tint); border-radius:50%; font-size:1.2rem; cursor:pointer; color:var(--purple); }
+  .cart-items{ flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:16px; }
+  .cart-item{ display:flex; align-items:center; gap:12px; }
+  .cart-item-swatch{ width:54px; height:54px; border-radius:14px; flex-shrink:0; }
+  .cart-item-info{ flex:1; }
+  .cart-item-nome{ font-size:0.88rem; font-weight:600; color:var(--ink); }
+  .cart-item-preco{ font-size:0.8rem; color:#8A7FC0; margin:2px 0 6px; }
+  .cart-item-qtd{ display:flex; align-items:center; gap:10px; }
+  .cart-item-qtd button{ width:24px; height:24px; border-radius:50%; border:1px solid var(--placeholder-border); background:var(--white); cursor:pointer; font-size:0.9rem; line-height:1; color:var(--purple); }
+  .cart-item-remove{ border:none; background:none; font-size:1.3rem; color:#C9BEEF; cursor:pointer; line-height:1; }
+  .cart-empty{ color:#8A7FC0; font-size:0.9rem; text-align:center; margin-top:40px; }
+  .cart-drawer-foot{ border-top:1.5px solid var(--bg-tint); padding-top:18px; margin-top:18px; }
+  .cart-total-row{ display:flex; justify-content:space-between; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:14px; }
+  .cart-drawer-foot .btn{ width:100%; text-align:center; display:block; }
 
-  .actions{
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-    justify-content:center;
-    margin:34px 0 14px;
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; overflow:hidden;
+    background:var(--purple);
+    padding:108px 6% 64px; text-align:center; color:var(--white);
   }
+  /* ---------------------------------------------------------------------
+     FOTO DE FUNDO DO HERO — opcional.
+     O bloco abaixo (.hero-media) já está pronto pra receber uma imagem:
+     basta adicionar, no HTML, um style="background-image:url('sua-foto.jpg')"
+     nessa div (ou trocar por uma tag <img>). O .hero-overlay por cima é um
+     véu roxo semi-transparente que garante que o texto continue legível
+     em cima da foto — dá pra ajustar a opacidade dele à vontade depois
+     que a imagem entrar.
+     --------------------------------------------------------------------- */
+  .hero-media{ position:absolute; inset:0; background-size:cover; background-position:center; z-index:0; }
+  .hero-overlay{ position:absolute; inset:0; background:rgba(95,88,196,.5); z-index:1; }
+  .hero .wrap{ position:relative; z-index:2; }
+  .hero h1{ font-size:clamp(2.4rem, 5vw, 4rem); line-height:1.08; margin:0 auto 22px; letter-spacing:-0.01em; white-space:nowrap; }
+  .hero p{ max-width:46ch; margin:0 auto 34px; font-size:1rem; opacity:.92; }
+  .hero .btn-row{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
 
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:14px 30px;
-    border-radius:999px;
-    font-family:'Nunito Sans', sans-serif;
-    font-weight:700;
-    font-size:1rem;
-    text-decoration:none;
-    color:#fff;
-    background:linear-gradient(135deg, var(--purple-mid), var(--purple-deep));
-    box-shadow:0 8px 20px rgba(94,79,224,0.32);
-    transition:transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .btn:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(94,79,224,0.4); }
-  .btn:focus-visible{ outline:3px solid var(--purple-deep); outline-offset:3px; }
-  .btn.secondary{
-    background:#fff;
-    color:var(--purple-deep);
-    border:2px solid var(--purple-mid);
-    box-shadow:0 6px 16px rgba(94,79,224,0.16);
-  }
+  .btn{ display:inline-block; border:none; padding:14px 30px; border-radius:30px; font-weight:700; font-size:0.92rem; cursor:pointer; text-decoration:none; font-family:'Quicksand'; transition:transform .15s, box-shadow .15s; }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-soft{ background:rgba(255,255,255,.28); color:var(--white); backdrop-filter:blur(2px); }
+  .btn-solid-dark{ background:var(--purple-deep); color:var(--white); box-shadow:0 8px 20px rgba(59,46,115,.3); }
+  .btn-white{ background:var(--white); color:var(--purple); }
+  .btn-outline-white{ background:transparent; border:1.5px solid var(--white); color:var(--white); }
+  .btn-text-pink{ color:#E8A1F8; }
 
-  .socials{
-    display:flex;
-    gap:14px;
-    margin-top:38px;
+  /* ===== BENTO ===== */
+  .bento{ padding:var(--section-gap) 6% var(--section-gap); }
+  .bento-grid{
+    max-width:1440px; margin:0 auto; display:grid;
+    grid-template-columns:1fr 1fr 1fr; grid-template-rows:280px auto; gap:24px;
   }
-  .socials a{
-    width:44px;
-    height:44px;
-    border-radius:50%;
-    background:var(--purple-mid);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#fff;
-    text-decoration:none;
-    transition:transform 0.18s ease, background 0.18s ease;
-  }
-  .socials a:hover{ transform:translateY(-3px); background:var(--purple-deep); }
-  .socials a:focus-visible{ outline:3px solid var(--purple-deep); outline-offset:3px; }
-  .socials svg{ width:20px; height:20px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .cell{ border-radius:28px; overflow:hidden; }
+  .cell-blue{ grid-column:1; grid-row:1; background:var(--blue); }
+  .cell-mint{ grid-column:2; grid-row:1; background:var(--mint); }
+  .cell-lavender{ grid-column:3; grid-row:1/3; background:var(--lavender); }
+  .cell-blue .photo-slot, .cell-mint .photo-slot, .cell-lavender .photo-slot{ border-color:rgba(59,46,115,.22); }
 
-  @media (max-width:480px){
-    .actions{ flex-direction:column; width:100%; max-width:280px; }
-    .btn{ width:100%; justify-content:center; }
+  .bento-cta{
+    position:relative; overflow:hidden;
+    grid-column:1/3; grid-row:2;
+    background:#E8A1F8;
+    border-radius:28px; padding:40px 44px; color:var(--white);
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  /* EDITAR: pra colocar uma foto aqui também, adicione em .bento-cta-media
+     um style="background-image:url('assets/sua-foto.jpg')" (ou troque por <img>) */
+  .bento-cta-media{ position:absolute; inset:0; background-size:cover; background-position:center; z-index:0; }
+  .bento-cta-overlay{ position:absolute; inset:0; background:rgba(232,161,248,.55); z-index:1; }
+  .bento-cta-content{ position:relative; z-index:2; }
+  .bento-cta h2{ font-size:1.55rem; margin-bottom:12px; font-weight:700; }
+  .bento-cta p{ font-size:0.95rem; opacity:.95; max-width:48ch; margin-bottom:26px; }
+  .bento-cta .btn-row{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter{
+    position:relative; overflow:hidden; text-align:center; color:var(--white);
+    margin:0 0 var(--section-gap); padding:76px 6%;
+    background:var(--purple-deep);
+  }
+  /* ---------------------------------------------------------------------
+     FOTO DE FUNDO DA NEWSLETTER — opcional, mesmo esquema do hero.
+     Adicione em .newsletter-media um style="background-image:url('sua-foto.jpg')"
+     (ou troque por <img>). O degradê de .newsletter-overlay continua por
+     cima pra manter a identidade da marca e o texto legível.
+     --------------------------------------------------------------------- */
+  .newsletter-media{ position:absolute; inset:0; background-size:cover; background-position:center; z-index:0; }
+  .newsletter-overlay{
+    position:absolute; inset:0; z-index:1;
+    background:
+      radial-gradient(at 12% 18%, rgba(241,179,255,.85) 0, transparent 52%),
+      radial-gradient(at 88% 12%, rgba(189,183,255,.8) 0, transparent 50%),
+      radial-gradient(at 50% 95%, rgba(194,249,220,.75) 0, transparent 55%),
+      linear-gradient(135deg, var(--purple) 0%, var(--purple-deep) 100%);
+  }
+  .newsletter-content{ position:relative; z-index:2; }
+  .newsletter h2{ font-size:2.3rem; margin-bottom:0; }
+  .newsletter-form{ max-width:460px; margin:30px auto 0; }
+  .newsletter-form input[type=email]{
+    width:100%; padding:15px 20px; border-radius:30px; border:none; font-family:'Quicksand'; font-size:0.92rem; color:var(--ink);
+  }
+  .consent{ display:flex; align-items:flex-start; justify-content:center; gap:8px; margin:16px auto 0; max-width:420px; font-size:0.8rem; opacity:.9; text-align:center; }
+  .consent input{ margin-top:3px; }
+  .newsletter-form .btn{ margin-top:22px; }
+
+  /* ===== INSPIRE-SE ===== */
+  .inspire{ padding:0 6% 0; text-align:center; }
+  .pin-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; max-width:1440px; margin:0 auto 24px; }
+  .pin-grid .photo-slot{ aspect-ratio:3/4; border-radius:20px; }
+  .inspire h2{ font-size:2.8rem; color:#E8A1F8; margin-bottom:0; }
+
+  .socials-row{ display:flex; gap:14px; justify-content:center; margin:44px 0 var(--section-gap); }
+  .social-circle{ width:46px; height:46px; border-radius:50%; background:var(--purple); display:flex; align-items:center; justify-content:center; text-decoration:none; transition:transform .15s, background .15s; }
+  .social-circle:hover{ background:var(--purple-deep); transform:translateY(-3px); }
+  .social-circle svg{ width:20px; height:20px; fill:var(--white); }
+
+  footer{ padding:44px 6%; color:#6A5FA8; font-size:0.85rem; text-align:center; background:var(--bg-tint); }
+  footer nav{ margin-top:12px; }
+  footer nav a{ color:#6A5FA8; margin:0 10px; text-decoration:underline; font-weight:500; }
+
+  @media(max-width:900px){
+    .hero h1{ font-size:2.1rem; }
+    .bento-grid{ grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto; }
+    .cell-blue{ grid-column:1; grid-row:1; }
+    .cell-mint{ grid-column:2; grid-row:1; }
+    .cell-lavender{ grid-column:1/3; grid-row:2; min-height:220px; }
+    .bento-cta{ grid-column:1/3; grid-row:3; }
+    .pin-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media(max-width:700px){
+    nav ul{ display:none; }
+    .hero h1{ font-size:2rem; white-space:normal; letter-spacing:0; }
+    .hero{ padding:56px 6% 48px; }
+    .bento-grid{ grid-template-columns:1fr; grid-template-rows:auto; }
+    .cell-blue, .cell-mint, .cell-lavender, .bento-cta{ grid-column:1; grid-row:auto; }
+    .cell-blue .photo-slot, .cell-mint .photo-slot{ min-height:200px; }
+    .newsletter{ padding:56px 6%; }
+    .pin-grid{ grid-template-columns:repeat(2,1fr); }
   }
 </style>
+<style id="menu-mobile">
+  header{ position:relative; }
+  .menu-toggle{ display:none; background:#F6F4FE; border:0; width:44px; height:44px; border-radius:50%; cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px; flex-shrink:0; }
+  .menu-toggle span{ display:block; width:20px; height:2px; background:#5F58C4; border-radius:2px; }
+  @media(max-width:800px){
+    .menu-toggle{ display:flex; }
+    header nav ul{ display:none !important; }
+    header.open nav ul{ display:flex !important; flex-direction:column; gap:0 !important; position:absolute; top:100%; left:6%; right:6%; background:#fff; border-radius:20px; box-shadow:0 12px 30px rgba(59,46,115,.22); padding:10px 0; z-index:60; }
+    header.open nav ul li{ padding:13px 24px; }
+    header.open nav ul li a{ display:block; }
+  }
+  .ph-img{ border-width:0 !important; background:#F6F4FE; }
+  .stop .ph-img{ border-width:3px !important; }
+  .wrap a{ color:#7D79D8; }
+  .cell{ position:relative; min-height:220px; }
+  .cell img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .pin-grid .pin{ display:block; border-radius:20px; overflow:hidden; aspect-ratio:3/4; }
+  .pin-grid .pin img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+  .pin-grid .pin:hover img{ transform:scale(1.04); }
+  .hero-overlay{ background:rgba(95,88,196,.7); }
+  .bento-cta-overlay{ background:rgba(232,161,248,.86); }
+  @media(max-width:900px){ .cell-lavender{ min-height:340px; } }
+  @media(max-width:700px){ .cell-lavender{ min-height:380px; } .cell-blue, .cell-mint{ min-height:240px; } }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Caveat:wght@700&family=Cormorant+Garamond:wght@700&family=Chewy&family=Cinzel:wght@700&family=Yeseva+One&family=Old+Standard+TT:wght@700&family=Great+Vibes&family=Italiana&display=swap&text=Cap%C3%ADtulo%20IVXLABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%C3%A1%C3%A0%C3%A2%C3%A3%C3%A9%C3%AA%C3%AD%C3%B3%C3%B4%C3%B5%C3%BA%C3%A7%C3%81%C3%89%C3%8D%C3%93%C3%9A%C3%82%C3%8A%C3%94%C3%83%C3%95%C3%87%C2%AA0123456789%20" rel="stylesheet">
+<style id="home-v2">
+  /* ===== header: ícone à esquerda, menu (pílula) à direita ===== */
+  .top-wrap{ position:relative; background:var(--purple); }
+  .top-wrap > .hero-media, .top-wrap > .hero-overlay{ position:absolute; inset:0; }
+  header{ padding:16px 6%; background:transparent; position:relative; z-index:3; }
+  /* banner de tamanho padrão: ~80% da altura da tela (entre 520 e 780px), conteúdo centralizado */
+  .top-wrap{ min-height:clamp(520px, 80vh, 780px); display:flex; flex-direction:column; }
+  .hero{ background:transparent; flex:1; display:flex; align-items:center; justify-content:center; padding:84px 6% 90px; }
+  @media(max-width:1000px){ .hero{ padding-top:44px; } }
+  .hero > .wrap{ width:100%; }
+  .hero .wrap a.btn-soft, .hero .wrap a.btn-solid-dark{ color:#fff; }
+  .logo-icon{ display:block; flex-shrink:0; line-height:0; }
+  .logo-icon img{ height:50px; width:auto; display:block; }   /* mesma altura da pílula branca do menu */
+  .header-right{ display:flex; align-items:center; gap:14px; }
+  .nav-pill{ height:50px; padding:0 34px; }
+  nav li.active a, nav a:hover{ color:var(--purple-deep); }
+  nav li.active a{ font-weight:700; }
+  @media(max-width:800px){
+    .nav-pill{ background:none; box-shadow:none; padding:0; }
+    .header-right{ gap:0; }
+    .logo-icon img{ height:46px; }
+  }
+  @media(max-width:700px){ .hero{ padding:16px 6% 64px; } }
+
+  /* ===== banner: fundo iridescente ===== */
+  .hero-media{ background-size:cover; background-position:center; }
+  .hero-overlay{ background:linear-gradient(rgba(70,58,170,.1),rgba(70,58,170,.1)), radial-gradient(ellipse 62% 90% at 50% 56%, rgba(64,52,160,.78) 0%, rgba(64,52,160,.6) 50%, rgba(64,52,160,.06) 100%); }
+  .hero h1, .hero p{ text-shadow:0 2px 16px rgba(40,30,110,.4); }
+
+  /* ===== "Uma festa com a sua cara": sem foto, cor #d7a0e4 ===== */
+  .bento-cta{ background:#d7a0e4; color:#fff; }
+  .bento-cta p{ opacity:1; }
+  .bento-cta .btn-white.btn-text-pink{ color:var(--purple-deep); }
+  .bento-cta .btn-outline-white:hover{ background:rgba(255,255,255,.22); }
+
+
+  /* ===== livros do banner (CSS 3D puro, sem imagem e sem biblioteca) ===== */
+  .hero h1{ font-size:clamp(2.1rem, 3.9vw, 3.4rem); margin-bottom:16px; }
+  .hero p{ margin-bottom:26px; }
+  .books{ --k:1; position:relative; display:flex; align-items:flex-end; justify-content:center; gap:calc(var(--k)*4px);
+    height:calc(var(--k)*290px); margin:0 auto calc(var(--k)*58px); perspective:calc(var(--k)*3800px); perspective-origin:50% 30%; }
+  .books::before{ content:''; position:absolute; left:6%; right:6%; bottom:calc(var(--k)*-12px); height:calc(var(--k)*30px);
+    background:radial-gradient(closest-side, rgba(36,26,100,.5), rgba(36,26,100,0)); filter:blur(5px); pointer-events:none; }
+  .slot{ --W:calc(var(--k)*var(--w)*1px); --H:calc(var(--k)*var(--h)*1px); --D:calc(var(--H)*.68); --suave:cubic-bezier(.25,.75,.25,1);
+    position:relative; flex:none; width:var(--W); height:var(--H); transform-style:preserve-3d; cursor:pointer; outline:none;
+    transition:width 1.2s var(--suave); animation:livro-sobe 1.5s var(--suave) both; animation-delay:calc(var(--i)*120ms); -webkit-tap-highlight-color:transparent; user-select:none; }
+  .slot.on{ width:calc(var(--D) + var(--k)*22px); }
+  .book{ position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; transition:transform 1.2s var(--suave); }
+  .slot.on .book{ transform:translateZ(calc(var(--k)*120px)) rotateY(-90deg); }
+  .f{ position:absolute; left:0; top:0; display:block; backface-visibility:hidden; background:var(--c); color:var(--t); overflow:hidden; }
+  /* lombada: só "Capítulo N" (mesma fonte em todos); cantos bem arredondados */
+  .spine{ width:var(--W); height:var(--H); margin:calc(var(--H)/-2) 0 0 calc(var(--W)/-2); transform:translateZ(calc(var(--D)/2));
+    display:flex; align-items:center; justify-content:center; border-radius:calc(var(--k)*12px);
+    background-image:linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,0) 22%, rgba(0,0,0,.08) 100%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.22) inset, 3px 0 7px -2px rgba(36,26,100,.28); }
+  .spine::before, .spine::after{ content:''; position:absolute; left:14%; right:14%; height:calc(var(--k)*3px); border-radius:2px; background:var(--t); opacity:.26; }
+  .spine::before{ top:calc(var(--k)*18px); } .spine::after{ bottom:calc(var(--k)*18px); }
+  .spine b{ writing-mode:vertical-rl; font-family:'Quicksand',sans-serif; font-weight:700; font-size:calc(var(--k)*14px); letter-spacing:.07em; white-space:nowrap; }
+  /* capa e verso: a lateral é só a cor lisa; frame, brilho e texto só aparecem quando o livro abre */
+  .cover, .back{ width:var(--D); height:var(--H); margin:calc(var(--H)/-2) 0 0 calc(var(--D)/-2); border-radius:0 calc(var(--k)*18px) calc(var(--k)*18px) 0; }
+  .spine{ transition:border-radius .2s ease .85s; }
+  .slot.on .spine{ border-radius:calc(var(--k)*12px) 0 0 calc(var(--k)*12px); transition-delay:0s; }
+  .cover{ transform:rotateY(90deg) translateZ(calc(var(--W)/2 - .6px)); display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center;
+    padding:calc(var(--k)*32px) calc(var(--k)*18px); }
+  .cover::before{ content:''; position:absolute; inset:calc(var(--k)*11px); border:1.5px solid color-mix(in srgb, var(--t) 36%, transparent); border-radius:calc(var(--k)*12px) calc(var(--k)*14px) calc(var(--k)*14px) calc(var(--k)*12px); opacity:0; transition:opacity .6s ease; pointer-events:none; }
+  .cover::after{ content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .6s ease;
+    background:linear-gradient(90deg, rgba(0,0,0,.13), rgba(255,255,255,.1) 4%, rgba(255,255,255,0) 10%), linear-gradient(160deg, rgba(255,255,255,.24), rgba(255,255,255,0) 55%); }
+  .cover > *{ position:relative; z-index:1; opacity:0; transition:opacity .5s ease; }
+  .slot.on .cover::before, .slot.on .cover::after, .slot.on .cover > *{ opacity:1; transition-delay:.55s; }
+  .cover small{ font-family:'Quicksand',sans-serif; font-size:calc(var(--k)*11px); font-weight:700; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
+  .cover strong{ display:block; width:100%; font-family:var(--ff); font-weight:var(--fw); font-size:calc(var(--k)*var(--fs)*var(--fit,1)*1px); line-height:1.08; }
+  .cover i{ font-style:normal; font-size:calc(var(--k)*16px); }
+  .back{ transform:rotateY(-90deg) translateZ(calc(var(--W)/2 - .6px)); filter:brightness(.95); }
+  /* as faces laterais ficam invisíveis com o livro fechado (eram as lascas quadradas entre os livros) e
+     aparecem de uma vez, sem esmaecer, assim que o livro começa a girar; só somem de novo quando ele já fechou */
+  .cover, .back, .edge, .top, .bottom{ opacity:0; transition:opacity .35s ease .85s; }
+  .slot.on .cover, .slot.on .back, .slot.on .edge, .slot.on .top, .slot.on .bottom{ opacity:1; transition-delay:0s; }
+  .edge{ width:var(--W); height:var(--H); margin:calc(var(--H)/-2) 0 0 calc(var(--W)/-2); transform:rotateY(180deg) translateZ(calc(var(--D)/2));
+    background:repeating-linear-gradient(0deg,#F3E9DA 0 2px,#FFFBF3 2px 4px); border-radius:calc(var(--k)*8px); }
+  .top, .bottom{ width:var(--W); height:var(--D); margin:calc(var(--D)/-2) 0 0 calc(var(--W)/-2); background:repeating-linear-gradient(90deg,#F3E9DA 0 2px,#FFFBF3 2px 4px); }
+  .top{ transform:rotateX(90deg) translateZ(calc(var(--H)/2)); } .bottom{ transform:rotateX(-90deg) translateZ(calc(var(--H)/2)); }
+  .slot:focus-visible .spine, .slot.on:focus-visible .cover{ outline:3px solid #fff; outline-offset:2px; }
+  @keyframes livro-sobe{ from{ opacity:0; transform:translateY(calc(var(--k)*46px)); } to{ opacity:1; transform:none; } }
+  @media(min-width:1300px) and (min-height:820px){ .books{ --k:1.12; } }
+  @media(max-width:1000px){ .books{ --k:.8; } }
+  @media(max-width:700px){ .books{ --k:.6; } }
+  @media(max-width:450px){ .books{ --k:.5; gap:calc(var(--k)*3px); } }
+  @media(max-height:760px) and (min-width:701px){ .books{ --k:.78; } }
+  @media(prefers-reduced-motion:reduce){ .slot{ animation:none; } }   /* só a entrada dos livros para; abrir/fechar (ação da pessoa) continua suave */
+
+  /* ===== etiqueta do tipo de festa dentro de cada foto ===== */
+  .cell-label{ position:absolute; left:18px; bottom:18px; z-index:2; background:rgba(255,255,255,.9); color:var(--ink); font-weight:700; font-size:.85rem; letter-spacing:.02em; padding:8px 18px; border-radius:999px; box-shadow:0 4px 14px rgba(59,46,115,.18); }
+
+  /* ===== faixa de letreiro móvel ===== */
+  .marquee{ background:#7d79d8; color:#fff; overflow:hidden; white-space:nowrap; padding:16px 0; }
+  .marquee-track{ display:inline-flex; animation:letreiro 38s linear infinite; will-change:transform; }
+  .marquee-group{ display:inline-flex; flex-shrink:0; }
+  .marquee-group span{ font-family:'Guyot Headline','Playfair Display',Georgia,serif; font-style:italic; font-weight:600; font-size:1.45rem; padding:0 .55em; }
+  .marquee-group span[aria-hidden]{ font-style:normal; font-weight:400; font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols','DejaVu Sans',sans-serif; }
+  .marquee:hover .marquee-track{ animation-play-state:paused; }
+  @keyframes letreiro{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media(prefers-reduced-motion:reduce){ .marquee-track{ animation-duration:90s; } }   /* mesmo com "reduzir movimento" ligado no sistema, o letreiro continua, só mais devagar */
+
+  /* ===== Pinterest (fundo branco) + faixa lilás só para "Inspire-se!" e as redes ===== */
+  .inspire{ background:none; padding:60px 6% 70px; }
+  .inspire-band{ background:var(--lavender); padding:56px 6% 0; text-align:center; }
+  .inspire-band h2{ font-size:2.8rem; color:var(--ink); margin-bottom:0; }
+  .inspire-band .socials-row{ margin:30px 0 0; padding-bottom:56px; }
+  .inspire-band .social-circle{ background:var(--purple-deep); }
+  .inspire-band .social-circle:hover{ background:var(--ink); }
+  .pin-follow{ display:inline-flex; align-items:center; gap:8px; background:var(--bg-tint); border:1.5px solid #DCD5F7; color:var(--ink); font-weight:700; font-size:.9rem; padding:12px 28px; border-radius:999px; text-decoration:none; margin:0 auto 40px; }
+  .pin-follow svg{ width:20px; height:20px; fill:#E60023; }
+  .pin-actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:0 auto 40px; }
+  .pin-actions .pin-follow{ margin:0; }
+  .pin-load{ cursor:pointer; font-family:inherit; background:transparent; }
+  .pin-wrap{ display:flex; flex-direction:column; align-items:center; width:100%; max-width:1440px; margin:0 auto; }
+  .pin-wrap .pin-grid{ width:100%; }
+
+
+  /* ===== brilhos flutuando no fundo do banner (só opacidade/posição: leve) ===== */
+  .sparkles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; contain:layout paint; }
+  .sparkles i{ position:absolute; left:var(--x); top:var(--y); width:var(--s); height:var(--s); margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23g)'/%3E%3Cpath d='M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat; opacity:.15;
+    animation:brilha var(--t) ease-in-out var(--d) infinite, flutua calc(var(--t)*1.7) ease-in-out var(--d) infinite alternate; }
+  .sparkles.pausado i{ animation-play-state:paused; }
+  @keyframes brilha{ 0%,100%{ opacity:.12; scale:.7; } 50%{ opacity:.95; scale:1.05; } }
+  @keyframes flutua{ from{ translate:0 0; } to{ translate:12px -16px; } }
+  @media(max-width:700px){ .sparkles i:nth-child(n+9){ display:none; } }
+  @media(prefers-reduced-motion:reduce){ .sparkles i{ animation:brilha var(--t) ease-in-out var(--d) infinite; } }   /* só pisca, sem flutuar */
+  /* ===== Pinterest ===== */
+  .pin-embed{ display:flex; justify-content:center; margin:0 auto 40px; max-width:1440px; width:100%; }
+  .pin-embed[hidden]{ display:none; }
+</style>
+<style id="rodape-legal">.rodape-legal{ display:block; margin-top:6px; font-size:.8rem; opacity:.9; }</style>
 </head>
 <body>
 
-<div class="aurora" aria-hidden="true">
-  <span></span><span></span><span></span><span></span><span></span>
+<div class="top-wrap">
+  <div class="hero-media" aria-hidden="true" style="background-image:url('imagens/home/hero-iridescente.jpg')"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="sparkles" aria-hidden="true"><i style="--x:8%;--y:18%;--s:34px;--d:0s;--t:6s"></i><i style="--x:22%;--y:62%;--s:16px;--d:1.2s;--t:7s"></i><i style="--x:30%;--y:30%;--s:12px;--d:2.4s;--t:5.5s"></i><i style="--x:14%;--y:82%;--s:22px;--d:0.6s;--t:8s"></i><i style="--x:40%;--y:12%;--s:18px;--d:3s;--t:6.5s"></i><i style="--x:47%;--y:72%;--s:10px;--d:1.8s;--t:5s"></i><i style="--x:62%;--y:10%;--s:14px;--d:0.4s;--t:7s"></i><i style="--x:70%;--y:40%;--s:12px;--d:2.2s;--t:6s"></i><i style="--x:79%;--y:70%;--s:36px;--d:1s;--t:8s"></i><i style="--x:88%;--y:22%;--s:38px;--d:2s;--t:7.5s"></i><i style="--x:93%;--y:56%;--s:16px;--d:3.4s;--t:6s"></i><i style="--x:56%;--y:86%;--s:12px;--d:0.8s;--t:5.5s"></i><i style="--x:5%;--y:45%;--s:12px;--d:2.8s;--t:6.8s"></i><i style="--x:84%;--y:90%;--s:14px;--d:1.6s;--t:7s"></i><i style="--x:35%;--y:92%;--s:18px;--d:3.1s;--t:6.2s"></i><i style="--x:97%;--y:8%;--s:12px;--d:0.2s;--t:5.2s"></i></div>
+<header>
+  <a href="index.html" class="logo-icon" aria-label="Fábula Digital — página inicial"><img src="assets/icone-fabula.png" alt="Fábula Digital" width="32" height="52"></a>
+  <div class="header-right">
+    <div class="nav-pill">
+      <nav><ul>
+        <li class="active"><a href="index.html">Home</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="orcamento.html">Orçamento</a></li>
+        <li><a href="contato.html">Fale Conosco</a></li>
+      </ul></nav>
+    </div>
+    <!-- FUTURO: a barra de login e carrinho (.user-pill) entra aqui, ao lado do menu -->
+  </div>
+  <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero">
+
+
+  <div class="wrap">
+    <div class="books" id="livros" role="group" aria-label="Capítulos da vida que a gente celebra: passe o mouse sobre os livros">
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="Chá de fraldas (capítulo I)" style="--c:#c9e1f6;--t:#3B2E73;--w:54;--h:248;--i:0;--ff:'Fredoka',sans-serif;--fw:600;--fs:31;"><span class="book"><span class="f spine"><b>Capítulo I</b></span><span class="f cover"><small>Capítulo I</small><strong style="letter-spacing:.01em">Chá de fraldas</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="Maternidade (capítulo II)" style="--c:#e7bbf1;--t:#3B2E73;--w:46;--h:236;--i:1;--ff:'Caveat',cursive;--fw:700;--fs:30;"><span class="book"><span class="f spine"><b>Capítulo II</b></span><span class="f cover"><small>Capítulo II</small><strong style="line-height:.95">Maternidade</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="Batizado (capítulo IV)" style="--c:#d3f3e2;--t:#3B2E73;--w:58;--h:262;--i:2;--ff:'Cormorant Garamond',Georgia,serif;--fw:700;--fs:34;"><span class="book"><span class="f spine"><b>Capítulo IV</b></span><span class="f cover"><small>Capítulo IV</small><strong style="">Batizado</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="Aniversário (capítulo VII)" style="--c:#bab6ea;--t:#3B2E73;--w:50;--h:244;--i:3;--ff:'Chewy',cursive;--fw:400;--fs:22;"><span class="book"><span class="f spine"><b>Capítulo VII</b></span><span class="f cover"><small>Capítulo VII</small><strong style="letter-spacing:.01em">Aniversário</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="1ª Comunhão (capítulo X)" style="--c:#f1ebe3;--t:#3B2E73;--w:56;--h:270;--i:4;--ff:'Cinzel',Georgia,serif;--fw:700;--fs:20;"><span class="book"><span class="f spine"><b>Capítulo X</b></span><span class="f cover"><small>Capítulo X</small><strong style="text-transform:uppercase;letter-spacing:.06em">1ª Comunhão</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="15 anos (capítulo XV)" style="--c:#726ecc;--t:#FFFFFF;--w:48;--h:240;--i:5;--ff:'Yeseva One',Georgia,serif;--fw:400;--fs:42;"><span class="book"><span class="f spine"><b>Capítulo XV</b></span><span class="f cover"><small>Capítulo XV</small><strong style="">15 anos</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="Formatura (capítulo XXII)" style="--c:#5450b1;--t:#FFFFFF;--w:60;--h:266;--i:6;--ff:'Old Standard TT',Georgia,serif;--fw:700;--fs:18;"><span class="book"><span class="f spine"><b>Capítulo XXII</b></span><span class="f cover"><small>Capítulo XXII</small><strong style="text-transform:uppercase;letter-spacing:.08em">Formatura</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="Casamento (capítulo XXVIII)" style="--c:#ffffff;--t:#3B2E73;--w:52;--h:252;--i:7;--ff:'Great Vibes',cursive;--fw:400;--fs:36;"><span class="book"><span class="f spine"><b>Capítulo XXVIII</b></span><span class="f cover"><small>Capítulo XXVIII</small><strong style="line-height:.95">Casamento</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+      <div class="slot" role="button" tabindex="0" aria-pressed="false" aria-label="Bodas (capítulo L)" style="--c:#d7a0e4;--t:#3B2E73;--w:50;--h:238;--i:8;--ff:'Italiana',Georgia,serif;--fw:400;--fs:26;"><span class="book"><span class="f spine"><b>Capítulo L</b></span><span class="f cover"><small>Capítulo L</small><strong style="text-transform:uppercase;letter-spacing:.14em">Bodas</strong><i aria-hidden="true">✶</i></span><span class="f back"></span><span class="f edge"></span><span class="f top"></span><span class="f bottom"></span></span></div>
+    </div>
+    <h1 class="font-display reveal">Nosso traço, sua história!</h1>
+    <p class="reveal reveal-d1">Por trás de cada criação existem capítulos de sonho, inspiração e muito afeto. Vem conhecer os bastidores de cada história que tivemos o prazer de criar.</p>
+    <div class="btn-row reveal reveal-d2">
+      <a href="blog.html" class="btn btn-soft">Explore o blog</a>
+      <a href="sobre.html" class="btn btn-solid-dark">Nossa história</a>
+    </div>
+  </div>
+</section>
 </div>
 
-<main>
-  <div class="logo">
-    <img src="logo.svg" alt="Fábula Digital">
+<section class="bento">
+  <div class="bento-grid">
+    <div class="cell cell-blue reveal">
+      <img src="imagens/home/bento-azul.jpg" alt="Projeto da Fábula Digital: tag comemorativa dos 40 anos da JT" loading="lazy">
+      <span class="cell-label">Aniversário</span>
+    </div>
+    <div class="cell cell-mint reveal reveal-d1">
+      <img src="imagens/home/bento-menta.jpg" alt="Projeto da Fábula Digital: embalagem de lembrancinha com estampa e monograma" loading="lazy">
+      <span class="cell-label">Batizado</span>
+    </div>
+    <div class="cell cell-lavender reveal reveal-d2">
+      <img src="imagens/home/bento-lilas.jpg" alt="Projeto da Fábula Digital: caixa de lembrancinha personalizada para aniversário" loading="lazy">
+      <span class="cell-label">Infantil</span>
+    </div>
+    <div class="bento-cta reveal reveal-d3">
+      <div class="bento-cta-content">
+        <h2>Uma festa com a sua cara, do papel ao cenário</h2>
+        <p>Construa com a gente um projeto 100% personalizado, com afeto em cada detalhe. Conta pra gente a sua ideia e a gente cuida do resto. A loja com artes prontas chega em breve.</p>
+        <div class="btn-row">
+          <a href="orcamento.html" class="btn btn-white btn-text-pink">Peça seu orçamento</a>
+          <a href="contato.html" class="btn btn-outline-white">Fale com a gente</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="marquee" role="img" aria-label="Apaixonados por celebrar"><div class="marquee-track" aria-hidden="true"><div class="marquee-group"><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span></div><div class="marquee-group"><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span></div></div></div>
+<section class="inspire">
+  <!-- =====================================================================
+       PINTEREST — o widget oficial do Pinterest ("Perfil") mostra os pins
+       mais recentes do perfil @fabuladigital e se atualiza sozinho.
+       Ele só carrega depois que a pessoa clica em "Aceitar" no aviso de
+       cookies (LGPD). Enquanto isso (ou se alguém rejeitar os cookies / o
+       Pinterest estiver fora do ar), aparece o grid de 4 imagens abaixo,
+       que leva ao perfil. Pra trocar essas 4 imagens: imagens/home/pin-1..4.jpg
+       ===================================================================== -->
+  <div class="pin-wrap" id="pinWrap">
+    <div class="pin-embed" id="pinEmbed" hidden></div>
+    <div class="pin-grid" id="pinGrid">
+      <a class="pin reveal" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Ver no Pinterest da Fábula"><img src="imagens/home/pin-1.jpg" alt="Inspiração da Fábula Digital no Pinterest" loading="lazy"></a>
+      <a class="pin reveal reveal-d1" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Ver no Pinterest da Fábula"><img src="imagens/home/pin-2.jpg" alt="Inspiração da Fábula Digital no Pinterest" loading="lazy"></a>
+      <a class="pin reveal reveal-d2" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Ver no Pinterest da Fábula"><img src="imagens/home/pin-3.jpg" alt="Inspiração da Fábula Digital no Pinterest" loading="lazy"></a>
+      <a class="pin reveal reveal-d3" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Ver no Pinterest da Fábula"><img src="imagens/home/pin-4.jpg" alt="Inspiração da Fábula Digital no Pinterest" loading="lazy"></a>
+    </div>
+    <div class="pin-actions" id="pinActions">
+      <a class="pin-follow" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8-.02-2 .2-2.9.2-.9 1.4-6 1.4-6s-.35-.7-.35-1.75c0-1.65.95-2.88 2.15-2.88 1 0 1.5.75 1.5 1.65 0 1-.65 2.5-1 3.9-.28 1.15.6 2.1 1.75 2.1 2.1 0 3.6-2.7 3.6-5.9 0-2.45-1.7-4.3-4.75-4.3-3.5 0-5.65 2.6-5.65 5.5 0 1 .3 1.7.8 2.25.22.26.25.37.17.68l-.22.88c-.08.3-.3.4-.55.3-1.5-.6-2.2-2.25-2.2-4.1 0-3.05 2.6-6.7 7.6-6.7 4.1 0 6.8 3 6.8 6.1 0 4.2-2.3 7.3-5.7 7.3-1.15 0-2.2-.62-2.57-1.3l-.7 2.7c-.25 1-1 2.2-1.5 2.95A10 10 0 1 0 12 2z"/></svg>Siga no Pinterest</a>
+      <button type="button" class="pin-follow pin-load" id="pinLoad">Ver os últimos pins aqui</button>
+    </div>
   </div>
 
-  <h1>Em breve, uma nova fábula</h1>
+  </section>
 
-  <p class="lead">Estamos preparando novidades por aqui. Enquanto isso, fale com a gente ou dê uma olhada no nosso catálogo.</p>
-  <p class="lead-en">New things are on the way — feel free to reach out or check our catalog in the meantime.</p>
+<section class="inspire-band">
+  <h2 class="font-display reveal">Inspire-se!</h2>
 
-  <div class="actions">
-    <a class="btn" href="https://wa.me/5521997787956" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn secondary" href="https://wa.me/c/5521997787956" target="_blank" rel="noopener">Catálogo</a>
+  <div class="socials-row reveal reveal-d1">
+    <a href="https://www.youtube.com/@fabuladigital" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c2 .6 9.4.6 9.4.6s7.4 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.5v-7l6.3 3.5-6.3 3.5z"/></svg></a>
+    <a href="https://www.tiktok.com/@fabuladigital" target="_blank" rel="noopener" class="social-circle" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.5a3 3 0 1 1-2.5-3v-3.3a6.3 6.3 0 1 0 5.7 6.3V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3a4.4 4.4 0 0 1-4.4-4.4V2z"/></svg></a>
+    <a href="https://www.instagram.com/fabuladigitall/" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.3.15 4.8 1.7 5 5 .06 1.3.07 1.6.07 4.8s0 3.6-.07 4.8c-.15 3.3-1.7 4.8-5 5-1.3.06-1.6.07-4.9.07s-3.6 0-4.9-.07c-3.3-.15-4.8-1.7-5-5C2.07 15.6 2.06 15.3 2.06 12s0-3.6.07-4.8c.15-3.3 1.7-4.8 5-5C8.4 2.2 8.7 2.2 12 2.2zm0 1.8c-3.17 0-3.5 0-4.7.07-2.4.1-3.5 1.2-3.6 3.6C3.6 8.5 3.6 8.8 3.6 12s0 3.5.07 4.7c.1 2.4 1.2 3.5 3.6 3.6 1.2.06 1.5.07 4.7.07s3.5 0 4.7-.07c2.4-.1 3.5-1.2 3.6-3.6.06-1.2.07-1.5.07-4.7s0-3.5-.07-4.7c-.1-2.4-1.2-3.5-3.6-3.6-1.2-.06-1.5-.07-4.7-.07zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-2.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+    <a href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" class="social-circle" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8-.02-2 .2-2.9.2-.9 1.4-6 1.4-6s-.35-.7-.35-1.75c0-1.65.95-2.88 2.15-2.88 1 0 1.5.75 1.5 1.65 0 1-.65 2.5-1 3.9-.28 1.15.6 2.1 1.75 2.1 2.1 0 3.6-2.7 3.6-5.9 0-2.45-1.7-4.3-4.75-4.3-3.5 0-5.65 2.6-5.65 5.5 0 1 .3 1.7.8 2.25.22.26.25.37.17.68l-.22.88c-.08.3-.3.4-.55.3-1.5-.6-2.2-2.25-2.2-4.1 0-3.05 2.6-6.7 7.6-6.7 4.1 0 6.8 3 6.8 6.1 0 4.2-2.3 7.3-5.7 7.3-1.15 0-2.2-.62-2.57-1.3l-.7 2.7c-.25 1-1 2.2-1.5 2.95A10 10 0 1 0 12 2z"/></svg></a>
   </div>
+</section>
 
-  <nav class="socials" aria-label="Redes sociais">
-    <a href="mailto:contato@fabuladigital.com.br" aria-label="E-mail">
-      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
-    </a>
-    <a href="https://www.instagram.com/fabuladigitall/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="0.9" fill="#fff" stroke="none"/></svg>
-    </a>
-    <a href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Pinterest">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 18c1-3 1.6-6 2.2-8.6.5-2 3.4-1.7 3.2.4-.2 2.1-1.2 4.6-3 4.6-1 0-1.5-.7-1.3-1.7"/></svg>
-    </a>
-    <a href="https://www.tiktok.com/@fabuladigital" target="_blank" rel="noopener" aria-label="TikTok">
-      <svg viewBox="0 0 24 24"><path d="M14 4v9.6a3 3 0 1 1-2.4-2.94"/><path d="M14 4c.5 2.3 2.1 3.7 4.3 3.9"/></svg>
-    </a>
-    <a href="https://www.youtube.com/@fabuladigital" target="_blank" rel="noopener" aria-label="YouTube">
-      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="#fff" stroke="none"/></svg>
-    </a>
-  </nav>
-</main>
+<footer>
+  Fábula Digital © Todos os direitos reservados<span class="rodape-legal">CNPJ 44.152.610/0001-86 · Paracambi — RJ</span>
+  <nav><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a></nav>
+</footer>
 
+<script>
+  /* Anima .reveal (títulos, botões, quadros de foto) assim que entram na
+     tela. Leve: nativo do navegador, sem biblioteca, e cada elemento só
+     é observado até aparecer uma vez (depois disso, para de "escutar"). */
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!els.length) return;
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15, rootMargin:'0px 0px -60px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+<!-- ===== AVISO DE COOKIES (LGPD) ===== -->
+<div id="cookieBanner" class="cookie-banner">
+  <p>Usamos cookies para melhorar sua experiência no site. Ao continuar navegando, você concorda com nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="cookie-btns">
+    <button onclick="cookieConsent('rejected')" class="cookie-btn ghost">Rejeitar</button>
+    <button onclick="cookieConsent('accepted')" class="cookie-btn">Aceitar</button>
+  </div>
+</div>
+<style>
+  .cookie-banner{ position:fixed; left:0; right:0; bottom:0; z-index:200; background:var(--ink,#3B2E73); color:#fff; padding:18px 6%; display:none; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; font-family:'Quicksand',sans-serif; font-size:0.85rem;}
+  .cookie-banner.show{ display:flex;}
+  .cookie-banner a{ color:#fff; text-decoration:underline;}
+  .cookie-btns{ display:flex; gap:10px; flex-shrink:0;}
+  .cookie-btn{ border:none; padding:10px 20px; border-radius:20px; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:'Quicksand',sans-serif;}
+  .cookie-btn:not(.ghost){ background:var(--pink,#F1B3FF); color:var(--ink,#3B2E73);}
+  .cookie-btn.ghost{ background:transparent; border:1.5px solid rgba(255,255,255,.6); color:#fff;}
+  @media(max-width:600px){ .cookie-banner{ flex-direction:column; align-items:flex-start;} }
+</style>
+<script>
+  (function(){
+    var consent = localStorage.getItem('fabula_cookie_consent');
+    if(!consent){ document.getElementById('cookieBanner').classList.add('show'); }
+  })();
+  function cookieConsent(choice){
+    localStorage.setItem('fabula_cookie_consent', choice);
+    document.getElementById('cookieBanner').classList.remove('show');
+    if(choice === 'accepted'){ window.dispatchEvent(new Event('fabula:cookies-aceitos')); }
+  }
+</script>
+<script>
+  /* Pinterest ao vivo — ver comentário na seção "Inspire-se".
+     Carrega sozinho depois de "Aceitar" nos cookies, ou quando a pessoa clica em "Ver os últimos pins aqui".
+     Se o widget do Pinterest não responder, volta ao grid de imagens (e as mensagens abaixo aparecem no console, F12). */
+  (function(){
+    var PERFIL = 'https://br.pinterest.com/fabuladigital/';
+    var wrap = document.getElementById('pinEmbed'), grid = document.getElementById('pinGrid'), box = document.getElementById('pinWrap'), acoes = document.getElementById('pinActions');
+    if(!wrap || !grid || !box) return;
+    var iniciou = false, timer = null;
+    function log(m){ try{ console.info('[Pinterest] ' + m); }catch(e){} }
+    function ok(){ return !!wrap.querySelector('span, iframe'); }
+    function mostraFallback(on){ grid.style.display = on ? '' : 'none'; if(acoes) acoes.style.display = on ? '' : 'none'; }
+    function falhou(){ if(ok()) return; log('o widget não respondeu; mostrando o grid de imagens'); wrap.hidden = true; wrap.innerHTML = ''; mostraFallback(true); iniciou = false; }
+    /* deixa só uma fileira de pins: esconde o cabeçalho (foto + nome do perfil) e a barra de rolagem,
+       e mantém embaixo o botão "Siga no Pinterest" do próprio widget */
+    function ajusta(){
+      var raiz = wrap.querySelector('span'); if(!raiz) return;
+      var filhos = [].slice.call(raiz.children).filter(function(e){ return e.offsetHeight > 0; });
+      if(filhos.length >= 3 && filhos[0].offsetHeight < 120) filhos[0].style.display = 'none';
+      [].forEach.call(wrap.querySelectorAll('*'), function(e){ if(/(auto|scroll)/.test(getComputedStyle(e).overflowY)) e.style.overflowY = 'hidden'; });
+    }
+    function ancora(w){
+      var cols = Math.max(2, Math.ceil((w - 24) / 236));
+      var sw = Math.min(236, Math.floor((w - 24) / cols)), sh = Math.round(sw * 1.39) + 3;   // uma fileira de pins
+      wrap.innerHTML = '<a data-pin-do="embedUser" data-pin-board-width="' + w + '" data-pin-scale-height="' + sh + '" data-pin-scale-width="' + sw + '" href="' + PERFIL + '"></a>';
+    }
+    function carregar(){
+      if(iniciou) return; iniciou = true;
+      var w = Math.max(300, Math.min(1440, box.clientWidth || 1000));
+      wrap.hidden = false; ancora(w); log('carregando (largura ' + w + ')');
+      new MutationObserver(function(){ if(ok()){ mostraFallback(false); ajusta(); } }).observe(wrap, {childList:true, subtree:true});
+      setTimeout(ajusta, 1500); setTimeout(ajusta, 4000); setTimeout(ajusta, 8000);
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://assets.pinterest.com/js/pinit.js';
+      s.onerror = function(){ log('não consegui baixar o pinit.js (bloqueador de anúncios/rastreadores?)'); falhou(); };
+      document.body.appendChild(s);
+      // 1ª tentativa na largura total; se não aparecer, tenta uma vez com 1200 px antes de desistir
+      setTimeout(function(){
+        if(ok()) return;
+        if(w > 1200 && window.PinUtils && window.PinUtils.build){ log('sem resposta com ' + w + ' px; tentando com 1200 px'); ancora(1200); window.PinUtils.build(wrap); setTimeout(falhou, 7000); }
+        else falhou();
+      }, 7000);
+    }
+    var aceito = false;
+    try{ aceito = localStorage.getItem('fabula_cookie_consent') === 'accepted'; }catch(e){}
+    if(aceito) carregar(); else log('aguardando "Aceitar" nos cookies ou o clique em "Ver os últimos pins aqui"');
+    window.addEventListener('fabula:cookies-aceitos', carregar);
+    var bt = document.getElementById('pinLoad'); if(bt) bt.addEventListener('click', carregar);
+  })();
+</script>
+
+<script>
+  /* Livros do banner: ao passar o mouse (ou tocar / focar com o teclado) o livro vira e mostra a capa.
+     A escolha do livro usa a posição "em repouso" das lombadas, assim não pisca quando os livros se afastam. */
+  (function(){
+    var box = document.getElementById('livros'); if(!box) return;
+    var slots = [].slice.call(box.querySelectorAll('.slot')), rest = [], atual = -1, alvo = -1, espera = null;
+    function marca(i){
+      if(i === atual) return; atual = i;
+      slots.forEach(function(s,n){ var on = n === i; s.classList.toggle('on', on); s.setAttribute('aria-pressed', on); });
+    }
+    function mede(){
+      var antes = atual; slots.forEach(function(s){ s.style.transition = 'none'; s.classList.remove('on'); });
+      var r = box.getBoundingClientRect(), c = r.left + r.width/2;
+      rest = slots.map(function(s){ var b = s.getBoundingClientRect(); return {l:b.left-c, r:b.right-c}; });
+      void box.offsetWidth; slots.forEach(function(s,n){ s.style.transition = ''; if(n === antes) s.classList.add('on'); });
+    }
+    function indiceEm(x){
+      for(var i=0;i<rest.length;i++){ if(x < rest[i].r + 4) return i; } return rest.length-1;
+    }
+    box.addEventListener('pointermove', function(e){
+      if(e.pointerType === 'touch' || !rest.length) return;
+      var r = box.getBoundingClientRect(), i = indiceEm(e.clientX - (r.left + r.width/2));
+      if(i === alvo) return; alvo = i; clearTimeout(espera); espera = setTimeout(function(){ marca(i); }, 90);
+    });
+    box.addEventListener('pointerleave', function(e){ if(e.pointerType !== 'touch'){ clearTimeout(espera); alvo = -1; marca(-1); } });
+    slots.forEach(function(s,n){
+      s.addEventListener('click', function(){ marca(atual === n ? -1 : n); });
+      s.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); marca(atual === n ? -1 : n); } if(e.key === 'Escape') marca(-1); });
+      s.addEventListener('focus', function(){ if(s.matches(':focus-visible')) marca(n); });
+      s.addEventListener('blur', function(){ setTimeout(function(){ if(!box.contains(document.activeElement)) marca(-1); }, 0); });
+    });
+    document.addEventListener('pointerdown', function(e){ if(!box.contains(e.target)) marca(-1); });
+    /* encolhe o nome na capa se a fonte (que carrega depois) ficar mais larga que a capa */
+    function ajustaNomes(){
+      slots.forEach(function(s){
+        var t = s.querySelector('.cover strong'); s.style.setProperty('--fit', 1); var f = 1;
+        while(t.scrollWidth > t.clientWidth + 1 && f > .45){ f -= .04; s.style.setProperty('--fit', f.toFixed(2)); }
+      });
+    }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(ajustaNomes);
+    setTimeout(ajustaNomes, 1500);
+    window.addEventListener('resize', function(){ marca(-1); mede(); ajustaNomes(); });
+    window.addEventListener('load', mede); setTimeout(mede, 1400); mede();
+  })();
+</script>
+<script>
+  /* pausa os brilhos quando o banner sai da tela (economiza processamento) */
+  (function(){ var sp = document.querySelector('.sparkles'), tw = document.querySelector('.top-wrap');
+    if(!sp || !tw || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(e){ sp.classList.toggle('pausado', !e[0].isIntersecting); }).observe(tw); })();
+</script>
 </body>
 </html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre · Fábula Digital</title>
+<meta name="description" content="Conheça a Fábula Digital: design para eventos que transforma afeto em arte. A história, a fundadora e o jeito de criar.">
+<link rel="canonical" href="https://fabuladigital.com.br/sobre.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7D79D8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fábula Digital">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sobre · Fábula Digital">
+<meta property="og:description" content="Conheça a Fábula Digital: design para eventos que transforma afeto em arte. A história, a fundadora e o jeito de criar.">
+<meta property="og:url" content="https://fabuladigital.com.br/sobre.html">
+<meta property="og:image" content="https://fabuladigital.com.br/midia/capa-compartilhamento.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fábula Digital — design para eventos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sobre · Fábula Digital">
+<meta name="twitter:description" content="Conheça a Fábula Digital: design para eventos que transforma afeto em arte. A história, a fundadora e o jeito de criar.">
+<meta name="twitter:image" content="https://fabuladigital.com.br/midia/capa-compartilhamento.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Fonte script (Guyot Headline Italic) — Playfair Display itálica é a
+     substituta visual até você ter o arquivo da fonte real. */
+  :root{
+    --purple:#7D79D8; --blue:#B3DBFF; --lavender:#BDB7FF; --pink:#F1B3FF; --mint:#C2F9DC;
+    --ink:#3B2E73; --bg-tint:#F6F4FE; --white:#FFFFFF; --placeholder-border:#C9BEEF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Quicksand', sans-serif; color:var(--ink); background:var(--white); line-height:1.55;}
+  em{ font-family:'Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; color:var(--pink); font-size:1em;}
+
+  .ph-img{ width:100%; display:block; object-fit:cover;
+    background:repeating-linear-gradient(135deg, #E4DEF7, #E4DEF7 10px, #EFEAFA 10px, #EFEAFA 20px);
+    border:2px dashed var(--placeholder-border); border-radius:14px; color:#8A7FC0; font-size:0.72rem; text-align:center;}
+
+  header{ display:flex; align-items:center; justify-content:space-between; padding:18px 6%; background:var(--white);}
+  .logo img{ height:34px;}
+  nav ul{ list-style:none; display:flex; gap:26px; font-weight:600; font-size:0.9rem;}
+  nav li.active{ color:var(--pink);}
+  nav a{ color:inherit; text-decoration:none;}
+
+  /* topo alinhado ao restante da página: mesma largura (1000px) e mesma margem esquerda dos cards */
+  .intro{ padding:70px 6% 50px;}
+  .intro-in{ max-width:1000px; margin:0 auto;}
+  .intro h1{ font-family:'Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; font-size:2.9rem; line-height:1.15; color:var(--purple); margin-bottom:22px;}
+  .intro p{ color:#4A3F7C; margin-bottom:8px; max-width:780px;}
+  .intro .believe{ font-family:'Quicksand', sans-serif; font-style:normal; font-weight:700; font-size:1.5rem; color:var(--purple); margin:30px 0 14px;}
+
+  .divider{ display:flex; align-items:center; justify-content:center; gap:14px; padding:30px 6%; color:var(--lavender); font-weight:600; font-size:0.9rem;}
+  .divider .line{ flex:1; max-width:120px; height:1px; background:var(--lavender);}
+
+
+  /* ===== QUEM CRIA + VALORES (unificado) ===== */
+  .creator-wrap{ background:var(--bg-tint); padding:90px 6%;}
+  .creator{ display:grid; grid-template-columns:280px 1fr; gap:50px; align-items:center; max-width:1000px; margin:0 auto;}
+  .creator .ph-img{ aspect-ratio:1; border-radius:50% 50% 50% 4%;}
+  .creator h2{ font-family:'Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; color:var(--purple); font-size:2rem; margin-bottom:16px;}
+  .creator p{ color:#4A3F7C; font-size:0.95rem; margin-bottom:22px;}
+  .pills{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .pill{ position:relative; border:1.5px solid var(--purple); color:var(--purple); border-radius:30px; padding:12px 14px; text-align:center; font-family:'Guyot Headline','Playfair Display',serif; font-style:italic; font-size:1.2rem; cursor:default;}
+  .pill .tip{ position:absolute; bottom:130%; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff;
+    padding:10px 14px; border-radius:12px; font-family:'Quicksand',sans-serif; font-style:normal; font-weight:500;
+    font-size:0.78rem; width:190px; text-align:center; line-height:1.4; opacity:0; visibility:hidden;
+    transition:opacity .18s; pointer-events:none; z-index:10;}
+  .pill .tip::after{ content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--ink);}
+  .pill:hover .tip, .pill.active .tip{ opacity:1; visibility:visible;}
+
+  /* ===== JORNADA (linha conectada) ===== */
+  .journey{ padding:90px 6%;}
+  .journey h2{ text-align:center; color:var(--purple); font-size:1.7rem; margin-bottom:60px;}
+  .timeline{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; max-width:1000px; margin:0 auto; position:relative;}
+  .timeline::before{ content:''; position:absolute; top:40px; left:10%; right:10%; height:2px; background:var(--placeholder-border); z-index:0;}
+  .stop{ text-align:center; position:relative; z-index:1;}
+  .stop .ph-img{ width:80px; height:80px; border-radius:50%; margin:0 auto 16px; font-size:0.62rem; border-width:3px; border-color:var(--white); box-shadow:0 0 0 2px var(--placeholder-border);}
+  .stop .year{ font-weight:700; color:var(--purple); margin-bottom:8px;}
+  .stop p{ font-size:0.85rem; color:#4A3F7C;}
+
+  .cta{ text-align:center; padding:90px 6%; background:var(--bg-tint);}
+  .cta p.pre{ color:#8A7FC0; margin-bottom:24px;}
+  .cta .icon3d{ width:100px; height:100px; margin:0 auto 20px; border-radius:50%;
+    background:conic-gradient(from 200deg, #BDB7FF, #B3DBFF, #F1B3FF, #BDB7FF);
+    box-shadow: inset -6px -6px 14px rgba(255,255,255,.6), inset 6px 6px 14px rgba(120,90,200,.2), 0 8px 18px rgba(125,121,216,.25);}
+  .cta h2{ font-size:1.8rem; color:var(--purple); margin-bottom:30px;}
+  .btn{ display:inline-block; background:var(--pink); color:var(--ink); padding:14px 30px; border-radius:30px; font-weight:700; text-decoration:none;}
+
+  footer{ padding:60px 6% 40px; color:#7A6FB0; font-size:0.85rem; text-align:center; background:var(--white);}
+  footer nav{ margin-top:16px;} footer nav a{ color:#7A6FB0; margin:0 10px; text-decoration:underline; font-weight:400;}
+
+  @media(max-width:800px){
+    .creator{ grid-template-columns:1fr; text-align:center;}
+    .pills{ grid-template-columns:repeat(2,1fr);}
+    .timeline{ grid-template-columns:repeat(2,1fr);}
+    .timeline::before{ display:none;}
+    nav ul{ display:none;}
+  }
+</style>
+<style id="menu-mobile">
+  header{ position:relative; }
+  .menu-toggle{ display:none; background:#F6F4FE; border:0; width:44px; height:44px; border-radius:50%; cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px; flex-shrink:0; }
+  .menu-toggle span{ display:block; width:20px; height:2px; background:#5F58C4; border-radius:2px; }
+  @media(max-width:800px){
+    .menu-toggle{ display:flex; }
+    header nav ul{ display:none !important; }
+    header.open nav ul{ display:flex !important; flex-direction:column; gap:0 !important; position:absolute; top:100%; left:6%; right:6%; background:#fff; border-radius:20px; box-shadow:0 12px 30px rgba(59,46,115,.22); padding:10px 0; z-index:60; }
+    header.open nav ul li{ padding:13px 24px; }
+    header.open nav ul li a{ display:block; }
+  }
+  .ph-img{ border-width:0 !important; background:#F6F4FE; }
+  .stop .ph-img{ border-width:3px !important; }
+  .wrap a{ color:#7D79D8; }
+</style>
+<style id="header-v2">
+  /* ícone da marca à esquerda; menu à direita; link da página atual em roxo (o rosa não tinha contraste no branco) */
+  header .logo img{ height:46px; width:auto; display:block; filter:drop-shadow(0 2px 5px rgba(95,88,196,.28)); }
+  header nav li.active, header nav li.active a{ color:#5F58C4 !important; font-weight:700; }
+  header nav a:hover{ color:#5F58C4; }
+</style>
+<style id="sobre-header-roxo">
+  /* menu igual ao do Blog: pílula clara sobre o roxo da faixa de fotos */
+  header{ background:#7D79D8; padding:16px 6%; }
+  .header-right{ display:flex; align-items:center; }
+  .nav-pill{ display:flex; align-items:center; height:50px; padding:0 34px; background:#F6F4FE; border-radius:999px; box-shadow:0 4px 16px rgba(125,121,216,.14); }
+  .nav-pill nav ul{ gap:26px; font-size:.92rem; }
+  header .logo img{ filter:drop-shadow(0 2px 6px rgba(40,30,110,.3)); }
+  @media(max-width:800px){ .nav-pill{ background:none; box-shadow:none; padding:0; height:auto; } }
+</style>
+<style id="sobre-v2">
+  .cta .cta-photo{ width:220px; height:220px; border-radius:50%; object-fit:cover; margin:0 auto 26px; display:block; border:6px solid #fff; box-shadow:0 12px 30px rgba(125,121,216,.32); }
+  @media(max-width:800px){ .intro h1{ font-size:2.2rem; } .cta .cta-photo{ width:180px; height:180px; } }
+</style>
+<style id="rodape-legal">.rodape-legal{ display:block; margin-top:6px; font-size:.8rem; opacity:.9; }</style>
+<style id="sobre-banner">
+  .intro{ position:relative; padding-top:88px; padding-bottom:80px; }
+  .intro-in{ position:relative; }
+  .blog-banner{ --pw:clamp(104px, 9.6vw, 150px); position:relative; }
+  /* decoração leve: bolinhas e estrelas */
+  .bb-deco{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .bb-deco .d{ position:absolute; left:var(--x); top:var(--y); width:var(--s); height:var(--s); border-radius:50%; background:var(--c); opacity:.9; }
+  .bb-deco .st{ position:absolute; left:var(--x); top:var(--y); width:var(--s); height:var(--s); }
+  .bb-deco .st svg{ width:100%; height:100%; fill:var(--c); }
+  @media(max-width:800px){ .bb-deco .d:nth-child(n+5), .bb-deco .st:nth-of-type(n+3){ display:none; } }
+
+  /* livrinho (brochura) com marcador de página "Sobre", à direita do título */
+  .bb-book{ position:absolute; right:40px; top:70px; display:block; width:78px; height:106px; transform:rotate(-4deg); transition:transform .45s cubic-bezier(.25,.75,.25,1); }
+  .bb-book::before{ content:''; position:absolute; right:-6px; top:5px; bottom:-3px; width:8px; border-radius:0 3px 3px 0; background:repeating-linear-gradient(0deg,#F3E9DA 0 2px,#FFFBF3 2px 4px); }
+  .bb-cover{ position:absolute; inset:0; border-radius:3px 9px 9px 3px; background:linear-gradient(135deg,#BDB7FF,#9892EC);
+    box-shadow:inset 8px 0 0 rgba(61,50,140,.26), inset 10px 0 0 rgba(255,255,255,.2), 0 12px 20px rgba(95,88,196,.3); display:flex; align-items:center; justify-content:center; }
+  .bb-star{ color:#fff; font-size:27px; line-height:1; font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols','DejaVu Sans',sans-serif; margin-left:6px; }
+  .bb-ribbon{ position:absolute; top:-30px; left:46px; z-index:2; width:24px; height:74px; background:#F1B3FF; clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%); display:flex; justify-content:center; padding-top:9px; }
+  .bb-ribbon span{ writing-mode:vertical-rl; font-family:'Quicksand',sans-serif; font-weight:700; font-size:11.5px; letter-spacing:.07em; color:#3B2E73; }
+  .intro p{ max-width:780px; }
+  @media(max-width:800px){
+    .bb-book{ position:relative; right:auto; top:auto; margin:34px auto 6px; }
+    .intro p{ max-width:780px; }
+  }
+
+  /* faixa roxa + polaroids em uma única linha, "pendurando" na borda de baixo da faixa */
+  .bb-band{ position:relative; background:#7D79D8; padding:64px 6% 46px; margin:0; }
+  .bb-quote{ margin:0 auto 22px; max-width:900px; text-align:center; color:#fff; font-family:'Quicksand',sans-serif; font-style:normal; font-weight:600; font-size:clamp(.85rem,1.5vw,1.16rem); line-height:1.35; }
+  .bb-row{ list-style:none; display:flex; justify-content:center; align-items:flex-start; gap:calc(var(--pw)*.07); margin:0 -3%; padding:0; }
+  .pol{ flex:none; width:var(--pw); background:#fff; padding:calc(var(--pw)*.06) calc(var(--pw)*.06) calc(var(--pw)*.2); border-radius:3px; --r:-2.5deg;
+    box-shadow:0 10px 24px rgba(48,36,110,.28), 0 1px 3px rgba(48,36,110,.18); transform:rotate(var(--r)); transition:transform .5s cubic-bezier(.25,.75,.25,1), box-shadow .5s; }
+  .pol:nth-child(even){ --r:2deg; margin-top:calc(var(--pw)*.04); }
+  .pol:nth-child(3n){ --r:-1deg; }
+  .pol img{ display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; background:#EFEAFA; border:0 !important; border-radius:0 !important; user-select:none; -webkit-user-drag:none; }
+  .pol:hover{ transform:rotate(0) translateY(-10px) scale(1.07); z-index:3; box-shadow:0 18px 32px rgba(48,36,110,.34); }
+  @media(max-width:900px){
+    .blog-banner{ --pw:122px; }
+    .bb-row{ justify-content:flex-start; overflow-x:auto; padding:18px 7% 8px; margin:0 -6%; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .bb-row::-webkit-scrollbar{ display:none; }
+    .pol{ scroll-snap-align:center; }
+    .intro{ padding-top:56px; padding-bottom:56px; }
+  }
+
+  /* ===== letreiro (igual ao da home) ===== */
+  .marquee{ background:#7d79d8; color:#fff; overflow:hidden; white-space:nowrap; padding:16px 0; margin:0; }
+  .marquee-track{ display:inline-flex; animation:letreiro 38s linear infinite; will-change:transform; }
+  .marquee-group{ display:inline-flex; flex-shrink:0; }
+  .marquee-group span{ font-family:'Guyot Headline','Playfair Display',Georgia,serif; font-style:italic; font-weight:600; font-size:1.45rem; padding:0 .55em; }
+  .marquee-group span[aria-hidden]{ font-style:normal; font-weight:400; font-family:'Segoe UI Symbol','Noto Sans Symbols 2','Apple Symbols','DejaVu Sans',sans-serif; }
+  .marquee:hover .marquee-track{ animation-play-state:paused; }
+  @keyframes letreiro{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media(prefers-reduced-motion:reduce){ .marquee-track{ animation-duration:90s; } }
+  @media(prefers-reduced-motion:reduce){ .pol{ transition:none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><a href="index.html" aria-label="Fábula Digital — página inicial"><img src="assets/icone-fabula.png" alt="Fábula Digital" width="29" height="46"></a></div>
+  <div class="header-right"><div class="nav-pill"><nav><ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="active"><a href="sobre.html">Sobre</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="orcamento.html">Orçamento</a></li>
+      <li><a href="contato.html">Fale Conosco</a></li>
+    </ul></nav></div></div>
+  <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ===== BANNER: faixa roxa com as fotos da história da Fábula (polaroids em uma linha) =====
+     Pra trocar fotos: edite os <li class="pol"> abaixo (imagens quadradas em imagens/blog/pol-*.jpg) -->
+<section class="blog-banner" aria-label="Fotos da história da Fábula">
+  <div class="bb-band">
+    <p class="bb-quote">A Fábula já existia na minha história antes mesmo de eu me dar conta...</p>
+    <ul class="bb-row">
+      <li class="pol"><img src="imagens/blog/pol-1-memorias.jpg" alt="Foto antiga de uma festa de aniversário com balões e bolo" width="380" height="380" draggable="false"></li>
+      <li class="pol"><img src="imagens/blog/pol-2-2014.jpg" alt="Lembrancinha do Chá da Ivana, com tag de zebra" width="380" height="380" draggable="false"></li>
+      <li class="pol"><img src="imagens/blog/pol-3-2015-mesa.jpg" alt="Mesa de festa com tema Minnie em rosa e preto" width="380" height="380" draggable="false"></li>
+      <li class="pol"><img src="imagens/blog/pol-4-2015-lembrancinha.jpg" alt="Lembrancinha de casamento com laço e tag redonda" width="380" height="380" draggable="false"></li>
+      <li class="pol"><img src="imagens/blog/pol-5-2017.jpg" alt="Convite em formato de tenda de circo" width="380" height="380" draggable="false"></li>
+      <li class="pol"><img src="imagens/blog/pol-6-2020.jpg" alt="Cartaz do chá rifa do Pyetro" width="380" height="380" draggable="false"></li>
+      <li class="pol"><img src="imagens/blog/pol-7-tv.jpg" alt="Reportagem na TV sobre rifa online" width="380" height="380" draggable="false"></li>
+      <li class="pol"><img src="imagens/blog/pol-8-2021.jpg" alt="Toppers de leãozinho em docinhos" width="380" height="380" draggable="false"></li>
+      <li class="pol"><img src="imagens/blog/pol-9-2023.jpg" alt="Convites e vales de aniversário com arco-íris" width="380" height="380" draggable="false"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="intro"><div class="intro-in">
+  <h1>Transformamos <em>afeto</em> em arte</h1>
+  <p>Entre a sua ideia e o grande dia existe um universo de detalhes. A Fábula Digital traduz o caos criativo em significado e, com processos claros, cuida de cada etapa para que você possa, simplesmente, viver o capítulo dos seus sonhos.</p>
+  <div class="believe">Acreditamos que...</div>
+  <p><strong>Toda vida merece ser celebrada.</strong> Mas sabemos que, em meio ao excesso de informação, planejar pode parecer cansativo em vez de prazeroso. Nossa missão é devolver a leveza a esse processo — unindo o encanto do artesanal e do autoral à precisão da tecnologia e suas infinitas possibilidades.</p>
+</div></section>
+
+
+
+
+
+
+<div class="creator-wrap">
+  <section class="creator">
+    <img class="ph-img" src="imagens/sobre/monica-fundadora.jpg" alt="Mônica Oliveira, fundadora da Fábula Digital">
+    <div>
+      <h2>Quem cria</h2>
+      <p>Mônica Oliveira, fundadora e designer por formação, é a "fada madrinha" por trás de cada evento afetivo. Com um olhar sensível que busca a essência além da aparência, atua como diretora criativa de projetos exclusivos — transformando histórias reais em contos de fadas, sempre em busca das melhores técnicas e materiais para uma experiência cativante do início ao fim.</p>
+      <div class="pills">
+        <div class="pill">Beleza<span class="tip">A estética é a nossa linguagem da emoção</span></div>
+        <div class="pill">Primor<span class="tip">Fundamentamos nossas entregas na qualidade</span></div>
+        <div class="pill">Coautoria<span class="tip">Ouvir o cliente é a primeira etapa do nosso processo</span></div>
+        <div class="pill">Alegria<span class="tip">O entusiasmo de traduzir datas e histórias especiais</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="marquee" role="img" aria-label="Apaixonados por celebrar"><div class="marquee-track" aria-hidden="true"><div class="marquee-group"><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span></div><div class="marquee-group"><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span><span>Apaixonados por celebrar</span><span aria-hidden="true">✶</span></div></div></div>
+
+<section class="journey">
+  <h2>Nossa jornada</h2>
+  <div class="timeline">
+    <div class="stop">
+      <img class="ph-img" src="imagens/sobre/marca-2017.jpg" alt="Marca da Fábula em 2017">
+      <div class="year">2017</div>
+      <p>Ideia inicial e abertura da lojinha no Elo7 — ainda sem produtos, só a vontade de fazer acontecer.</p>
+    </div>
+    <div class="stop">
+      <img class="ph-img" src="imagens/sobre/marca-2020.jpg" alt="Marca da Fábula em 2020">
+      <div class="year">2020</div>
+      <p>Um chá rifa viraliza no Pinterest e a lojinha, até então em espera, ganha vida.</p>
+    </div>
+    <div class="stop">
+      <img class="ph-img" src="imagens/sobre/marca-2021.jpg" alt="Marca da Fábula em 2021">
+      <div class="year">2021</div>
+      <p>Nova logo e posicionamento — o momento de sair do improviso e transformar o hobby em profissão.</p>
+    </div>
+    <div class="stop">
+      <img class="ph-img" src="imagens/sobre/marca-2026.jpg" alt="Marca da Fábula em 2026">
+      <div class="year">2026</div>
+      <p>A loja online ganha mais itens, os produtos físicos entram no catálogo, e o processo criativo fica ainda mais voltado à experiência do cliente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <p class="pre">E, para as próximas eras, novas histórias e muitos finais felizes!</p>
+  <img class="cta-photo" src="imagens/sobre/cta-capitulos.jpg" alt="Mônica, fundadora da Fábula Digital, com as mãos abertas e uma luz mágica" loading="lazy">
+  <h2>Prontos para criar outros capítulos?</h2>
+  <a class="btn" href="orcamento.html">Solicite um orçamento</a>
+</section>
+
+<footer>
+  Fábula Digital © Todos os direitos reservados<span class="rodape-legal">CNPJ 44.152.610/0001-86 · Paracambi — RJ</span>
+  <nav><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a></nav>
+</footer>
+
+<!-- ===== AVISO DE COOKIES (LGPD) ===== -->
+<div id="cookieBanner" class="cookie-banner">
+  <p>Usamos cookies para melhorar sua experiência no site. Ao continuar navegando, você concorda com nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="cookie-btns">
+    <button onclick="cookieConsent('rejected')" class="cookie-btn ghost">Rejeitar</button>
+    <button onclick="cookieConsent('accepted')" class="cookie-btn">Aceitar</button>
+  </div>
+</div>
+<style>
+  .cookie-banner{ position:fixed; left:0; right:0; bottom:0; z-index:200; background:var(--ink,#3B2E73); color:#fff; padding:18px 6%; display:none; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; font-family:'Quicksand',sans-serif; font-size:0.85rem;}
+  .cookie-banner.show{ display:flex;}
+  .cookie-banner a{ color:#fff; text-decoration:underline;}
+  .cookie-btns{ display:flex; gap:10px; flex-shrink:0;}
+  .cookie-btn{ border:none; padding:10px 20px; border-radius:20px; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:'Quicksand',sans-serif;}
+  .cookie-btn:not(.ghost){ background:var(--pink,#F1B3FF); color:var(--ink,#3B2E73);}
+  .cookie-btn.ghost{ background:transparent; border:1.5px solid rgba(255,255,255,.6); color:#fff;}
+  @media(max-width:600px){ .cookie-banner{ flex-direction:column; align-items:flex-start;} }
+</style>
+<script>
+  (function(){
+    var consent = localStorage.getItem('fabula_cookie_consent');
+    if(!consent){ document.getElementById('cookieBanner').classList.add('show'); }
+  })();
+  function cookieConsent(choice){
+    localStorage.setItem('fabula_cookie_consent', choice);
+    document.getElementById('cookieBanner').classList.remove('show');
+  }
+  // valores: toque pra abrir a dica no celular (no desktop já funciona com hover)
+  document.querySelectorAll('.pill').forEach(function(p){
+    p.addEventListener('click', function(){
+      document.querySelectorAll('.pill').forEach(function(x){ if(x !== p) x.classList.remove('active'); });
+      p.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>

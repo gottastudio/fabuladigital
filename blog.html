@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contos de Fábula · Blog da Fábula Digital</title>
+<meta name="description" content="Processos criativos, bastidores e inspiração para quem ama celebrar. O blog da Fábula Digital.">
+<link rel="canonical" href="https://fabuladigital.com.br/blog.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7D79D8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fábula Digital">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Contos de Fábula · Blog da Fábula Digital">
+<meta property="og:description" content="Processos criativos, bastidores e inspiração para quem ama celebrar. O blog da Fábula Digital.">
+<meta property="og:url" content="https://fabuladigital.com.br/blog.html">
+<meta property="og:image" content="https://fabuladigital.com.br/midia/capa-compartilhamento.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fábula Digital — design para eventos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contos de Fábula · Blog da Fábula Digital">
+<meta name="twitter:description" content="Processos criativos, bastidores e inspiração para quem ama celebrar. O blog da Fábula Digital.">
+<meta name="twitter:image" content="https://fabuladigital.com.br/midia/capa-compartilhamento.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7D79D8; --blue:#B3DBFF; --lavender:#BDB7FF; --pink:#F1B3FF; --mint:#C2F9DC; --gold:#E8B646;
+    --ink:#3B2E73; --bg-tint:#F6F4FE; --white:#FFFFFF; --placeholder-border:#C9BEEF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Quicksand', sans-serif; color:var(--ink); background:var(--white); line-height:1.55;}
+  em{ font-family:'Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; color:var(--pink);}
+  .ph-img{ width:100%; display:block; object-fit:cover;
+    background:repeating-linear-gradient(135deg, #E4DEF7, #E4DEF7 10px, #EFEAFA 10px, #EFEAFA 20px);
+    border:2px dashed var(--placeholder-border); border-radius:16px; color:#8A7FC0; font-size:0.75rem; text-align:center;}
+
+  header{ display:flex; align-items:center; justify-content:space-between; padding:18px 6%; background:var(--white);}
+  .logo img{ height:34px;}
+  nav ul{ list-style:none; display:flex; gap:24px; font-weight:600; font-size:0.88rem;}
+  nav li.active{ color:var(--pink);}
+  nav a{ color:inherit; text-decoration:none;}
+
+  .intro{ text-align:center; padding:60px 6% 20px;}
+  .intro h1{ font-size:2rem; color:var(--purple); margin-bottom:10px;}
+  .intro p{ color:#8A7FC0; font-size:0.92rem;}
+
+  .featured{ display:grid; grid-template-columns:1.1fr 1fr; gap:36px; max-width:1000px; margin:40px auto; padding:0 6%; align-items:center;}
+  .featured .ph-img{ aspect-ratio:4/3;}
+  .featured .tag{ display:inline-block; background:var(--pink); color:var(--ink); font-size:0.7rem; font-weight:700; padding:4px 12px; border-radius:10px; margin-bottom:12px;}
+  .featured h2{ font-size:1.5rem; color:var(--purple); margin-bottom:12px; line-height:1.3;}
+  .featured p{ color:#4A3F7C; font-size:0.9rem; margin-bottom:16px;}
+  .meta{ font-size:0.78rem; color:#9A90C0; margin-bottom:18px;}
+  .btn{ display:inline-block; background:var(--purple); color:var(--white); padding:12px 26px; border-radius:26px; font-weight:700; text-decoration:none; font-size:0.85rem;}
+  .btn.outline{ background:transparent; border:2px solid var(--purple); color:var(--purple);}
+
+  .recent{ max-width:1000px; margin:60px auto 0; padding:0 6%;}
+  .recent h2{ color:var(--purple); font-size:1.2rem; margin-bottom:26px;}
+  .rgrid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:34px;}
+  .post .ph-img{ aspect-ratio:16/10; margin-bottom:14px;}
+  .post .tag{ font-size:0.68rem; font-weight:700; color:var(--purple); text-transform:uppercase; letter-spacing:.03em;}
+  .post h3{ font-size:1rem; color:var(--ink); margin:6px 0 8px;}
+  .post p{ font-size:0.85rem; color:#4A3F7C; margin-bottom:8px;}
+  .post a{ color:inherit; text-decoration:none;}
+  .center{ text-align:center; margin-bottom:70px;}
+
+  .gold{ max-width:900px; margin:0 auto 80px; padding:0 6%;}
+  .gold-card{ background:linear-gradient(135deg, #FFF8E8, #FDF0FA); border:1.5px solid var(--gold); border-radius:24px; padding:36px 32px; display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:flex-start;}
+  .gold-card .crown{ width:56px; height:56px; border-radius:50%; background:conic-gradient(from 90deg,#f5e3a8,#e8b646,#fff3c9,#e8b646); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1.4rem;}
+  .gold-card h3{ font-family:'Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; color:#B5872C; font-size:1.5rem; margin-bottom:8px;}
+  .gold-card p.comment{ color:var(--ink); font-size:0.95rem; font-style:italic; margin-bottom:12px;}
+  .gold-card .who{ font-size:0.8rem; color:#8A7FC0; font-weight:600;}
+  .gold-card .cta{ margin-top:16px; font-size:0.8rem; color:#B5872C; font-weight:700;}
+
+  .gallery{ max-width:1000px; margin:0 auto 80px; padding:0 6%;}
+  .gallery h2{ text-align:center; color:var(--purple); font-size:1.3rem; margin-bottom:30px;}
+  .ggrid{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:140px; gap:14px;}
+  .ggrid .ph-img{ border-radius:14px; font-size:0.68rem; height:100%;}
+  .ggrid .big{ grid-column:span 2; grid-row:span 2;}
+
+  .newsletter{ background:var(--pink); color:var(--ink); text-align:center; padding:60px 6%; max-width:1000px; margin:0 auto; border-radius:32px;}
+  .newsletter h2{ font-size:1.4rem; margin-bottom:8px;}
+  .newsletter p{ font-size:0.88rem; opacity:.85; margin-bottom:24px;}
+  .newsletter form{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; max-width:460px; margin:0 auto;}
+  .newsletter input{ flex:1; min-width:200px; padding:12px 16px; border-radius:24px; border:none; font-family:'Quicksand'; font-size:0.88rem;}
+  .newsletter button{ background:var(--white); color:var(--purple); border:none; padding:12px 26px; border-radius:24px; font-weight:700; font-size:0.85rem; cursor:pointer;}
+
+  .socialbar{ background:var(--purple); color:var(--white); text-align:center; padding:50px 6%; margin-top:70px;}
+  .socialbar h2{ font-size:1.3rem; margin-bottom:8px;}
+  .socialbar p{ font-size:0.88rem; opacity:.85; margin-bottom:22px;}
+  .sicons{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+  .sicons a{ display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.14); border:1.5px solid rgba(255,255,255,.5); color:var(--white); padding:10px 20px; border-radius:24px; text-decoration:none; font-size:0.85rem; font-weight:600;}
+
+  footer{ padding:60px 6% 40px; color:#7A6FB0; font-size:0.85rem; text-align:center; background:var(--bg-tint);}
+  footer nav{ margin-top:16px;} footer nav a{ color:#7A6FB0; margin:0 10px; text-decoration:underline; font-weight:400;}
+
+  @media(max-width:800px){
+    .featured{ grid-template-columns:1fr;} .rgrid{ grid-template-columns:1fr;}
+    .gold-card{ grid-template-columns:1fr; text-align:center;} .gold-card .crown{ margin:0 auto;}
+    .ggrid{ grid-template-columns:repeat(2,1fr);} .ggrid .big{ grid-column:span 2;}
+    nav ul{ display:none;}
+  }
+</style>
+<style id="menu-mobile">
+  header{ position:relative; }
+  .menu-toggle{ display:none; background:#F6F4FE; border:0; width:44px; height:44px; border-radius:50%; cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px; flex-shrink:0; }
+  .menu-toggle span{ display:block; width:20px; height:2px; background:#5F58C4; border-radius:2px; }
+  @media(max-width:800px){
+    .menu-toggle{ display:flex; }
+    header nav ul{ display:none !important; }
+    header.open nav ul{ display:flex !important; flex-direction:column; gap:0 !important; position:absolute; top:100%; left:6%; right:6%; background:#fff; border-radius:20px; box-shadow:0 12px 30px rgba(59,46,115,.22); padding:10px 0; z-index:60; }
+    header.open nav ul li{ padding:13px 24px; }
+    header.open nav ul li a{ display:block; }
+  }
+  .ph-img{ border-width:0 !important; background:#F6F4FE; }
+  .stop .ph-img{ border-width:3px !important; }
+  .wrap a{ color:#7D79D8; }
+</style>
+<style id="header-v2">
+  /* ícone da marca à esquerda; menu à direita; link da página atual em roxo (o rosa não tinha contraste no branco) */
+  header .logo img{ height:46px; width:auto; display:block; filter:drop-shadow(0 2px 5px rgba(95,88,196,.28)); }
+  header nav li.active, header nav li.active a{ color:#5F58C4 !important; font-weight:700; }
+  header nav a:hover{ color:#5F58C4; }
+</style>
+<style id="blog-v2">
+  /* ===== cabeçalho "Contos de" + logo Fábula ===== */
+  .blog-hero{ padding:46px 6% 6px; }
+  .blog-hero h1{ margin:0; line-height:1; }
+  .blog-hero .contos-de{ display:block; font-family:'Quicksand',sans-serif; font-weight:600; font-size:1.2rem; letter-spacing:.14em; color:var(--purple); margin-bottom:4px; }
+  .blog-hero .wordmark{ display:block; margin:0 auto; width:min(340px,72vw); height:auto; filter:drop-shadow(0 3px 8px rgba(95,88,196,.22)); }
+  .blog-hero p{ max-width:54ch; margin:14px auto 0; }
+
+  /* ===== slider de posts em destaque ===== */
+  .hs{ max-width:1000px; margin:30px auto 0; padding:0 6%; }
+  .hs:empty{ display:none; }
+  .hs-frame{ position:relative; border-radius:28px; overflow:hidden; background:#3B2E73; box-shadow:0 14px 34px rgba(95,88,196,.22); }
+  .hs-track{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  .hs-track::-webkit-scrollbar{ display:none; }
+  .hs-slide{ flex:0 0 100%; scroll-snap-align:start; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); min-height:420px; color:#fff; background:linear-gradient(135deg,#3B2E73 0%,#5F58C4 100%); }
+  .hs-text{ padding:44px 28px 104px 52px; display:flex; flex-direction:column; justify-content:center; }
+  .hs-text .tag{ align-self:flex-start; background:var(--pink); color:var(--ink); font-size:.7rem; font-weight:700; padding:4px 12px; border-radius:10px; }
+  .hs-text h2{ font-size:1.75rem; line-height:1.22; margin:12px 0 12px; color:#fff; }
+  .hs-text p{ font-size:.93rem; margin-bottom:12px; color:#fff; }
+  .hs-text .meta{ color:rgba(255,255,255,.82); margin-bottom:18px; }
+  .hs-text .btn{ align-self:flex-start; background:#fff; color:#5F58C4; }
+  .hs-media{ position:relative; overflow:hidden; }
+  .hs-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; border-radius:0; user-select:none; }
+  .hs-controls{ position:absolute; left:52px; bottom:30px; z-index:3; display:flex; align-items:center; gap:10px; }
+  .hs-arrow{ width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(255,255,255,.7); background:transparent; color:#fff; font-size:1.5rem; line-height:1; cursor:pointer; padding:0 0 3px; transition:background .15s; }
+  .hs-arrow:hover{ background:rgba(255,255,255,.22); }
+  .hs-dots{ display:flex; gap:8px; margin-left:8px; }
+  .hs-dot{ width:10px; height:10px; padding:0; border:0; border-radius:6px; background:rgba(255,255,255,.5); cursor:pointer; transition:width .25s, background .25s; }
+  .hs-dot[aria-current="true"]{ width:28px; background:#fff; }
+  .hs button:focus-visible, .hs a:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
+  .hs.single .hs-controls{ display:none; }
+  .hs.single .hs-text{ padding-bottom:44px; }
+  .recent.vazio h2, .recent.vazio .rgrid{ display:none; }
+  .recent.vazio{ margin-top:34px; }
+  @media(max-width:800px){
+    .hs-slide{ grid-template-columns:1fr; grid-template-rows:230px auto; min-height:0; }
+    .hs-media{ order:-1; }
+    .hs-text{ padding:26px 24px 88px; }
+    .hs-text h2{ font-size:1.45rem; }
+    .hs-controls{ left:24px; bottom:24px; }
+    .hs.single .hs-text{ padding-bottom:30px; }
+  }
+
+  /* ===== galeria clicável (sem download) ===== */
+  .g-item{ padding:0; border:0; background:#F6F4FE; border-radius:14px; overflow:hidden; cursor:zoom-in; position:relative; display:block; }
+  .g-item img{ width:100%; height:100%; object-fit:cover; display:block; border:0; border-radius:0; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none; -webkit-touch-callout:none; transition:transform .45s; }
+  .g-item:hover img{ transform:scale(1.05); }
+  .g-item:focus-visible{ outline:3px solid var(--purple); outline-offset:3px; }
+  .lb{ position:fixed; inset:0; z-index:400; background:rgba(34,24,84,.93); display:flex; align-items:center; justify-content:center; padding:56px 70px; }
+  .lb[hidden]{ display:none; }
+  .lb-stage{ position:relative; width:100%; height:100%; max-width:1300px; }
+  .lb-img{ width:100%; height:100%; background-repeat:no-repeat; background-position:center; background-size:contain; }
+  .lb-shield{ position:absolute; inset:0; }   /* camada transparente por cima da foto */
+  .lb-close, .lb-nav{ position:absolute; z-index:2; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; cursor:pointer; line-height:1; }
+  .lb-close:hover, .lb-nav:hover{ background:rgba(255,255,255,.3); }
+  .lb-close{ top:14px; right:14px; width:44px; height:44px; font-size:1.8rem; }
+  .lb-nav{ top:50%; transform:translateY(-50%); width:48px; height:48px; font-size:2rem; }
+  .lb-nav.prev{ left:12px; } .lb-nav.next{ right:12px; }
+  .lb-count{ position:absolute; bottom:16px; left:0; right:0; text-align:center; color:rgba(255,255,255,.8); font-size:.85rem; font-weight:600; }
+  .lb button:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
+  @media(max-width:800px){ .lb{ padding:60px 12px 52px; } .lb-nav{ width:40px; height:40px; font-size:1.6rem; } .lb-nav.prev{ left:6px; } .lb-nav.next{ right:6px; } }
+  @media print{ .ggrid, .lb{ display:none !important; } }
+
+  /* ===== redes sociais: ícones ===== */
+  .sicons a.sico{ width:48px; height:48px; padding:0; justify-content:center; border-radius:50%; transition:background .15s, transform .15s; }
+  .sicons a.sico svg{ width:21px; height:21px; fill:#fff; }
+  .sicons a.sico:hover, .sicons a.sico:focus-visible{ background:rgba(255,255,255,.3); transform:translateY(-2px); }
+</style>
+<style id="rodape-legal">.rodape-legal{ display:block; margin-top:6px; font-size:.8rem; opacity:.9; }</style>
+<style id="blog-v3">
+  /* ===== topo roxo (mesmo fundo do banner da home) com o menu em pílula branca ===== */
+  .blog-top{ position:relative; background:#7D79D8; }
+  .bt-media{ position:absolute; inset:0; background-size:cover; background-position:center; }
+  .bt-overlay{ position:absolute; inset:0; background:linear-gradient(rgba(70,58,170,.1),rgba(70,58,170,.1)), radial-gradient(ellipse 62% 90% at 50% 62%, rgba(64,52,160,.74) 0%, rgba(64,52,160,.55) 50%, rgba(64,52,160,.06) 100%); }
+  .blog-top header{ position:relative; z-index:3; background:transparent; padding:16px 6%; }
+  .header-right{ display:flex; align-items:center; }
+  .nav-pill{ display:flex; align-items:center; height:50px; padding:0 34px; background:#F6F4FE; border-radius:999px; box-shadow:0 4px 16px rgba(125,121,216,.14); }
+  .nav-pill nav ul{ gap:26px; font-size:.92rem; }
+  .blog-top .blog-hero{ position:relative; z-index:2; padding:30px 6% 76px; }
+  .blog-hero p{ color:#fff; font-size:1rem; font-weight:500; max-width:54ch; margin:22px auto 0; text-shadow:0 1px 12px rgba(40,30,110,.35); }
+  /* "Contos de" pequeno, à direita, encostado em cima da palavra "fábula" */
+  .blog-hero .bt-title{ --w:min(400px,76vw); display:block; width:var(--w); margin:0 auto; line-height:1; }
+  .blog-hero .bt-title .contos-de{ display:block; text-align:right; padding-right:3%; font-family:'Quicksand',sans-serif; font-weight:500; font-size:calc(var(--w)*.105); letter-spacing:0; color:#fff; margin:0 0 calc(var(--w)*-.03); position:relative; z-index:2; text-shadow:0 2px 10px rgba(40,30,110,.3); }
+  .blog-hero .bt-title .wordmark{ width:100%; height:auto; margin:0; filter:drop-shadow(0 4px 10px rgba(30,20,100,.28)); }
+  @media(max-width:800px){ .nav-pill{ background:none; box-shadow:none; padding:0; height:auto; } .blog-top .blog-hero{ padding:22px 6% 60px; } }
+
+  /* ===== banner em largura total: cor sólida à esquerda, foto à direita sumindo em degradê ===== */
+  .hs{ max-width:none; margin:0; padding:0; }
+  .hs-frame{ border-radius:0; box-shadow:none; background:#fff; }
+  .hs-slide{ display:flex; align-items:center; position:relative; min-height:480px; background:#fff; }
+  .hs-media{ position:absolute; top:0; bottom:0; right:0; left:auto; width:72%; overflow:visible;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, transparent 8%, rgba(0,0,0,.55) 30%, #000 58%); mask-image:linear-gradient(90deg, transparent 0%, transparent 8%, rgba(0,0,0,.55) 30%, #000 58%); }
+  .hs-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hs-text{ position:relative; z-index:2; max-width:min(600px,56%); padding:64px 0 110px 6%; }
+  .hs-controls{ left:6%; bottom:36px; }
+  @media(max-width:800px){
+    .hs-slide{ display:flex; flex-direction:column; align-items:stretch; min-height:0; }
+    .hs-media{ order:-1; position:relative; width:100%; height:230px; -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%); mask-image:linear-gradient(180deg,#000 55%,transparent 100%); }
+    .hs-text{ max-width:none; padding:8px 6% 96px; }
+    .hs-controls{ left:6%; }
+  }
+
+  /* texto e controles em tons de roxo (fundo branco) */
+  .hs-text h2{ color:#5F58C4; }
+  .hs-text p{ color:#4A3F7C; }
+  .hs-text .meta{ color:#9A90C0; }
+  .hs-text .btn{ background:#7D79D8; color:#fff; }
+  .hs-text .btn:hover{ background:#5F58C4; }
+  .hs-arrow{ border-color:#7D79D8; color:#7D79D8; }
+  .hs-arrow:hover{ background:#EEEBFF; }
+  .hs-dot{ background:rgba(125,121,216,.3); }
+  .hs-dot[aria-current="true"]{ background:#7D79D8; }
+  .hs button:focus-visible, .hs a:focus-visible{ outline-color:#7D79D8; }
+
+  /* ===== outros posts em linha única + botão ===== */
+  .recent{ max-width:none; margin:56px 0 0; padding:0 6%; }
+  .rgrid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin-bottom:34px; }
+  .pcard{ display:flex; flex-direction:column; gap:12px; background:#fff; border:1px solid #ECE8FA; border-radius:22px; padding:10px 10px 18px; text-decoration:none; color:var(--ink); box-shadow:0 8px 24px rgba(95,88,196,.1); transition:transform .3s, box-shadow .3s; }
+  .pcard:hover, .pcard:focus-visible{ transform:translateY(-5px); box-shadow:0 16px 30px rgba(95,88,196,.2); }
+  .pcard img{ width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:14px; display:block; }
+  .pcard .chip{ align-self:flex-start; margin:0 6px; font-size:.72rem; font-weight:700; color:#5F58C4; background:#F1EEFF; padding:4px 12px; border-radius:999px; }
+  .pcard h3{ margin:0 8px; font-size:1.05rem; line-height:1.3; font-weight:700; }
+  /* galeria na mesma largura da seção de posts */
+  .gallery{ max-width:none; margin:0 0 80px; padding:0 6%; }
+  .ggrid{ grid-auto-rows:clamp(110px,14.5vw,230px); gap:20px; }
+  @media(max-width:900px){ .ggrid{ grid-auto-rows:150px; gap:14px; } }
+  @media(max-width:900px){ .rgrid{ display:flex; overflow-x:auto; gap:14px; scroll-snap-type:x proximity; padding-bottom:8px; scrollbar-width:none; } .rgrid::-webkit-scrollbar{ display:none; } .pcard{ flex:0 0 250px; scroll-snap-align:start; } }
+</style>
+</head>
+<body>
+
+<div class="blog-top">
+  <div class="bt-media" aria-hidden="true" style="background-image:url('imagens/home/hero-iridescente.jpg')"></div>
+  <div class="bt-overlay" aria-hidden="true"></div>
+<header>
+  <div class="logo"><a href="index.html" aria-label="Fábula Digital — página inicial"><img src="assets/icone-fabula.png" alt="Fábula Digital" width="29" height="46"></a></div>
+  <div class="header-right"><div class="nav-pill"><nav><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li class="active"><a href="blog.html">Blog</a></li>
+      <li><a href="orcamento.html">Orçamento</a></li>
+      <li><a href="contato.html">Fale Conosco</a></li>
+    </ul></nav></div></div>
+  <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+</header>
+
+<section class="intro blog-hero">
+  <h1 class="bt-title"><span class="contos-de">Contos de</span><img class="wordmark" src="assets/logo-fabula-palavra.png" alt="Fábula" width="640" height="157"></h1>
+  <p>Processos criativos, tendências, bastidores e um cantinho pra trocar ideia com quem também ama celebrar.</p>
+</section>
+</div>
+
+<!-- Posts em destaque (slider). Quem aparece: os posts com  destaque: true  no posts-data.js;
+     se nenhum estiver marcado, os 3 mais recentes. Montado pelo script no fim da página. -->
+<section class="hs" id="destaques" aria-label="Posts em destaque"></section>
+
+<section class="recent">
+  <div class="rgrid" id="recentGrid"></div>
+  <div class="center"><a class="btn outline" href="blog-todos.html">Ver todos os posts</a></div>
+</section>
+
+<section class="gallery">
+  <h2>Da nossa galeria</h2>
+  <div class="ggrid" id="galeria">
+    <button type="button" class="g-item big" data-i="0" data-full="imagens/blog/galeria-1.jpg" aria-label="Ampliar foto 1 da galeria"><img src="imagens/blog/galeria-1.jpg" alt="Projeto da Fábula Digital" loading="lazy" draggable="false"></button>
+    <button type="button" class="g-item" data-i="1" data-full="imagens/blog/galeria-2.jpg" aria-label="Ampliar foto 2 da galeria"><img src="imagens/blog/galeria-2.jpg" alt="Projeto da Fábula Digital" loading="lazy" draggable="false"></button>
+    <button type="button" class="g-item" data-i="2" data-full="imagens/blog/galeria-3.jpg" aria-label="Ampliar foto 3 da galeria"><img src="imagens/blog/galeria-3.jpg" alt="Projeto da Fábula Digital" loading="lazy" draggable="false"></button>
+    <button type="button" class="g-item" data-i="3" data-full="imagens/blog/galeria-4.jpg" aria-label="Ampliar foto 4 da galeria"><img src="imagens/blog/galeria-4.jpg" alt="Projeto da Fábula Digital" loading="lazy" draggable="false"></button>
+    <button type="button" class="g-item" data-i="4" data-full="imagens/blog/galeria-5.jpg" aria-label="Ampliar foto 5 da galeria"><img src="imagens/blog/galeria-5.jpg" alt="Projeto da Fábula Digital" loading="lazy" draggable="false"></button>
+  </div>
+</section>
+
+<section class="socialbar">
+  <h2>Acompanhe o dia a dia da Fábula</h2>
+  <p>Bastidores, projetos em andamento e inspiração fresquinha, todos os dias.</p>
+  <div class="sicons">
+    <a href="https://www.instagram.com/fabuladigitall/" target="_blank" rel="noopener" class="sico" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.3.15 4.8 1.7 5 5 .06 1.3.07 1.6.07 4.8s0 3.6-.07 4.8c-.15 3.3-1.7 4.8-5 5-1.3.06-1.6.07-4.9.07s-3.6 0-4.9-.07c-3.3-.15-4.8-1.7-5-5C2.07 15.6 2.06 15.3 2.06 12s0-3.6.07-4.8c.15-3.3 1.7-4.8 5-5C8.4 2.2 8.7 2.2 12 2.2zm0 1.8c-3.17 0-3.5 0-4.7.07-2.4.1-3.5 1.2-3.6 3.6C3.6 8.5 3.6 8.8 3.6 12s0 3.5.07 4.7c.1 2.4 1.2 3.5 3.6 3.6 1.2.06 1.5.07 4.7.07s3.5 0 4.7-.07c2.4-.1 3.5-1.2 3.6-3.6.06-1.2.07-1.5.07-4.7s0-3.5-.07-4.7c-.1-2.4-1.2-3.5-3.6-3.6-1.2-.06-1.5-.07-4.7-.07zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-2.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a><a href="https://www.tiktok.com/@fabuladigital" target="_blank" rel="noopener" class="sico" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.2v13.5a3 3 0 1 1-2.5-3v-3.3a6.3 6.3 0 1 0 5.7 6.3V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3a4.4 4.4 0 0 1-4.4-4.4V2z"/></svg></a><a href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" class="sico" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8-.02-2 .2-2.9.2-.9 1.4-6 1.4-6s-.35-.7-.35-1.75c0-1.65.95-2.88 2.15-2.88 1 0 1.5.75 1.5 1.65 0 1-.65 2.5-1 3.9-.28 1.15.6 2.1 1.75 2.1 2.1 0 3.6-2.7 3.6-5.9 0-2.45-1.7-4.3-4.75-4.3-3.5 0-5.65 2.6-5.65 5.5 0 1 .3 1.7.8 2.25.22.26.25.37.17.68l-.22.88c-.08.3-.3.4-.55.3-1.5-.6-2.2-2.25-2.2-4.1 0-3.05 2.6-6.7 7.6-6.7 4.1 0 6.8 3 6.8 6.1 0 4.2-2.3 7.3-5.7 7.3-1.15 0-2.2-.62-2.57-1.3l-.7 2.7c-.25 1-1 2.2-1.5 2.95A10 10 0 1 0 12 2z"/></svg></a><a href="https://www.youtube.com/@fabuladigital" target="_blank" rel="noopener" class="sico" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c2 .6 9.4.6 9.4.6s7.4 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.5v-7l6.3 3.5-6.3 3.5z"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  Fábula Digital © Todos os direitos reservados<span class="rodape-legal">CNPJ 44.152.610/0001-86 · Paracambi — RJ</span>
+  <nav><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a></nav>
+</footer>
+
+<!-- ===== GALERIA: foto ampliada (sem botão de download; veja o script no fim) ===== -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada da galeria">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Fechar">&times;</button>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Foto anterior">&#8249;</button>
+  <div class="lb-stage"><div class="lb-img" id="lbImg" role="img" aria-label=""></div><div class="lb-shield"></div></div>
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="Próxima foto">&#8250;</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- ===== AVISO DE COOKIES (LGPD) ===== -->
+<div id="cookieBanner" class="cookie-banner">
+  <p>Usamos cookies para melhorar sua experiência no site. Ao continuar navegando, você concorda com nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="cookie-btns">
+    <button onclick="cookieConsent('rejected')" class="cookie-btn ghost">Rejeitar</button>
+    <button onclick="cookieConsent('accepted')" class="cookie-btn">Aceitar</button>
+  </div>
+</div>
+<style>
+  .cookie-banner{ position:fixed; left:0; right:0; bottom:0; z-index:200; background:var(--ink,#3B2E73); color:#fff; padding:18px 6%; display:none; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; font-family:'Quicksand',sans-serif; font-size:0.85rem;}
+  .cookie-banner.show{ display:flex;}
+  .cookie-banner a{ color:#fff; text-decoration:underline;}
+  .cookie-btns{ display:flex; gap:10px; flex-shrink:0;}
+  .cookie-btn{ border:none; padding:10px 20px; border-radius:20px; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:'Quicksand',sans-serif;}
+  .cookie-btn:not(.ghost){ background:var(--pink,#F1B3FF); color:var(--ink,#3B2E73);}
+  .cookie-btn.ghost{ background:transparent; border:1.5px solid rgba(255,255,255,.6); color:#fff;}
+  @media(max-width:600px){ .cookie-banner{ flex-direction:column; align-items:flex-start;} }
+</style>
+<script>
+  (function(){
+    var consent = localStorage.getItem('fabula_cookie_consent');
+    if(!consent){ document.getElementById('cookieBanner').classList.add('show'); }
+  })();
+  function cookieConsent(choice){
+    localStorage.setItem('fabula_cookie_consent', choice);
+    document.getElementById('cookieBanner').classList.remove('show');
+  }
+</script>
+
+<!-- posts-data.js precisa vir ANTES deste script, porque é ele que define a lista "posts" -->
+<script src="posts-data.js"></script>
+<script>
+  /* ----- posts: destaques (slider) e "mais recentes" -----
+     Destaques = posts com  destaque: true  em posts-data.js (até 5).
+     Se nenhum estiver marcado, vale o padrão: os 3 mais recentes. */
+  const porData = [...posts].sort((a,b) => new Date(b.date) - new Date(a.date));
+  let destaques = porData.filter(p => p.destaque === true).slice(0,5);
+  if(!destaques.length) destaques = porData.slice(0,3);
+  const resto = porData; // todos os posts ficam sempre na linha de baixo, mesmo os que estão no banner
+
+  (function(){
+    const box = document.getElementById('destaques');
+    if(!destaques.length) return;
+    const N = destaques.length;
+    box.classList.toggle('single', N < 2);
+    box.innerHTML = `
+      <div class="hs-frame" role="group" aria-roledescription="carrossel" aria-label="Posts em destaque">
+        <div class="hs-track" id="hsTrack" tabindex="0">
+          ${destaques.map((p,i) => `
+          <article class="hs-slide" role="group" aria-roledescription="slide" aria-label="${i+1} de ${N}">
+            <div class="hs-text">
+              <span class="tag">${p.category}</span>
+              <h2>${p.title}</h2>
+              <p>${p.excerpt}</p>
+              <div class="meta">Por Mônica Oliveira · ${p.readTime}</div>
+              <a class="btn" href="${p.url}">Ler o post completo</a>
+            </div>
+            <div class="hs-media"><img src="${p.image}" alt="" ${i ? 'loading="lazy"' : ''} draggable="false"></div>
+          </article>`).join('')}
+        </div>
+        <div class="hs-controls">
+          <button type="button" class="hs-arrow prev" aria-label="Post anterior">&#8249;</button>
+          <button type="button" class="hs-arrow next" aria-label="Próximo post">&#8250;</button>
+          <div class="hs-dots">${destaques.map((p,i) => `<button type="button" class="hs-dot" aria-label="Ir para o post ${i+1}"></button>`).join('')}</div>
+        </div>
+      </div>`;
+    const track = document.getElementById('hsTrack'), dots = [...box.querySelectorAll('.hs-dot')];
+    const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let atual = 0, timer = null, t = null;
+    const marca = () => dots.forEach((d,i) => d.setAttribute('aria-current', i === atual));
+    const vai = n => { atual = (n + N) % N; track.scrollTo({left: atual * track.clientWidth, behavior: reduz ? 'auto' : 'smooth'}); marca(); };
+    track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { atual = Math.round(track.scrollLeft / track.clientWidth); marca(); }, 90); });
+    box.querySelector('.prev').addEventListener('click', () => vai(atual - 1));
+    box.querySelector('.next').addEventListener('click', () => vai(atual + 1));
+    dots.forEach((d,i) => d.addEventListener('click', () => vai(i)));
+    track.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') vai(atual - 1); if(e.key === 'ArrowRight') vai(atual + 1); });
+    window.addEventListener('resize', () => { track.scrollTo({left: atual * track.clientWidth, behavior:'auto'}); });
+    // autoplay leve: pausa ao passar o mouse, focar ou tocar; não roda se a pessoa prefere menos movimento
+    const para = () => { clearInterval(timer); timer = null; };
+    const toca = () => { para(); if(reduz || N < 2 || document.hidden) return; timer = setInterval(() => vai(atual + 1), 7000); };
+    ['mouseenter','focusin','touchstart'].forEach(ev => box.addEventListener(ev, para, {passive:true}));
+    ['mouseleave','focusout','touchend'].forEach(ev => box.addEventListener(ev, toca, {passive:true}));
+    document.addEventListener('visibilitychange', () => document.hidden ? para() : toca());
+    marca(); toca();
+  })();
+
+  (function(){
+    const grid = document.getElementById('recentGrid');
+    if(!resto.length){ document.querySelector('.recent').classList.add('vazio'); return; }
+    grid.innerHTML = resto.slice(0,4).map(p => `
+      <a class="pcard" href="${p.url}">
+        <img src="${p.image}" alt="Capa do post ${p.title}" loading="lazy">
+        <span class="chip">${p.category}</span>
+        <h3>${p.title}</h3>
+      </a>`).join('');
+  })();
+
+  /* ----- galeria: foto ampliada, sem download -----
+     O que dá pra fazer no navegador: sem botão de baixar, sem menu de "salvar imagem"
+     (clique direito), sem arrastar, foto desenhada como fundo e coberta por uma camada
+     transparente. Isso barra o clique-e-salva comum, mas NÃO impede print de tela
+     nem quem usa as ferramentas do navegador — nenhum site consegue impedir isso. */
+  (function(){
+    const itens = [...document.querySelectorAll('#galeria .g-item')];
+    const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cont = document.getElementById('lbCount');
+    let i = 0, voltaFoco = null;
+    const mostra = n => { i = (n + itens.length) % itens.length; const it = itens[i];
+      img.style.backgroundImage = 'url("' + it.dataset.full + '")';
+      img.setAttribute('aria-label', it.querySelector('img').alt + ' (' + (i+1) + ' de ' + itens.length + ')');
+      cont.textContent = (i+1) + ' / ' + itens.length; };
+    const abre = n => { voltaFoco = document.activeElement; mostra(n); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); };
+    const fecha = () => { lb.hidden = true; document.body.style.overflow = ''; if(voltaFoco) voltaFoco.focus(); };
+    itens.forEach((it,n) => it.addEventListener('click', () => abre(n)));
+    document.getElementById('lbClose').addEventListener('click', fecha);
+    document.getElementById('lbPrev').addEventListener('click', () => mostra(i-1));
+    document.getElementById('lbNext').addEventListener('click', () => mostra(i+1));
+    lb.addEventListener('click', e => { if(e.target === lb || e.target.classList.contains('lb-shield')) fecha(); });
+    document.addEventListener('keydown', e => { if(lb.hidden) return;
+      if(e.key === 'Escape') fecha(); if(e.key === 'ArrowLeft') mostra(i-1); if(e.key === 'ArrowRight') mostra(i+1);
+      if(e.key === 'Tab'){ const f = [...lb.querySelectorAll('button')]; const first = f[0], last = f[f.length-1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); } } });
+    // deslizar no celular
+    let x0 = null; lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 50) mostra(i + (dx < 0 ? 1 : -1)); }, {passive:true});
+    // bloqueios
+    ['contextmenu','dragstart'].forEach(ev => { document.getElementById('galeria').addEventListener(ev, e => e.preventDefault()); lb.addEventListener(ev, e => e.preventDefault()); });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /stefany-e-marcos/
+Disallow: /downloads/
+
+Sitemap: https://fabuladigital.com.br/sitemap.xml
