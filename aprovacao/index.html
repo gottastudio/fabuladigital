@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fábula · Aprovação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marca:#7b5ea7; --fundo:#f8f6fb; --papel:#ffffff; --tinta:#2b2535; --suave:#6f6880; --linha:#e8e2f0;
+  --irid:linear-gradient(100deg,#d9c8ff,#a9dcff 30%,#ffd1ec 60%,#c6b2ff);
+  --ok:#3f7d5a; --alerta:#b7791f; --erro:#b23b3b; --raio:16px;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--marca)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 140px}
+.muted{color:var(--suave)}
+.small{font-size:.86rem}
+.row{display:flex;gap:10px;align-items:center}
+.row.wrapr{flex-wrap:wrap}
+.spacer{flex:1}
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;margin:14px 0}
+.btn{appearance:none;border:1px solid var(--linha);background:var(--papel);border-radius:999px;padding:11px 18px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--tinta);min-height:44px}
+.btn.pri{background:var(--marca);border-color:var(--marca);color:#fff}
+.btn.ok{background:var(--marca);border-color:var(--marca);color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 13px;min-height:36px;font-size:.9rem}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:600;background:#f1ece6;color:var(--suave);white-space:nowrap}
+.pill.ok{background:#e4f1e9;color:var(--ok)}
+.pill.alerta{background:#fbf0dc;color:var(--alerta)}
+.pill.marca{background:color-mix(in srgb,var(--marca) 14%,#fff);color:var(--marca)}
+label{display:block;font-size:.85rem;font-weight:500;margin:12px 0 5px;color:var(--suave)}
+input[type=text],input[type=number],input[type=date],input[type=tel],input[type=url],textarea,select{width:100%;border:1px solid var(--linha);border-radius:12px;padding:11px 13px;background:#fff;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--marca)}
+textarea{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* demo bar */
+#demobar{position:sticky;top:0;z-index:30;background:#2b2535;color:#f5eee8;font-size:.82rem;padding:8px 14px;display:flex;gap:10px;align-items:center}
+#demobar button{background:#4a403c;border:0;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+
+/* client header */
+.marcahead{display:flex;align-items:center;gap:12px;padding:6px 0 18px;margin-bottom:22px;position:relative}
+.marcahead::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--irid)}
+.marcahead .tag{font-size:.8rem;color:var(--suave);letter-spacing:.04em}
+.marcahead img{height:38px;width:auto;max-width:150px;object-fit:contain}
+.marcahead .nome{font-family:var(--serif);font-size:1.2rem}
+.hero h1{font-size:1.9rem;margin:4px 0 6px}
+.status{display:flex;gap:12px;align-items:flex-start;border-radius:var(--raio);padding:14px 16px;background:color-mix(in srgb,var(--marca) 9%,#fff);border:1px solid color-mix(in srgb,var(--marca) 22%,#fff);margin:18px 0}
+.status .ic{flex:none;width:28px;height:28px;border-radius:50%;background:var(--marca);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.status.ok{background:#eef6f1;border-color:#cfe5d8}.status.ok .ic{background:var(--ok)}
+
+.steps{display:flex;gap:6px;margin:6px 0 4px}
+.steps .st{flex:1;text-align:center;font-size:.72rem;color:var(--suave)}
+.steps .bar{height:5px;border-radius:5px;background:var(--linha);margin-bottom:5px}
+.steps .st.feito .bar{background:color-mix(in srgb,var(--marca) 45%,#fff)}
+.steps .st.atual .bar{background:var(--marca)}
+.steps .st.atual{color:var(--tinta);font-weight:600}
+
+.arte{position:relative;margin:16px 0 6px;border-radius:12px;overflow:hidden;background:#eee;border:1px solid var(--linha);user-select:none;-webkit-user-select:none}
+.arte img{display:block;width:100%;height:auto}
+.arte.comentavel{cursor:crosshair}
+.pin{position:absolute;transform:translate(-50%,-100%);width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--marca);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);display:grid;place-items:center}
+.pin span{rotate:45deg;color:#fff;font-size:.8rem;font-weight:700}
+.pin.antigo{background:#8a817c}
+.pin.novo{animation:pop .25s ease-out}
+@keyframes pop{from{scale:.3}to{scale:1}}
+.artetit{font-size:.85rem;color:var(--suave);margin:0 2px}
+.coment{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--linha)}
+.coment:first-child{border-top:0}
+.coment .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--marca);color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.coment .n.geral{background:var(--tinta)}
+.coment .n.antigo{background:#8a817c}
+.coment .txt{flex:1;white-space:pre-wrap;word-break:break-word}
+.x{border:0;background:none;color:var(--suave);cursor:pointer;font-size:1.1rem;padding:0 4px}
+
+.acoes{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(248,246,251,.94);backdrop-filter:blur(8px);border-top:1px solid var(--linha);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.acoes .in{max-width:680px;margin:0 auto;display:flex;gap:10px}
+.acoes .btn{flex:1}
+
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:50;display:none}
+#sheet.on{display:block}
+#sheet .bg{position:absolute;inset:0;background:rgba(30,24,22,.45)}
+#sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--papel);border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+#sheet h3{font-size:1.3rem;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+
+/* orçamento */
+.itens{width:100%;border-collapse:collapse;font-size:.95rem}
+.itens td{padding:10px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.itens td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.itens tr.tot td{border-bottom:0;font-weight:700;font-size:1.1rem;padding-top:14px}
+.bloco h3{font-size:1.05rem;margin-bottom:6px}
+.bloco p{margin:0;white-space:pre-wrap}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:.95rem;color:var(--tinta)}
+.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--marca)}
+.selo{border:1.5px dashed var(--ok);border-radius:var(--raio);padding:16px;background:#f3f9f5}
+.codigo{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;font-weight:700}
+.pix{font-family:ui-monospace,Menlo,monospace;background:#f6f2ee;border-radius:10px;padding:10px 12px;word-break:break-all;flex:1}
+
+/* admin */
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.topo h1{font-size:1.6rem}
+.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto}
+.tabs button{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.item{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--linha);border-left:5px solid var(--c,#ccc);border-radius:14px;padding:14px 16px;margin:10px 0;cursor:pointer}
+.item h3{font-family:var(--sans);font-size:1rem;font-weight:700}
+.item.atencao{box-shadow:0 0 0 2px color-mix(in srgb,var(--alerta) 40%,transparent)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.thumbs .t{position:relative;flex:none;width:120px;border-radius:10px;overflow:hidden;border:1px solid var(--linha);background:#eee}
+.thumbs .t img{display:block;width:100%;height:auto}
+.thumbs .t b{position:absolute;top:5px;right:5px;background:var(--marca);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 7px}
+.linkbox{font-size:.82rem;background:#f6f2ee;border-radius:10px;padding:9px 11px;word-break:break-all;margin:8px 0}
+.itemrow{display:grid;grid-template-columns:1fr 64px 100px 34px;gap:6px;margin-bottom:6px;align-items:center}
+.sec{font-family:var(--serif);font-size:1.15rem;margin:22px 0 4px}
+.corin{width:48px;height:44px;border:1px solid var(--linha);border-radius:12px;padding:3px;background:#fff}
+.vazio{text-align:center;padding:40px 10px;color:var(--suave)}
+.carregando{text-align:center;padding:60px 0;color:var(--suave)}
+details summary{cursor:pointer;color:var(--suave);font-size:.9rem;padding:6px 0}
+@media print{#demobar,.acoes,.noprint,#toast{display:none!important}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div id="demobar" hidden></div>
+<main id="app"><div class="carregando">Carregando…</div></main>
+<div id="sheet"><div class="bg"></div><div class="pn"></div></div>
+<div id="toast"></div>
+
+<script type="module">
+/* ============================================================
+   CONFIGURAÇÃO — preencher quando for ligar no Firebase
+   modo: 'demo' (dados de exemplo, nada é salvo) ou 'firebase'
+   ============================================================ */
+const CONFIG = {
+  modo: 'firebase',
+  // projeto do Balcão (os dados do portal ficam no mesmo banco)
+  firebase: {
+    apiKey: 'AIzaSyAlWdzrt-yvwJ78anpdIro2GZJfkKQJWiI',
+    authDomain: 'balcao-f979e.firebaseapp.com',
+    projectId: 'balcao-f979e',
+    storageBucket: 'balcao-f979e.firebasestorage.app',
+    messagingSenderId: '732912929144',
+    appId: '1:732912929144:web:f2460583197e727096e08d'
+  },
+  versaoSDK: '10.14.1',
+  // endereço que vai no link das clientes
+  urlCliente: 'https://fabuladigital.com.br/aprovacao/',
+};
+
+/* ---------------- utilidades ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const ms = v => v == null ? null : typeof v === 'number' ? v : (v.toMillis ? v.toMillis() : null);
+const fData = v => { const m = ms(v); return m ? new Date(m).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : ''; };
+const fDataHora = v => { const m = ms(v); return m ? new Date(m).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''; };
+const primeiroNome = n => String(n || '').trim().split(/\s+/)[0] || '';
+const digitos = s => String(s || '').replace(/\D/g, '');
+const app = $('#app');
+
+function token(len = 22) {
+  const a = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const r = crypto.getRandomValues(new Uint8Array(len));
+  return [...r].map(b => a[b % a.length]).join('');
+}
+function stable(v) {
+  if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+  return JSON.stringify(v ?? null);
+}
+async function sha256(txt) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+const codigoVerif = h => (h || '').slice(0, 8).toUpperCase().replace(/(.{4})/, '$1-');
+const conteudoOrcamento = p => ({ marca: p.marca?.nome || '', cliente: p.cliente?.nome || '', projeto: p.projeto?.titulo || '', orcamento: p.orcamento || {} });
+const totalOrc = o => Math.max(0, (o.itens || []).reduce((s, i) => s + (Number(i.q) || 0) * (Number(i.v) || 0), 0) - (Number(o.desconto) || 0));
+
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+function sheet(html, mount) {
+  const s = $('#sheet'), pn = $('.pn', s);
+  pn.innerHTML = html; s.classList.add('on');
+  const fechar = () => s.classList.remove('on');
+  $('.bg', s).onclick = fechar;
+  $$('[data-fechar]', pn).forEach(b => b.onclick = fechar);
+  mount && mount(pn, fechar);
+  return fechar;
+}
+function confirmar(titulo, texto, rotulo = 'Confirmar', classe = 'pri') {
+  return new Promise(res => {
+    sheet(`<h3>${esc(titulo)}</h3><p class="muted">${texto}</p><div class="row" style="margin-top:18px"><button class="btn ghost" data-fechar style="flex:1">Voltar</button><button class="btn ${classe}" id="ok" style="flex:1">${esc(rotulo)}</button></div>`,
+      (pn, fechar) => { $('[data-fechar]', pn).addEventListener('click', () => res(false)); $('.bg').onclick = () => { fechar(); res(false); }; $('#ok', pn).onclick = () => { fechar(); res(true); }; });
+  });
+}
+async function copiar(txt, ok = 'Copiado!') {
+  try { await navigator.clipboard.writeText(txt); toast(ok); }
+  catch { sheet(`<h3>Copie o texto</h3><textarea readonly style="min-height:120px">${esc(txt)}</textarea><button class="btn full" data-fechar style="margin-top:12px">Fechar</button>`, pn => $('textarea', pn).select()); }
+}
+function aplicarMarca(m) { document.documentElement.style.setProperty('--marca', (m && m.cor) || '#7b5ea7'); }
+
+/* Comprime a imagem para caber num documento (sem precisar de Storage) e aplica marca d'água opcional */
+async function prepararImagem(src, { max = 1600, marcaDagua = '' } = {}) {
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  let w = img.naturalWidth, h = img.naturalHeight; const k = Math.min(1, max / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+  if (marcaDagua) {
+    x.save(); x.globalAlpha = .11; x.fillStyle = '#000'; const fs = Math.round(Math.max(w, h) / 22);
+    x.font = `600 ${fs}px "DM Sans", sans-serif`; x.translate(w / 2, h / 2); x.rotate(-Math.PI / 6);
+    const passo = fs * 4.2; const txt = marcaDagua.toUpperCase();
+    for (let yy = -h; yy < h; yy += passo) for (let xx = -w * 1.2; xx < w * 1.2; xx += x.measureText(txt).width + fs * 2) x.fillText(txt, xx, yy);
+    x.restore();
+  }
+  let q = .82, url, tipo = 'image/webp';
+  url = c.toDataURL(tipo, q); if (!url.startsWith('data:image/webp')) { tipo = 'image/jpeg'; url = c.toDataURL(tipo, q); }
+  while (url.length > 900000 && q > .4) { q -= .08; url = c.toDataURL(tipo, q); }
+  return { data: url, w, h };
+}
+const lerArquivo = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+
+/* ============================================================
+   CAMADA DE DADOS — mesma interface para demo e Firebase
+   ============================================================ */
+function demoStore() {
+  const db = { portais: {}, coment: {}, imgs: {}, entrega: {}, marcas: [] };
+  let seq = 0;
+  return {
+    demo: true, db,
+    now: () => Date.now(),
+    onAuth: cb => cb({ email: 'voce@demo' }), login: async () => {}, logout: async () => {},
+    async listPortais() { return Object.entries(db.portais).map(([id, p]) => ({ id, ...structuredClone(p) })).sort((a, b) => b.atualizadoEm - a.atualizadoEm); },
+    async getPortal(t) { return db.portais[t] ? { id: t, ...structuredClone(db.portais[t]) } : null; },
+    async createPortal(t, d) { db.portais[t] = structuredClone(d); },
+    async updatePortal(t, patch) { Object.assign(db.portais[t], structuredClone(patch)); },
+    async deletePortal(t) { delete db.portais[t]; delete db.coment[t]; delete db.entrega[t]; },
+    async listComentarios(t) { return structuredClone(db.coment[t] || []); },
+    async addComentario(t, c) { (db.coment[t] ||= []).push({ id: 'c' + (++seq), ...c }); },
+    async deleteComentario(t, id) { db.coment[t] = (db.coment[t] || []).filter(c => c.id !== id); },
+    async addImagem(t, d) { const id = 'i' + (++seq); db.imgs[id] = d; return id; },
+    async getImagem(t, id) { return db.imgs[id]; },
+    async getEntrega(t) { return db.portais[t]?.status === 'aprovado' ? (db.entrega[t] || null) : null; },
+    async getEntregaAdmin(t) { return db.entrega[t] || null; },
+    async setEntrega(t, d) { db.entrega[t] = d; },
+    async getMarcas() { return structuredClone(db.marcas); },
+    async setMarcas(m) { db.marcas = structuredClone(m); },
+  };
+}
+
+async function firebaseStore() {
+  const base = `https://www.gstatic.com/firebasejs/${CONFIG.versaoSDK}/`;
+  const [{ initializeApp }, A, F] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+  const fb = initializeApp(CONFIG.firebase, 'portal');
+  const auth = A.getAuth(fb), db = F.getFirestore(fb);
+  const P = t => F.doc(db, 'portais', t);
+  const sub = (t, c) => F.collection(db, 'portais', t, c);
+  return {
+    demo: false,
+    now: () => F.serverTimestamp(),
+    onAuth: cb => A.onAuthStateChanged(auth, cb),
+    login: () => A.signInWithPopup(auth, new A.GoogleAuthProvider()),
+    logout: () => A.signOut(auth),
+    async listPortais() { const s = await F.getDocs(F.query(F.collection(db, 'portais'), F.orderBy('atualizadoEm', 'desc'))); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
+    async getPortal(t) { const s = await F.getDoc(P(t)); return s.exists() ? { id: t, ...s.data() } : null; },
+    createPortal: (t, d) => F.setDoc(P(t), d),
+    updatePortal: (t, patch) => F.updateDoc(P(t), patch),
+    async deletePortal(t) {
+      for (const c of ['comentarios', 'imagens', 'privado']) { const s = await F.getDocs(sub(t, c)); await Promise.all(s.docs.map(d => F.deleteDoc(d.ref))); }
+      await F.deleteDoc(P(t));
+    },
+    async listComentarios(t) { const s = await F.getDocs(F.query(sub(t, 'comentarios'), F.orderBy('em'))); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
+    addComentario: (t, c) => F.addDoc(sub(t, 'comentarios'), c),
+    deleteComentario: (t, id) => F.deleteDoc(F.doc(db, 'portais', t, 'comentarios', id)),
+    async addImagem(t, d) { const r = await F.addDoc(sub(t, 'imagens'), d); return r.id; },
+    async getImagem(t, id) { const s = await F.getDoc(F.doc(db, 'portais', t, 'imagens', id)); return s.data(); },
+    async getEntrega(t) { try { const s = await F.getDoc(F.doc(db, 'portais', t, 'privado', 'entrega')); return s.exists() ? s.data() : null; } catch { return null; } },
+    async getEntregaAdmin(t) { return this.getEntrega(t); },
+    setEntrega: (t, d) => F.setDoc(F.doc(db, 'portais', t, 'privado', 'entrega'), d),
+    async getMarcas() { const s = await F.getDoc(F.doc(db, 'config', 'portal')); return s.exists() ? (s.data().marcas || []) : []; },
+    setMarcas: m => F.setDoc(F.doc(db, 'config', 'portal'), { marcas: m }, { merge: true }),
+  };
+}
+
+let store;
+const imgCache = {};
+async function img(t, id) { if (!imgCache[id]) imgCache[id] = (await store.getImagem(t, id))?.data || ''; return imgCache[id]; }
+function linkCliente(t) { return `${CONFIG.urlCliente}?p=${t}`; }
+
+/* ============================================================
+   NAVEGAÇÃO
+   ============================================================ */
+let nav = { v: 'lista' };
+function ir(v, t) { nav = { v, t }; window.scrollTo(0, 0); render(); }
+async function render() {
+  const bar = $('#demobar');
+  if (store.demo) {
+    bar.hidden = false;
+    const cli = nav.v === 'cliente';
+    bar.innerHTML = cli
+      ? `<span>Visão do <b>cliente</b> (demo)</span><span class="spacer"></span><button id="dbv">← Voltar ao painel</button>`
+      : `<span>Modo demonstração · nada é salvo</span><span class="spacer"></span>`;
+    if (cli) $('#dbv').onclick = () => ir('detalhe', nav.t);
+  }
+  try {
+    if (nav.v === 'cliente') return await viewCliente(nav.t);
+    aplicarMarca(null);
+    if (nav.v === 'lista') return await viewLista();
+    if (nav.v === 'novo') return await viewNovo(nav.t);
+    if (nav.v === 'detalhe') return await viewDetalhe(nav.t);
+    if (nav.v === 'marcas') return await viewMarcas();
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="wrap"><div class="card"><h3>Algo deu errado</h3><p class="muted">${esc(e.message || e)}</p><button class="btn" onclick="location.reload()">Recarregar</button></div></div>`;
+  }
+}
+
+/* ============================================================
+   VISÃO DO CLIENTE
+   ============================================================ */
+const ROT_APR = { rascunho: 'Em criação', aguardando_cliente: 'Aguardando cliente', ajustes_solicitados: 'Ajustes pedidos', em_ajuste: 'Em ajuste', aprovado: 'Aprovado' };
+const ROT_ORC = { enviado: 'Aguardando aceite', aceito: 'Aceito', pago: 'Pago' };
+
+function cabecalhoMarca(m) {
+  return `<header class="marcahead">${m?.logo ? `<img src="${esc(m.logo)}" alt="${esc(m.nome)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nome',textContent:this.alt}))">` : `<span class="nome">${esc(m?.nome || '')}</span>${m?.tagline ? `<span class="tag">${esc(m.tagline)}</span>` : ''}`}</header>`;
+}
+
+async function viewCliente(t) {
+  const p = await store.getPortal(t);
+  if (!p) { app.innerHTML = `<div class="wrap"><div class="vazio"><h2>Link não encontrado</h2><p>Confira se o link está completo ou fale com quem te enviou.</p></div></div>`; return; }
+  aplicarMarca(p.marca);
+  document.title = `${p.projeto?.titulo || 'Projeto'} · ${p.marca?.nome || ''}`;
+  if (p.tipo === 'orcamento') return clienteOrcamento(t, p);
+  return clienteAprovacao(t, p);
+}
+
+function etapas(p) {
+  const n = p.rodadasGratis ?? 3, atual = (p.versoes || []).length;
+  const nomes = ['Amostra', ...Array.from({ length: n }, (_, i) => `Ajuste ${i + 1}`)];
+  if (atual > nomes.length) for (let i = nomes.length; i < atual; i++) nomes.push(`Extra ${i - n}`);
+  return `<div class="steps">${nomes.map((nm, i) => { const c = i + 1 < atual || (i + 1 === atual && p.status === 'aprovado') ? 'feito' : i + 1 === atual ? 'atual' : ''; return `<div class="st ${c}"><div class="bar"></div>${nm}</div>`; }).join('')}</div>`;
+}
+
+async function clienteAprovacao(t, p) {
+  const versoes = p.versoes || [], v = versoes[versoes.length - 1];
+  const coments = await store.listComentarios(t);
+  const atuais = coments.filter(c => v && c.versao === v.n);
+  const podeComentar = p.status === 'aguardando_cliente';
+  const gratis = p.rodadasGratis ?? 3, usados = p.ajustesUsados || 0, restantes = Math.max(0, gratis - usados);
+  const nome = primeiroNome(p.cliente?.nome);
+
+  const msg = {
+    rascunho: ['✎', 'Sua primeira amostra está sendo criada. Você recebe o aviso assim que ela estiver pronta.'],
+    aguardando_cliente: ['★', versoes.length > 1 ? 'A nova versão com os seus ajustes está aqui. Toque na arte para comentar, ou aprove se estiver tudo certo.' : 'Sua amostra está pronta! Toque em qualquer ponto da arte para deixar um comentário, ou aprove se estiver tudo certo.'],
+    ajustes_solicitados: ['✓', 'Recebemos seus pedidos de ajuste. Você será avisada quando a nova versão estiver pronta.'],
+    em_ajuste: ['✎', 'Seus ajustes estão em produção. Logo a nova versão aparece aqui.'],
+    aprovado: ['✓', 'Arte aprovada! Obrigada pela confiança.'],
+  }[p.status] || ['•', ''];
+
+  let artes = '';
+  if (v) {
+    const urls = await Promise.all(v.imagens.map(id => img(t, id)));
+    artes = v.imagens.map((id, i) => {
+      const cs = atuais.filter(c => c.img === i);
+      return `<div class="arte ${podeComentar ? 'comentavel' : ''}" data-img="${i}"><img src="${urls[i]}" alt="Arte ${i + 1}" draggable="false">${cs.map(c => `<div class="pin" style="left:${c.x}%;top:${c.y}%"><span>${atuais.indexOf(c) + 1}</span></div>`).join('')}</div>`
+        + (v.titulos?.[i] ? `<div class="artetit">${esc(v.titulos[i])}</div>` : '');
+    }).join('');
+  }
+
+  const listaComent = atuais.length ? atuais.map((c, i) => `<div class="coment"><span class="n ${c.img < 0 ? 'geral' : ''}">${i + 1}</span><div class="txt">${esc(c.texto)}${c.autor === 'designer' ? '<div class="small muted">— resposta do estúdio</div>' : ''}</div>${podeComentar && c.autor === 'cliente' ? `<button class="x" data-del="${c.id}" aria-label="Apagar">×</button>` : ''}</div>`).join('') : `<p class="muted small" style="margin:0">Nenhum comentário ainda.</p>`;
+
+  let entrega = '';
+  if (p.status === 'aprovado') {
+    const e = await store.getEntrega(t);
+    entrega = `<div class="card" style="text-align:center"><h2 style="font-size:1.4rem;margin-bottom:6px">Seu material</h2>${e?.link ? `<p class="muted">${esc(e.mensagem || 'Os arquivos finais estão prontos.')}</p><a class="btn pri full" href="${esc(e.link)}" target="_blank" rel="noopener">Acessar arquivos finais</a>` : `<p class="muted" style="margin:0">Estamos finalizando os arquivos. O link de acesso aparece aqui assim que estiver pronto.</p>`}</div>`;
+  }
+
+  const anteriores = versoes.slice(0, -1);
+  app.innerHTML = `<div class="wrap">
+    ${cabecalhoMarca(p.marca)}
+    <section class="hero"><span class="muted small">${nome ? `Olá, ${esc(nome)}` : 'Olá'}</span><h1>${esc(p.projeto?.titulo)}</h1>${v ? `<span class="muted small">Versão ${v.n} · enviada em ${fData(v.em)}</span>` : ''}</section>
+    ${versoes.length ? etapas(p) : ''}
+    <div class="status ${p.status === 'aprovado' ? 'ok' : ''}"><span class="ic">${msg[0]}</span><div>${msg[1]}</div></div>
+    ${entrega}
+    ${v?.nota ? `<div class="card"><div class="small muted">Recado do estúdio</div><div style="white-space:pre-wrap">${esc(v.nota)}</div></div>` : ''}
+    ${artes}
+    ${v ? `<div class="card"><div class="row" style="margin-bottom:8px"><h3 style="font-size:1.05rem">Comentários desta versão</h3><span class="spacer"></span>${podeComentar ? `<button class="btn sm" id="geral">+ Geral</button>` : ''}</div>${listaComent}</div>` : ''}
+    ${podeComentar && usados >= gratis && p.valorExtra ? `<p class="small muted">Os ${gratis} ajustes incluídos já foram usados. Um novo pedido de ajuste custa ${brl(p.valorExtra)}.</p>` : podeComentar ? `<p class="small muted">Você ainda tem ${restantes} ${restantes === 1 ? 'rodada' : 'rodadas'} de ajuste incluída${restantes === 1 ? '' : 's'}.</p>` : ''}
+    ${anteriores.length ? `<details><summary>Ver versões anteriores (${anteriores.length})</summary><div id="ant"></div></details>` : ''}
+    ${p.marca?.whatsapp ? `<p class="small muted" style="text-align:center;margin-top:28px">Dúvidas? <a href="https://wa.me/${digitos(p.marca.whatsapp)}" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>` : ''}
+  </div>
+  ${podeComentar ? `<div class="acoes"><div class="in"><button class="btn" id="ajustar" ${atuais.some(c => c.autor === 'cliente') ? '' : 'disabled'}>Pedir ajustes${atuais.length ? ` (${atuais.filter(c => c.autor === 'cliente').length})` : ''}</button><button class="btn ok" id="aprovar">Aprovar</button></div></div>` : ''}`;
+
+  const novoComentario = (imgIdx, x, y) => {
+    sheet(`<h3>${imgIdx < 0 ? 'Comentário geral' : 'O que ajustar aqui?'}</h3><p class="muted small">${imgIdx < 0 ? 'Algo que vale para a arte toda (cores, fonte, texto…).' : 'Descreva o ajuste que você quer neste ponto.'}</p><textarea id="tx" maxlength="1000" placeholder="Ex.: trocar a cor do nome para dourado"></textarea><div class="row" style="margin-top:12px"><button class="btn ghost" data-fechar style="flex:1">Cancelar</button><button class="btn pri" id="salvar" style="flex:1">Salvar</button></div>`,
+      (pn, fechar) => {
+        setTimeout(() => $('#tx', pn).focus(), 50);
+        $('#salvar', pn).onclick = async () => {
+          const texto = $('#tx', pn).value.trim(); if (!texto) return;
+          $('#salvar', pn).disabled = true;
+          try { await store.addComentario(t, { versao: v.n, img: imgIdx, x: +x.toFixed(2), y: +y.toFixed(2), texto, autor: 'cliente', em: store.now() }); fechar(); render(); }
+          catch (e) { toast('Não foi possível salvar. Tente de novo.'); $('#salvar', pn).disabled = false; }
+        };
+      });
+  };
+
+  if (podeComentar) {
+    $$('.arte.comentavel').forEach(el => el.addEventListener('click', ev => {
+      if (ev.target.closest('.pin')) return;
+      const r = el.getBoundingClientRect();
+      novoComentario(+el.dataset.img, (ev.clientX - r.left) / r.width * 100, (ev.clientY - r.top) / r.height * 100);
+    }));
+    $('#geral')?.addEventListener('click', () => novoComentario(-1, 0, 0));
+    $$('[data-del]').forEach(b => b.onclick = async () => { await store.deleteComentario(t, b.dataset.del); render(); });
+    $('#ajustar').onclick = async () => {
+      const qtd = atuais.filter(c => c.autor === 'cliente').length;
+      const extra = usados >= gratis;
+      const ok = await confirmar('Enviar pedidos de ajuste?', `Vamos receber ${qtd} ${qtd === 1 ? 'comentário' : 'comentários'} desta versão. ${extra ? `<b>Este ajuste é extra e custa ${brl(p.valorExtra || 0)}.</b>` : `Depois deste, ${restantes - 1 === 1 ? 'resta 1 rodada incluída' : `restam ${Math.max(0, restantes - 1)} rodadas incluídas`}.`}`, 'Enviar ajustes');
+      if (!ok) return;
+      await store.updatePortal(t, { status: 'ajustes_solicitados', ajustesUsados: usados + 1, ajustesPedidosEm: store.now(), atualizadoEm: store.now() });
+      toast('Ajustes enviados!'); render();
+    };
+    $('#aprovar').onclick = () => {
+      sheet(`<h3>Aprovar esta versão?</h3><p class="muted">Ao aprovar, a arte segue para a finalização e não entra mais em ajustes.</p><label>Seu nome</label><input type="text" id="nm" value="${esc(p.cliente?.nome || '')}"><div class="row" style="margin-top:16px"><button class="btn ghost" data-fechar style="flex:1">Voltar</button><button class="btn ok" id="conf" style="flex:1">Aprovar</button></div>`,
+        (pn, fechar) => {
+          $('#conf', pn).onclick = async () => {
+            const nm = $('#nm', pn).value.trim(); if (nm.length < 2) { toast('Digite seu nome'); return; }
+            $('#conf', pn).disabled = true;
+            await store.updatePortal(t, { status: 'aprovado', aprovadoEm: store.now(), aprovadoPor: nm, atualizadoEm: store.now() });
+            fechar(); render();
+          };
+        });
+    };
+  }
+
+  const det = $('details');
+  det && det.addEventListener('toggle', async () => {
+    if (!det.open || $('#ant').childElementCount) return;
+    let html = '';
+    for (const av of [...anteriores].reverse()) {
+      const cs = coments.filter(c => c.versao === av.n);
+      const urls = await Promise.all(av.imagens.map(id => img(t, id)));
+      html += `<h3 style="font-size:1rem;margin-top:18px">Versão ${av.n} · ${fData(av.em)}</h3>` + av.imagens.map((id, i) => `<div class="arte"><img src="${urls[i]}" alt="">${cs.filter(c => c.img === i).map(c => `<div class="pin antigo" style="left:${c.x}%;top:${c.y}%"><span>${cs.indexOf(c) + 1}</span></div>`).join('')}</div>`).join('')
+        + (cs.length ? `<div class="card">${cs.map((c, i) => `<div class="coment"><span class="n antigo">${i + 1}</span><div class="txt">${esc(c.texto)}</div></div>`).join('')}</div>` : '');
+    }
+    $('#ant').innerHTML = html;
+  });
+}
+
+async function clienteOrcamento(t, p) {
+  const o = p.orcamento || {}, total = totalOrc(o);
+  const venc = o.validade ? new Date(o.validade + 'T23:59:59') : null;
+  const vencido = venc && venc < new Date() && !p.aceite;
+  const nome = primeiroNome(p.cliente?.nome);
+
+  const pagamento = () => {
+    const pg = p.pagamento || {};
+    if (!pg.pix && !pg.link) return '';
+    return `<div class="card bloco"><h3>Pagamento</h3>${o.formasPagamento ? `<p class="muted small" style="margin-bottom:10px">${esc(o.formasPagamento)}</p>` : ''}
+      ${pg.pix ? `<label style="margin-top:0">Chave Pix</label><div class="row"><div class="pix">${esc(pg.pix)}</div><button class="btn sm" id="cpix">Copiar</button></div>` : ''}
+      ${pg.link ? `<a class="btn full" style="margin-top:12px" href="${esc(pg.link)}" target="_blank" rel="noopener">Pagar com cartão</a>` : ''}
+      ${p.marca?.whatsapp ? `<p class="small muted" style="margin:12px 0 0">Depois do pagamento, envie o comprovante pelo <a href="https://wa.me/${digitos(p.marca.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : ''}</div>`;
+  };
+
+  app.innerHTML = `<div class="wrap">
+    ${cabecalhoMarca(p.marca)}
+    <section class="hero"><span class="muted small">${nome ? `Olá, ${esc(nome)} · ` : ''}Orçamento ${esc(o.numero || '')}</span><h1>${esc(p.projeto?.titulo)}</h1>${p.intermediaria?.nome ? `<div class="small" style="margin-bottom:4px">Enviado por intermédio de <b>${esc(p.intermediaria.nome)}</b></div>` : ''}<span class="muted small">Emitido em ${fData(p.criadoEm)}${venc ? ` · válido até ${venc.toLocaleDateString('pt-BR')}` : ''}</span></section>
+    ${p.aceite ? `<div class="selo" style="margin:18px 0"><div class="row"><span class="pill ok">Orçamento aceito</span>${p.status === 'pago' ? '<span class="pill ok">Pagamento confirmado</span>' : ''}</div><p style="margin:10px 0 4px">Aceito por <b>${esc(p.aceite.nome)}</b> em ${fDataHora(p.aceite.em)}.</p><p class="small muted" style="margin:0">Código de verificação <span class="codigo">${codigoVerif(p.aceite.hash)}</span></p></div>` : ''}
+    <div class="card"><table class="itens">${(o.itens || []).map(i => `<tr><td>${esc(i.d)}${Number(i.q) > 1 ? `<div class="small muted">${i.q} × ${brl(i.v)}</div>` : ''}</td><td>${brl((Number(i.q) || 0) * (Number(i.v) || 0))}</td></tr>`).join('')}
+      ${Number(o.desconto) ? `<tr><td>Desconto</td><td>− ${brl(o.desconto)}</td></tr>` : ''}<tr class="tot"><td>Total</td><td>${brl(total)}</td></tr></table></div>
+    ${o.prazo ? `<div class="card bloco"><h3>Prazo</h3><p>${esc(o.prazo)}</p></div>` : ''}
+    ${o.cronograma ? `<div class="card bloco"><h3>Cronograma</h3><p>${esc(o.cronograma)}</p></div>` : ''}
+    ${!p.aceite && o.formasPagamento ? `<div class="card bloco"><h3>Formas de pagamento</h3><p>${esc(o.formasPagamento)}</p></div>` : ''}
+    ${o.termos ? `<div class="card bloco"><h3>Termos</h3><p class="small">${esc(o.termos)}</p></div>` : ''}
+    ${p.aceite ? pagamento() : vencido ? `<div class="card"><h3 style="font-size:1.1rem">Este orçamento venceu</h3><p class="muted">Fale com a gente para receber um orçamento atualizado.</p>${p.marca?.whatsapp ? `<a class="btn pri full" href="https://wa.me/${digitos(p.marca.whatsapp)}" target="_blank" rel="noopener">Falar no WhatsApp</a>` : ''}</div>`
+      : `<div class="card" id="aceitar"><h2 style="font-size:1.35rem">Aceite do orçamento</h2><p class="muted small">Ao aceitar, você confirma os itens, valores e termos acima. Guardamos a data, a hora e um código que garante que o orçamento não foi alterado depois.</p>
+        <label>Nome completo</label><input type="text" id="an" value="${esc(p.cliente?.nome || '')}" autocomplete="name">
+        <label>CPF ou CNPJ <span class="muted">(opcional)</span></label><input type="text" id="ad" inputmode="numeric" maxlength="18">
+        <label class="check"><input type="checkbox" id="ac"> <span>Li e concordo com os itens, valores e termos deste orçamento.</span></label>
+        <button class="btn pri full" id="abtn" disabled>Aceitar orçamento</button></div>`}
+    ${p.aceite && !store.demo ? `<button class="btn ghost full noprint" onclick="window.print()">Salvar comprovante em PDF</button>` : ''}
+  </div>`;
+
+  $('#cpix')?.addEventListener('click', () => copiar(p.pagamento.pix, 'Chave Pix copiada!'));
+  const ac = $('#ac'), ab = $('#abtn');
+  if (ac) {
+    const upd = () => ab.disabled = !(ac.checked && $('#an').value.trim().length >= 5);
+    ac.onchange = upd; $('#an').oninput = upd;
+    ab.onclick = async () => {
+      ab.disabled = true; ab.textContent = 'Registrando…';
+      try {
+        const hash = await sha256(stable(conteudoOrcamento(p)));
+        await store.updatePortal(t, { aceite: { nome: $('#an').value.trim().slice(0, 120), documento: $('#ad').value.trim().slice(0, 20), em: store.now(), hash, dispositivo: navigator.userAgent.slice(0, 200) }, status: 'aceito', atualizadoEm: store.now() });
+        toast('Orçamento aceito!'); render();
+      } catch (e) { console.error(e); toast('Não foi possível registrar. Tente de novo.'); ab.disabled = false; ab.textContent = 'Aceitar orçamento'; }
+    };
+  }
+}
+
+/* ============================================================
+   PAINEL (você)
+   ============================================================ */
+let filtro = 'todos';
+async function viewLista() {
+  const ps = await store.listPortais();
+  const atencao = p => p.status === 'ajustes_solicitados' || (p.tipo === 'orcamento' && p.status === 'aceito');
+  const vis = ps.filter(p => filtro === 'todos' || (filtro === 'atencao' ? atencao(p) : p.tipo === filtro));
+  const nAt = ps.filter(atencao).length;
+  app.innerHTML = `<div class="wrap">
+    <div class="topo"><h1>Portal</h1><span class="spacer"></span><button class="btn sm ghost" id="marcas">Marcas</button>${store.demo ? '' : '<button class="btn sm ghost" id="sair">Sair</button>'}</div>
+    <p class="muted small" style="margin:0">Aprovações de arte e orçamentos com aceite online.</p>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="nap" style="flex:1">+ Aprovação</button><button class="btn" id="nor" style="flex:1">+ Orçamento</button></div>
+    <div class="tabs">${[['todos', 'Todos'], ['atencao', `Precisa de você${nAt ? ` (${nAt})` : ''}`], ['aprovacao', 'Aprovações'], ['orcamento', 'Orçamentos']].map(([k, r]) => `<button data-f="${k}" class="${filtro === k ? 'on' : ''}">${r}</button>`).join('')}</div>
+    ${vis.length ? vis.map(p => `<button class="item ${atencao(p) ? 'atencao' : ''}" style="--c:${esc(p.marca?.cor || '#ccc')}" data-id="${p.id}">
+      <div class="row"><h3>${esc(p.projeto?.titulo)}</h3><span class="spacer"></span><span class="pill ${p.status === 'aprovado' || p.status === 'pago' ? 'ok' : atencao(p) ? 'alerta' : ''}">${esc((p.tipo === 'orcamento' ? ROT_ORC : ROT_APR)[p.status] || p.status)}</span></div>
+      <div class="small muted">${esc(p.cliente?.nome)}${p.intermediaria?.nome ? ` · via ${esc(p.intermediaria.nome)}` : ''} · ${p.tipo === 'orcamento' ? brl(totalOrc(p.orcamento || {})) : `v${(p.versoes || []).length} · ${p.ajustesUsados || 0}/${p.rodadasGratis ?? 3} ajustes`}</div>
+      <div class="small muted">Atualizado ${fDataHora(p.atualizadoEm)}</div></button>`).join('') : `<div class="vazio">Nada por aqui ainda.</div>`}
+  </div>`;
+  $$('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; render(); });
+  $$('[data-id]').forEach(b => b.onclick = () => ir('detalhe', b.dataset.id));
+  $('#nap').onclick = () => ir('novo', { tipo: 'aprovacao' });
+  $('#nor').onclick = () => ir('novo', { tipo: 'orcamento' });
+  $('#marcas').onclick = () => ir('marcas');
+  $('#sair')?.addEventListener('click', () => store.logout());
+}
+
+/* ---------- marcas ---------- */
+async function viewMarcas() {
+  let ms_ = await store.getMarcas();
+  const desenhar = () => {
+    app.innerHTML = `<div class="wrap"><div class="topo"><button class="btn sm ghost" id="volta">←</button><h1>Marcas</h1></div>
+      <p class="muted small">Cada portal leva a cor, o logo e os contatos da marca escolhida.</p>
+      ${ms_.map((m, i) => `<div class="card" data-i="${i}">
+        <div class="row"><input type="color" class="corin" data-k="cor" value="${esc(m.cor || '#7b5ea7')}"><input type="text" data-k="nome" value="${esc(m.nome)}" placeholder="Nome da marca"></div>
+        <label>Frase abaixo do nome (opcional)</label><input type="text" data-k="tagline" value="${esc(m.tagline || '')}" placeholder="design para eventos">
+        <label>Logo</label><div class="row">${m.logo ? `<img src="${esc(m.logo)}" style="height:40px;max-width:120px;object-fit:contain">` : '<span class="muted small">Sem logo (usa o nome)</span>'}<span class="spacer"></span><label class="btn sm" style="margin:0;color:var(--tinta)">Escolher<input type="file" accept="image/*" data-logo hidden></label></div>
+        <div class="grid2"><div><label>WhatsApp</label><input type="tel" data-k="whatsapp" value="${esc(m.whatsapp || '')}" placeholder="55 21 9…"></div><div><label>Chave Pix</label><input type="text" data-k="pix" value="${esc(m.pix || '')}"></div></div>
+        <label>Link de pagamento com cartão (padrão)</label><input type="url" data-k="linkCartao" value="${esc(m.linkCartao || '')}" placeholder="https://">
+        <label>Formas de pagamento (texto padrão)</label><input type="text" data-k="formasPagamento" value="${esc(m.formasPagamento || '')}">
+        <label>Termos padrão do orçamento</label><textarea data-k="termos">${esc(m.termos || '')}</textarea>
+        <div class="row" style="margin-top:10px"><span class="spacer"></span><button class="btn sm ghost" data-rm>Remover marca</button></div></div>`).join('')}
+      <button class="btn full" id="add">+ Adicionar marca</button>
+      <div class="acoes"><div class="in"><button class="btn pri" id="salvar">Salvar marcas</button></div></div></div>`;
+    $('#volta').onclick = () => ir('lista');
+    $('#add').onclick = () => { coletar(); ms_.push({ id: token(8), nome: '', cor: '#6b7f6a' }); desenhar(); };
+    $$('[data-rm]').forEach(b => b.onclick = () => { coletar(); ms_.splice(+b.closest('[data-i]').dataset.i, 1); desenhar(); });
+    $$('[data-logo]').forEach(inp => inp.onchange = async () => { const f = inp.files[0]; if (!f) return; coletar(); const r = await prepararImagem(await lerArquivo(f), { max: 400 }); ms_[+inp.closest('[data-i]').dataset.i].logo = r.data; desenhar(); });
+    $('#salvar').onclick = async () => { coletar(); await store.setMarcas(ms_); toast('Marcas salvas'); };
+  };
+  const coletar = () => $$('[data-i]').forEach(c => { const m = ms_[+c.dataset.i]; $$('[data-k]', c).forEach(inp => m[inp.dataset.k] = inp.value.trim()); });
+  desenhar();
+}
+
+/* ---------- novo / editar ---------- */
+async function viewNovo(arg) {
+  const marcas = await store.getMarcas();
+  const edit = arg.editar ? await store.getPortal(arg.editar) : null;
+  const tipo = edit ? edit.tipo : arg.tipo;
+  const base = edit || arg.base || {};
+  if (!marcas.length) { app.innerHTML = `<div class="wrap"><div class="card"><h3>Cadastre uma marca primeiro</h3><p class="muted">O portal usa a cor, o logo e os contatos da marca.</p><button class="btn pri" id="m">Cadastrar marca</button></div></div>`; $('#m').onclick = () => ir('marcas'); return; }
+  const o = base.orcamento || { itens: [{ d: '', q: 1, v: '' }] };
+  const marcaSel = marcas.find(m => m.nome === base.marca?.nome) || marcas[0];
+
+  app.innerHTML = `<div class="wrap"><div class="topo"><button class="btn sm ghost" id="volta">←</button><h1>${edit ? 'Editar' : 'Novo'} ${tipo === 'orcamento' ? 'orçamento' : 'portal de aprovação'}</h1></div>
+    <label>Marca</label><select id="marca">${marcas.map(m => `<option value="${esc(m.id)}" ${m.id === marcaSel.id ? 'selected' : ''}>${esc(m.nome)}</option>`).join('')}</select>
+    <label>Projeto</label><input type="text" id="titulo" value="${esc(base.projeto?.titulo || '')}" placeholder="Ex.: Aniversário de 1 ano da Helena">
+    <div class="grid2"><div><label>Cliente</label><input type="text" id="cliente" value="${esc(base.cliente?.nome || '')}" placeholder="Nome completo"></div><div><label>WhatsApp da cliente</label><input type="tel" id="wpp" value="${esc(base.cliente?.whatsapp || '')}" placeholder="55 21 9…"></div></div>
+    ${tipo === 'aprovacao' ? `<div class="grid2"><div><label>Ajustes incluídos</label><input type="number" id="rg" min="0" max="10" value="${base.rodadasGratis ?? 3}"></div><div><label>Valor do ajuste extra</label><input type="number" id="vx" min="0" step="0.01" value="${base.valorExtra ?? ''}" placeholder="R$"></div></div>` : `
+      <label>Indicação / decoradora <span class="muted">(opcional)</span></label><input type="text" id="interm" value="${esc(base.intermediaria?.nome || '')}" placeholder="Ex.: Ateliê Lua Decor">
+      <div class="sec">Itens</div><div id="itens"></div><button class="btn sm" id="additem">+ Item</button>
+      <div class="grid2"><div><label>Desconto (R$)</label><input type="number" id="desc" step="0.01" value="${esc(o.desconto || '')}"></div><div><label>Nº do orçamento</label><input type="text" id="num" value="${esc(o.numero || '')}" placeholder="2026-031"></div></div>
+      <p style="text-align:right;font-weight:700;margin:12px 0 0">Total: <span id="tot"></span></p>
+      <label>Prazo de entrega</label><input type="text" id="prazo" value="${esc(o.prazo || '')}" placeholder="Ex.: primeira amostra em até 7 dias úteis">
+      <label>Cronograma</label><textarea id="crono" placeholder="Etapas e datas">${esc(o.cronograma || '')}</textarea>
+      <label>Formas de pagamento</label><input type="text" id="fpag" value="${esc(o.formasPagamento ?? marcaSel.formasPagamento ?? '')}">
+      <label>Termos</label><textarea id="termos" style="min-height:140px">${esc(o.termos ?? marcaSel.termos ?? '')}</textarea>
+      <div class="grid2"><div><label>Válido até</label><input type="date" id="val" value="${esc(o.validade || '')}"></div><div><label>Chave Pix</label><input type="text" id="pix" value="${esc(base.pagamento?.pix ?? marcaSel.pix ?? '')}"></div></div>
+      <label>Link de pagamento com cartão</label><input type="url" id="lnk" value="${esc(base.pagamento?.link ?? marcaSel.linkCartao ?? '')}" placeholder="https://">`}
+    <div class="acoes"><div class="in"><button class="btn pri" id="criar">${edit ? 'Salvar alterações' : 'Criar'}</button></div></div></div>`;
+
+  $('#volta').onclick = () => edit ? ir('detalhe', edit.id) : ir('lista');
+  let itens = structuredClone(o.itens || []);
+  const desenharItens = () => {
+    $('#itens').innerHTML = itens.map((it, i) => `<div class="itemrow" data-i="${i}"><input type="text" data-k="d" value="${esc(it.d)}" placeholder="Descrição"><input type="number" data-k="q" min="1" value="${esc(it.q)}"><input type="number" data-k="v" step="0.01" value="${esc(it.v)}" placeholder="Valor"><button class="x" data-rm>×</button></div>`).join('');
+    $$('#itens [data-k]').forEach(inp => inp.oninput = () => { itens[+inp.closest('[data-i]').dataset.i][inp.dataset.k] = inp.dataset.k === 'd' ? inp.value : inp.value === '' ? '' : Number(inp.value); tot(); });
+    $$('#itens [data-rm]').forEach(b => b.onclick = () => { itens.splice(+b.closest('[data-i]').dataset.i, 1); desenharItens(); tot(); });
+  };
+  const tot = () => $('#tot') && ($('#tot').textContent = brl(totalOrc({ itens, desconto: $('#desc').value })));
+  if (tipo === 'orcamento') {
+    desenharItens(); tot();
+    $('#additem').onclick = () => { itens.push({ d: '', q: 1, v: '' }); desenharItens(); };
+    $('#desc').oninput = tot;
+    if (!edit) $('#marca').onchange = () => { const m = marcas.find(x => x.id === $('#marca').value); $('#fpag').value = m.formasPagamento || ''; $('#termos').value = m.termos || ''; $('#pix').value = m.pix || ''; $('#lnk').value = m.linkCartao || ''; };
+  }
+
+  $('#criar').onclick = async () => {
+    const m = marcas.find(x => x.id === $('#marca').value);
+    const titulo = $('#titulo').value.trim(), cliente = $('#cliente').value.trim();
+    if (!titulo || !cliente) { toast('Preencha projeto e cliente'); return; }
+    const d = {
+      marca: { nome: m.nome, cor: m.cor || '#7b5ea7', logo: m.logo || '', whatsapp: m.whatsapp || '', tagline: m.tagline || '' },
+      projeto: { titulo }, cliente: { nome: cliente, whatsapp: $('#wpp').value.trim() }, atualizadoEm: store.now(),
+    };
+    if (tipo === 'aprovacao') Object.assign(d, { rodadasGratis: Number($('#rg').value) || 0, valorExtra: Number($('#vx').value) || 0 });
+    else Object.assign(d, {
+      orcamento: { numero: $('#num').value.trim(), itens: itens.filter(i => String(i.d).trim()).map(i => ({ d: String(i.d).trim(), q: Number(i.q) || 1, v: Number(i.v) || 0 })), desconto: Number($('#desc').value) || 0, prazo: $('#prazo').value.trim(), cronograma: $('#crono').value.trim(), formasPagamento: $('#fpag').value.trim(), termos: $('#termos').value.trim(), validade: $('#val').value },
+      pagamento: { pix: $('#pix').value.trim(), link: $('#lnk').value.trim() },
+      intermediaria: $('#interm').value.trim() ? { nome: $('#interm').value.trim() } : null,
+    });
+    $('#criar').disabled = true;
+    if (edit) { await store.updatePortal(edit.id, d); ir('detalhe', edit.id); return; }
+    const t = token();
+    Object.assign(d, { tipo, criadoEm: store.now() }, tipo === 'aprovacao' ? { status: 'rascunho', versoes: [], ajustesUsados: 0 } : { status: 'enviado', aceite: null });
+    if (arg.base?.origem) d.origem = arg.base.origem;
+    await store.createPortal(t, d);
+    ir('detalhe', t);
+  };
+}
+
+/* ---------- detalhe ---------- */
+function blocoCompartilhar(t, p) {
+  const link = linkCliente(t), nome = primeiroNome(p.cliente?.nome);
+  const texto = p.tipo === 'orcamento'
+    ? `Oi, ${nome}! Segue o orçamento de "${p.projeto?.titulo}". Pelo link você confere tudo e já pode aceitar online: ${link}`
+    : p.status === 'aprovado' ? `Oi, ${nome}! Os arquivos finais de "${p.projeto?.titulo}" estão prontos no seu portal: ${link}`
+    : `Oi, ${nome}! ${(p.versoes || []).length > 1 ? 'A nova versão' : 'A amostra'} de "${p.projeto?.titulo}" está pronta. É só abrir o link, tocar na arte para comentar o que quiser ajustar ou aprovar: ${link}`;
+  const wa = `https://wa.me/${digitos(p.cliente?.whatsapp)}?text=${encodeURIComponent(texto)}`;
+  return `<div class="card"><div class="small muted">Link da cliente</div><div class="linkbox">${esc(link)}</div>
+    <div class="row wrapr"><button class="btn sm" id="clink">Copiar link</button><a class="btn sm pri" href="${esc(wa)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>${store.demo ? `<button class="btn sm" id="vercli">Ver como cliente</button>` : `<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">Ver como cliente</a>`}</div></div>`;
+}
+
+async function viewDetalhe(t) {
+  const p = await store.getPortal(t);
+  if (!p) return ir('lista');
+  aplicarMarca(p.marca);
+  if (p.tipo === 'orcamento') return detalheOrcamento(t, p);
+  return detalheAprovacao(t, p);
+}
+
+async function detalheAprovacao(t, p) {
+  const versoes = p.versoes || [], v = versoes[versoes.length - 1];
+  const coments = await store.listComentarios(t);
+  const atuais = v ? coments.filter(c => c.versao === v.n) : [];
+  const entrega = await store.getEntregaAdmin(t);
+  const podeSubir = ['rascunho', 'ajustes_solicitados', 'em_ajuste'].includes(p.status);
+  const urls = v ? await Promise.all(v.imagens.map(id => img(t, id))) : [];
+
+  app.innerHTML = `<div class="wrap">
+    <div class="topo"><button class="btn sm ghost" id="volta">←</button><span class="spacer"></span><button class="btn sm ghost" id="editar">Editar</button></div>
+    <span class="pill marca">${esc(p.marca?.nome)}</span>
+    <h1 style="font-size:1.6rem;margin:8px 0 2px">${esc(p.projeto?.titulo)}</h1>
+    <div class="muted small">${esc(p.cliente?.nome)} · criado em ${fData(p.criadoEm)}</div>
+    <div class="row wrapr" style="margin-top:10px"><span class="pill ${p.status === 'aprovado' ? 'ok' : p.status === 'ajustes_solicitados' ? 'alerta' : ''}">${ROT_APR[p.status]}</span><span class="pill">Versão ${versoes.length || '—'}</span><span class="pill ${(p.ajustesUsados || 0) > (p.rodadasGratis ?? 3) ? 'alerta' : ''}">${p.ajustesUsados || 0} de ${p.rodadasGratis ?? 3} ajustes</span></div>
+    ${p.status === 'aprovado' ? `<div class="status ok"><span class="ic">✓</span><div>Aprovado por <b>${esc(p.aprovadoPor)}</b> em ${fDataHora(p.aprovadoEm)}.</div></div>` : ''}
+    ${p.status === 'ajustes_solicitados' ? `<div class="status"><span class="ic">!</span><div>A cliente pediu ajustes em ${fDataHora(p.ajustesPedidosEm)}.${(p.ajustesUsados || 0) > (p.rodadasGratis ?? 3) ? ` <b>Rodada extra — cobrar ${brl(p.valorExtra)}.</b>` : ''}</div></div>` : ''}
+    ${versoes.length ? blocoCompartilhar(t, p) : ''}
+
+    ${v ? `<div class="sec">Versão ${v.n} · ${fData(v.em)}</div>
+      <div class="thumbs">${v.imagens.map((id, i) => `<div class="t"><img src="${urls[i]}" alt="">${atuais.filter(c => c.img === i).length ? `<b>${atuais.filter(c => c.img === i).length}</b>` : ''}</div>`).join('')}</div>
+      <div class="card">${atuais.length ? atuais.map((c, i) => `<div class="coment"><span class="n ${c.img < 0 ? 'geral' : ''}">${i + 1}</span><div class="txt">${esc(c.texto)}<div class="small muted">${c.img < 0 ? 'Geral' : `Arte ${c.img + 1}`} · ${c.autor === 'designer' ? 'você' : 'cliente'} · ${fDataHora(c.em)}</div></div></div>`).join('') : '<p class="muted small" style="margin:0">Sem comentários nesta versão.</p>'}
+      ${atuais.length ? `<button class="btn sm ghost" id="verpins" style="margin-top:8px">Ver comentários sobre a arte</button>` : ''}</div>` : ''}
+
+    ${p.status === 'ajustes_solicitados' ? `<button class="btn full" id="emprod">Marcar como "em produção" (a cliente vê)</button>` : ''}
+
+    ${podeSubir ? `<div class="sec">${versoes.length ? `Enviar versão ${versoes.length + 1}` : 'Enviar primeira amostra'}</div>
+      <div class="card"><label style="margin-top:0">Artes</label><input type="file" id="arq" accept="image/*" multiple>
+      <div class="thumbs" id="prev"></div>
+      <label class="check"><input type="checkbox" id="wm" checked> <span>Aplicar marca d'água "Amostra" (protege a arte até a aprovação)</span></label>
+      <label>Recado para a cliente <span class="muted">(opcional)</span></label><textarea id="nota" placeholder="Ex.: Ajustei a cor do nome e troquei a fonte do subtítulo."></textarea>
+      <button class="btn pri full" id="enviar" disabled style="margin-top:12px">Publicar para a cliente</button></div>` : ''}
+
+    <div class="sec">Entrega final</div>
+    <div class="card"><p class="small muted" style="margin-top:0">A cliente só vê este link depois de aprovar.</p>
+      <label style="margin-top:0">Link dos arquivos finais</label><input type="url" id="elink" value="${esc(entrega?.link || '')}" placeholder="Drive, Canva, WeTransfer…">
+      <label>Mensagem</label><input type="text" id="emsg" value="${esc(entrega?.mensagem || '')}" placeholder="Os arquivos estão em alta resolução, prontos para a gráfica.">
+      <button class="btn full" id="esalvar" style="margin-top:12px">Salvar entrega</button></div>
+
+    ${versoes.length > 1 ? `<details><summary>Histórico (${versoes.length} versões)</summary>${versoes.map(x => `<div class="small" style="padding:6px 0;border-bottom:1px solid var(--linha)">Versão ${x.n} · ${fDataHora(x.em)} · ${x.imagens.length} arte(s) · ${coments.filter(c => c.versao === x.n).length} comentário(s)</div>`).join('')}</details>` : ''}
+    <button class="btn ghost full" id="excluir" style="margin-top:24px;color:var(--erro)">Excluir portal</button>
+  </div>`;
+
+  $('#volta').onclick = () => ir('lista');
+  $('#editar').onclick = () => ir('novo', { editar: t });
+  $('#clink')?.addEventListener('click', () => copiar(linkCliente(t), 'Link copiado!'));
+  $('#vercli')?.addEventListener('click', () => ir('cliente', t));
+  $('#verpins')?.addEventListener('click', () => {
+    sheet(`<h3>Comentários sobre a arte</h3>${v.imagens.map((id, i) => `<div class="arte"><img src="${urls[i]}" alt="">${atuais.filter(c => c.img === i).map(c => `<div class="pin" style="left:${c.x}%;top:${c.y}%"><span>${atuais.indexOf(c) + 1}</span></div>`).join('')}</div>`).join('')}<button class="btn full" data-fechar>Fechar</button>`);
+  });
+  $('#emprod')?.addEventListener('click', async () => { await store.updatePortal(t, { status: 'em_ajuste', atualizadoEm: store.now() }); render(); });
+  $('#esalvar').onclick = async () => { await store.setEntrega(t, { link: $('#elink').value.trim(), mensagem: $('#emsg').value.trim() }); toast('Entrega salva'); };
+  $('#excluir').onclick = async () => { if (await confirmar('Excluir este portal?', 'O link da cliente deixa de funcionar e os comentários são apagados. Não dá para desfazer.', 'Excluir', 'pri')) { await store.deletePortal(t); ir('lista'); } };
+
+  if (podeSubir) {
+    let arquivos = [];
+    $('#arq').onchange = async () => {
+      arquivos = [...$('#arq').files];
+      const srcs = await Promise.all(arquivos.map(lerArquivo));
+      $('#prev').innerHTML = srcs.map(s => `<div class="t"><img src="${s}" alt=""></div>`).join('');
+      $('#enviar').disabled = !arquivos.length;
+    };
+    $('#enviar').onclick = async () => {
+      const b = $('#enviar'); b.disabled = true;
+      try {
+        const ids = [];
+        for (let i = 0; i < arquivos.length; i++) {
+          b.textContent = `Preparando arte ${i + 1} de ${arquivos.length}…`;
+          const r = await prepararImagem(await lerArquivo(arquivos[i]), { marcaDagua: $('#wm').checked ? `Amostra · ${p.marca?.nome || ''}` : '' });
+          ids.push(await store.addImagem(t, r));
+        }
+        const nv = { n: versoes.length + 1, em: Date.now(), imagens: ids, nota: $('#nota').value.trim() };
+        await store.updatePortal(t, { versoes: [...versoes, nv], status: 'aguardando_cliente', atualizadoEm: store.now() });
+        toast('Publicado! Agora é só enviar o link.'); render();
+      } catch (e) { console.error(e); toast('Erro ao enviar: ' + (e.message || e)); b.disabled = false; b.textContent = 'Publicar para a cliente'; }
+    };
+  }
+}
+
+async function detalheOrcamento(t, p) {
+  const o = p.orcamento || {};
+  let integro = null;
+  if (p.aceite) integro = (await sha256(stable(conteudoOrcamento(p)))) === p.aceite.hash;
+  app.innerHTML = `<div class="wrap">
+    <div class="topo"><button class="btn sm ghost" id="volta">←</button><span class="spacer"></span>${p.aceite ? '' : '<button class="btn sm ghost" id="editar">Editar</button>'}</div>
+    <span class="pill marca">${esc(p.marca?.nome)}</span>
+    <h1 style="font-size:1.6rem;margin:8px 0 2px">${esc(p.projeto?.titulo)}</h1>
+    <div class="muted small">${esc(p.cliente?.nome)} · Orçamento ${esc(o.numero || '')} · ${fData(p.criadoEm)}</div>
+    ${p.intermediaria?.nome || p.origem === 'balcao' ? `<div class="row wrapr" style="margin-top:6px">${p.intermediaria?.nome ? `<span class="pill">via ${esc(p.intermediaria.nome)}</span>` : ''}${p.origem === 'balcao' ? '<span class="pill">gerado no Balcão</span>' : ''}</div>` : ''}
+    <div class="row wrapr" style="margin-top:10px"><span class="pill ${p.status !== 'enviado' ? 'ok' : ''}">${ROT_ORC[p.status]}</span><span class="pill">${brl(totalOrc(o))}</span>${o.validade ? `<span class="pill">válido até ${new Date(o.validade + 'T12:00').toLocaleDateString('pt-BR')}</span>` : ''}</div>
+    ${p.aceite ? `<div class="selo" style="margin:16px 0"><b>Aceito por ${esc(p.aceite.nome)}</b>${p.aceite.documento ? ` · ${esc(p.aceite.documento)}` : ''}<div class="small">${fDataHora(p.aceite.em)}</div>
+      <div class="small" style="margin-top:6px">Código <span class="codigo">${codigoVerif(p.aceite.hash)}</span> · ${integro ? '<span style="color:var(--ok)">conteúdo íntegro ✓</span>' : '<span style="color:var(--erro)">⚠ o orçamento foi alterado depois do aceite</span>'}</div>
+      <details><summary>Registro técnico</summary><div class="small muted" style="word-break:break-all">Hash SHA-256: ${esc(p.aceite.hash)}<br>Dispositivo: ${esc(p.aceite.dispositivo || '')}</div></details></div>` : ''}
+    ${blocoCompartilhar(t, p)}
+    ${p.status === 'aceito' ? `<button class="btn ok full" id="pago">Marcar pagamento recebido</button>` : ''}
+    ${p.aceite ? `<button class="btn full" id="criarapr" style="margin-top:10px">Criar portal de aprovação deste projeto</button>` : ''}
+    <div class="card"><table class="itens">${(o.itens || []).map(i => `<tr><td>${esc(i.d)} <span class="muted small">× ${i.q}</span></td><td>${brl(i.q * i.v)}</td></tr>`).join('')}${o.desconto ? `<tr><td>Desconto</td><td>− ${brl(o.desconto)}</td></tr>` : ''}<tr class="tot"><td>Total</td><td>${brl(totalOrc(o))}</td></tr></table></div>
+    ${!p.aceite ? `<p class="small muted">Depois do aceite, o orçamento fica travado para edição — é isso que garante a validade do código.</p>` : ''}
+    <button class="btn ghost full" id="excluir" style="margin-top:18px;color:var(--erro)">Excluir</button>
+  </div>`;
+  $('#volta').onclick = () => ir('lista');
+  $('#editar')?.addEventListener('click', () => ir('novo', { editar: t }));
+  $('#clink').onclick = () => copiar(linkCliente(t), 'Link copiado!');
+  $('#vercli')?.addEventListener('click', () => ir('cliente', t));
+  $('#pago')?.addEventListener('click', async () => { await store.updatePortal(t, { status: 'pago', pagoEm: store.now(), atualizadoEm: store.now() }); toast('Pagamento registrado'); render(); });
+  $('#criarapr')?.addEventListener('click', () => ir('novo', { tipo: 'aprovacao', base: { marca: p.marca, projeto: p.projeto, cliente: p.cliente, origem: t } }));
+  $('#excluir').onclick = async () => { if (await confirmar('Excluir este orçamento?', p.aceite ? 'Ele já foi aceito — ao excluir, você perde o registro do aceite.' : 'O link da cliente deixa de funcionar.', 'Excluir', 'pri')) { await store.deletePortal(t); ir('lista'); } };
+}
+
+/* ============================================================
+   DADOS DE EXEMPLO (só no modo demo)
+   ============================================================ */
+async function arteExemplo(w, h, paleta, titulo, sub) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, paleta[0]); g.addColorStop(1, paleta[1]); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 26; i++) { x.globalAlpha = .18 + rnd() * .3; x.fillStyle = paleta[2 + (i % 3)]; x.beginPath(); x.arc(rnd() * w, rnd() * h, 20 + rnd() * Math.min(w, h) * .16, 0, 7); x.fill(); }
+  x.globalAlpha = 1; x.fillStyle = 'rgba(255,255,255,.82)'; const bw = w * .74, bh = h * .34; x.beginPath(); x.roundRect((w - bw) / 2, (h - bh) / 2, bw, bh, 30); x.fill();
+  x.fillStyle = paleta[5]; x.textAlign = 'center'; x.font = `600 ${Math.round(Math.min(w, h) * .1)}px Fraunces, serif`; x.fillText(titulo, w / 2, h / 2);
+  x.font = `500 ${Math.round(Math.min(w, h) * .04)}px "DM Sans", sans-serif`; x.fillText(sub, w / 2, h / 2 + Math.min(w, h) * .08);
+  return c.toDataURL('image/png');
+}
+async function semear(s) {
+  try { await document.fonts.ready; } catch {}
+  const mA = { id: 'm1', nome: 'Fábula', tagline: 'design para eventos', cor: '#7b5ea7', whatsapp: '5521999990000', pix: '(sua chave Pix)', linkCartao: 'https://exemplo.com/pagar', formasPagamento: '50% no aceite e 50% na entrega · Pix ou cartão via Mercado Pago', termos: 'Incluídas até 3 rodadas de ajuste após a primeira amostra; rodadas extras são cobradas à parte.\nO prazo começa a contar após o pagamento do sinal e o envio do briefing completo.\nOs arquivos finais são liberados após a quitação.\nO aceite online deste orçamento tem o mesmo valor de um contrato assinado.' };
+  await s.setMarcas([mA]);
+  const now = Date.now(), dia = 864e5, wm = 'Amostra · Fábula';
+  const snap = m => ({ nome: m.nome, cor: m.cor, logo: '', whatsapp: m.whatsapp, tagline: m.tagline });
+  const pal = ['#efe8fb', '#e6f2fb', '#c9b6ff', '#a9dcff', '#ffd1ec', '#4e3a78'];
+  const pal2 = ['#f3ebfb', '#fbeef5', '#b9a2f0', '#ffc6e5', '#ffe3a6', '#4e3a78'];
+  const a1 = await s.addImagem('', await prepararImagem(await arteExemplo(1080, 1350, pal, 'Helena', '1 aninho · Jardim Encantado'), { marcaDagua: wm }));
+  const a2 = await s.addImagem('', await prepararImagem(await arteExemplo(1600, 900, pal, 'Helena · 1 ano', 'painel principal'), { marcaDagua: wm }));
+  const b1 = await s.addImagem('', await prepararImagem(await arteExemplo(1080, 1350, pal2, 'Helena', '1 aninho · 12 de dezembro'), { marcaDagua: wm }));
+  const b2 = await s.addImagem('', await prepararImagem(await arteExemplo(1600, 900, pal2, 'Helena · 1 ano', 'painel principal'), { marcaDagua: wm }));
+
+  await s.createPortal('demo-helena', { tipo: 'aprovacao', marca: snap(mA), projeto: { titulo: 'Aniversário de 1 ano · Jardim Encantado' }, cliente: { nome: 'Carolina Mendes', whatsapp: '5521988887777' },
+    rodadasGratis: 3, valorExtra: 80, ajustesUsados: 1, status: 'aguardando_cliente', criadoEm: now - 6 * dia, atualizadoEm: now - 3600e3, ajustesPedidosEm: now - 2 * dia,
+    versoes: [{ n: 1, em: now - 4 * dia, imagens: [a1, a2], nota: '' }, { n: 2, em: now - 3600e3, imagens: [b1, b2], nota: 'Troquei para a paleta mais quentinha que você pediu e incluí a data no convite.' }] });
+  await s.addComentario('demo-helena', { versao: 1, img: 0, x: 50, y: 56, texto: 'Pode colocar a data da festa aqui embaixo?', autor: 'cliente', em: now - 2 * dia });
+  await s.addComentario('demo-helena', { versao: 1, img: -1, x: 0, y: 0, texto: 'Queria as cores um pouco mais quentes, puxando pro rosinha.', autor: 'cliente', em: now - 2 * dia });
+  await s.setEntrega('demo-helena', { link: 'https://exemplo.com/arquivos-finais', mensagem: 'Arquivos em alta resolução, prontos para a gráfica.' });
+
+  await s.createPortal('demo-theo', { tipo: 'orcamento', marca: snap(mA), projeto: { titulo: 'Identidade visual · Chá de bebê do Theo' }, cliente: { nome: 'Juliana Prado', whatsapp: '5521977776666' }, status: 'enviado', aceite: null, criadoEm: now - dia, atualizadoEm: now - dia,
+    orcamento: { numero: '2026-031', itens: [{ d: 'Identidade visual completa do tema', q: 1, v: 450 }, { d: 'Convite digital animado', q: 1, v: 180 }, { d: 'Arquivos para painel e mesa (até 6 peças)', q: 1, v: 320 }], desconto: 50, prazo: 'Primeira amostra em até 7 dias úteis após o briefing.', cronograma: 'Briefing → amostra (7 dias úteis) → até 3 rodadas de ajuste → arquivos finais em até 3 dias úteis após a aprovação.', formasPagamento: mA.formasPagamento, termos: mA.termos, validade: new Date(now + 10 * dia).toISOString().slice(0, 10) },
+    pagamento: { pix: mA.pix, link: mA.linkCartao } });
+
+  await s.createPortal('demo-lua', { tipo: 'orcamento', origem: 'balcao', marca: snap(mA), projeto: { titulo: 'Festa de 15 anos · Noite Estrelada' }, cliente: { nome: 'Marina Costa', whatsapp: '' }, intermediaria: { nome: 'Ateliê Lua Decor' }, status: 'enviado', aceite: null, criadoEm: now - 3 * 3600e3, atualizadoEm: now - 3 * 3600e3,
+    orcamento: { numero: '2026-034', itens: [{ d: 'Identidade visual completa do tema', q: 1, v: 520 }, { d: 'Convite digital', q: 1, v: 150 }, { d: 'Kit de papelaria para mesa (topos, tags e rótulos)', q: 1, v: 380 }], desconto: 0, prazo: 'Primeira amostra em até 7 dias úteis após o briefing.', cronograma: '', formasPagamento: mA.formasPagamento, termos: mA.termos, validade: new Date(now + 7 * dia).toISOString().slice(0, 10) },
+    pagamento: { pix: mA.pix, link: mA.linkCartao } });
+
+  const c1 = await s.addImagem('', await prepararImagem(await arteExemplo(1200, 1200, ['#ece6fb', '#e3f3fb', '#a9dcff', '#d9c8ff', '#ffd1ec', '#3f3366'], 'Céu de Algodão', 'chá revelação · Bia & Leo'), { marcaDagua: wm }));
+  await s.createPortal('demo-ceu', { tipo: 'aprovacao', marca: snap(mA), projeto: { titulo: 'Chá revelação · Céu de Algodão' }, cliente: { nome: 'Beatriz Lima', whatsapp: '5521966665555' },
+    rodadasGratis: 3, valorExtra: 80, ajustesUsados: 1, status: 'ajustes_solicitados', criadoEm: now - 9 * dia, atualizadoEm: now - 5 * 3600e3, ajustesPedidosEm: now - 5 * 3600e3,
+    versoes: [{ n: 1, em: now - 2 * dia, imagens: [c1], nota: '' }] });
+  await s.addComentario('demo-ceu', { versao: 1, img: 0, x: 50, y: 48, texto: 'Amei! Dá pra testar o nome numa letra mais delicada?', autor: 'cliente', em: now - 5 * 3600e3 });
+}
+
+/* ============================================================
+   INÍCIO
+   ============================================================ */
+(async function iniciar() {
+  const tok = new URLSearchParams(location.search).get('p');
+  if (CONFIG.modo === 'firebase') {
+    store = await firebaseStore();
+    if (tok) { nav = { v: 'cliente', t: tok }; return render(); }
+    if (CONFIG.urlCliente.includes(location.host)) { app.innerHTML = `<div class="wrap"><div class="vazio"><h2>Link incompleto</h2><p>Abra o link completo que você recebeu pelo WhatsApp.</p></div></div>`; return; }
+    store.onAuth(u => {
+      if (u) { render(); return; }
+      app.innerHTML = `<div class="wrap"><div class="card" style="text-align:center;margin-top:60px"><h2>Portal</h2><p class="muted">Entre para gerenciar aprovações e orçamentos.</p><button class="btn pri" id="entrar">Entrar com Google</button></div></div>`;
+      $('#entrar').onclick = () => store.login().catch(e => toast(e.message));
+    });
+  } else {
+    store = demoStore();
+    await semear(store);
+    render();
+  }
+})();
+</script>
+</body>
+</html>
