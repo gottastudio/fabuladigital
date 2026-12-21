@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Aprovação de artes · Fábula Digital</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#7D79D8">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/okg3dcg.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7D79D8; --blue:#B3DBFF; --lavender:#BDB7FF; --pink:#F1B3FF; --mint:#C2F9DC;
+    --ink:#3B2E73; --bg-tint:#F6F4FE; --white:#FFFFFF; --placeholder-border:#C9BEEF;
+    --ok:#3FC17A; --warn:#E8A646;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Quicksand', sans-serif; color:var(--ink); background:var(--white); line-height:1.55;}
+  em{ font-family:'guyot-headline','Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; color:var(--pink);}
+
+  header{ display:flex; align-items:center; justify-content:space-between; padding:18px 6%; background:var(--white);}
+  .logo img{ height:46px; width:auto; display:block; filter:drop-shadow(0 2px 5px rgba(95,88,196,.28)); }
+  .header-tag{ font-size:0.72rem; font-weight:700; color:var(--purple); background:var(--bg-tint); border:1px solid var(--lavender); padding:6px 14px; border-radius:14px;}
+
+  /* ===== CABEÇALHO DO PROJETO ===== */
+  .project-head{ background:var(--bg-tint); padding:50px 6% 40px; text-align:center;}
+  .project-head h1{ font-size:2rem; color:var(--purple); margin-bottom:8px;}
+  .project-head .client{ font-size:0.95rem; color:#8A7FC0;}
+  .project-head .deadline{ display:inline-block; margin-top:14px; font-size:0.8rem; font-weight:700; color:var(--warn); background:#FFF6EA; border:1px solid #F5D9A8; padding:6px 16px; border-radius:14px;}
+  .round-badge{ display:inline-block; margin-top:14px; margin-left:8px; font-size:0.8rem; font-weight:700; color:var(--purple); background:var(--white); border:1px solid var(--lavender); padding:6px 16px; border-radius:14px;}
+
+  /* ===== PROGRESSO ===== */
+  .progress-wrap{ max-width:900px; margin:30px auto 0; padding:0 6%;}
+  .progress-line{ display:flex; align-items:center; gap:12px; font-size:0.82rem; color:#8A7FC0; margin-bottom:8px;}
+  .progress-bar{ height:8px; background:var(--bg-tint); border-radius:5px; overflow:hidden;}
+  .progress-bar span{ display:block; height:100%; background:var(--ok); width:0%; transition:width .3s;}
+
+  /* ===== INSTRUÇÕES ===== */
+  .howto{ max-width:900px; margin:34px auto 0; padding:0 6%;}
+  .howto-inner{ background:var(--bg-tint); border:1.5px solid var(--lavender); border-radius:20px; padding:24px 28px;}
+  .howto h3{ font-size:0.95rem; color:var(--purple); margin-bottom:10px;}
+  .howto p{ font-size:0.86rem; color:#4A3F7C; margin-bottom:6px;}
+
+  /* ===== ITENS ===== */
+  .items{ max-width:900px; margin:50px auto 0; padding:0 6%;}
+  .item{ background:var(--white); border:1.5px solid var(--placeholder-border); border-radius:24px; padding:28px; margin-bottom:34px;}
+  .item.approved{ border-color:var(--ok); background:#F6FFFA;}
+  .item.revision{ border-color:var(--warn); background:#FFFCF6;}
+  .item-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:6px;}
+  .item-head h2{ font-size:1.15rem; color:var(--purple);}
+  .item .desc{ font-size:0.86rem; color:#8A7FC0; margin-bottom:20px;}
+  .status{ font-size:0.72rem; font-weight:700; padding:5px 13px; border-radius:12px; white-space:nowrap;}
+  .status.pending{ background:var(--bg-tint); color:#8A7FC0;}
+  .status.approved{ background:var(--mint); color:#1F7A4D;}
+  .status.revision{ background:#FFF0D6; color:#9A6A15;}
+
+  .media{ border-radius:18px; overflow:hidden; background:var(--bg-tint);}
+  .media video{ width:100%; display:block; border-radius:18px; background:#000;}
+  .media video.vertical{ width:auto; max-width:100%; max-height:75vh; margin:0 auto;}
+  .media.is-vertical{ display:flex; justify-content:center; background:#0D0A1F;}
+  .media img{ width:100%; display:block; object-fit:contain; max-height:70vh; background:var(--bg-tint);}
+  .media img.vertical{ max-height:75vh; width:auto; margin:0 auto;}
+
+  /* slider */
+  .slider{ position:relative;}
+  .slides{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; gap:0; border-radius:18px;}
+  .slides::-webkit-scrollbar{ display:none;}
+  .slides{ -ms-overflow-style:none; scrollbar-width:none;}
+  .slides > div{ min-width:100%; scroll-snap-align:start; display:flex; align-items:center; justify-content:center; background:var(--bg-tint);}
+  .slides img{ max-height:70vh;}
+  .sl-btn{ position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.92); border:1.5px solid var(--lavender); color:var(--purple);
+    width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1.1rem; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .sl-btn.prev{ left:12px;} .sl-btn.next{ right:12px;}
+  .dots{ display:flex; justify-content:center; gap:7px; margin-top:14px;}
+  .dots i{ width:8px; height:8px; border-radius:50%; background:var(--placeholder-border); cursor:pointer;}
+  .dots i.on{ background:var(--purple); width:22px; border-radius:5px;}
+  .counter{ text-align:center; font-size:0.78rem; color:#8A7FC0; margin-top:8px;}
+
+  /* botões de ação */
+  .actions{ display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;}
+  .btn{ border:none; padding:13px 26px; border-radius:26px; font-family:'Quicksand'; font-weight:700; font-size:0.9rem; cursor:pointer;}
+  .btn-ok{ background:var(--ok); color:#fff;}
+  .btn-adj{ background:transparent; border:2px solid var(--warn); color:#9A6A15;}
+  .btn-undo{ background:transparent; border:2px solid var(--placeholder-border); color:#8A7FC0; font-size:0.82rem; padding:10px 20px;}
+
+  /* painel de ajustes */
+  .adjust-panel{ display:none; margin-top:20px; background:#FFFCF6; border:1.5px solid #F5D9A8; border-radius:18px; padding:22px;}
+  .adjust-panel.open{ display:block;}
+  .adjust-panel label{ display:block; font-size:0.78rem; font-weight:700; color:#9A6A15; margin-bottom:8px;}
+  .adjust-panel textarea{ width:100%; min-height:110px; padding:13px 15px; border-radius:14px; border:1.5px solid #F5D9A8;
+    font-family:'Quicksand'; font-size:0.9rem; color:var(--ink); background:var(--white); resize:vertical;}
+  .audio-row{ display:flex; align-items:center; gap:12px; margin-top:16px; flex-wrap:wrap;}
+  .btn-rec{ background:var(--white); border:2px solid var(--warn); color:#9A6A15; padding:10px 20px; border-radius:22px; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:'Quicksand';}
+  .btn-rec.recording{ background:#E85D5D; border-color:#E85D5D; color:#fff;}
+  .rec-time{ font-size:0.82rem; font-weight:700; color:#E85D5D;}
+  .audio-row audio{ height:38px;}
+  .send-row{ margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .hint{ font-size:0.76rem; color:#A8996C;}
+
+  /* resumo final */
+  .summary{ max-width:900px; margin:20px auto 90px; padding:0 6%;}
+  .summary-inner{ background:var(--purple); color:var(--white); border-radius:26px; padding:36px 32px; text-align:center;}
+  .summary-inner h2{ font-size:1.3rem; margin-bottom:8px;}
+  .summary-inner p{ font-size:0.88rem; opacity:.9; margin-bottom:20px;}
+  .btn-final{ background:var(--mint); color:var(--ink); padding:14px 32px; border-radius:28px; font-weight:700; border:none; cursor:pointer; font-family:'Quicksand'; font-size:0.92rem;}
+  .btn-final:disabled{ opacity:.45; cursor:not-allowed;}
+  .signed{ margin-top:16px; font-size:0.8rem; opacity:.85;}
+
+
+  .demo-bar{ background:#FFF6EA; border-bottom:1px solid #F5D9A8; color:#9A6A15; text-align:center; font-size:.82rem; font-weight:700; padding:10px 6%; }
+  .btn-dl{ display:inline-block; font-size:.78rem; font-weight:700; color:var(--purple); text-decoration:underline; margin-right:14px; }
+  .after-send{ margin-top:14px; font-size:.84rem; line-height:1.6; }
+  .after-send a{ color:#fff; }
+  .btn-final.enviado{ background:#fff; }
+  .nota-pequena{ font-size:.74rem; opacity:.8; margin-top:12px; }
+  .item.approved .desc, .item.revision .desc{ margin-bottom:20px; }
+  .coment-feito{ margin-top:14px; font-size:.84rem; background:#FFF6EA; border-radius:12px; padding:10px 14px; color:#7A5410; white-space:pre-wrap; }
+
+
+  .howto-inner hr{ border:0; border-top:1px dashed var(--lavender); margin:18px 0 16px; }
+  .howto ul{ margin:6px 0 0 18px; font-size:.86rem; color:#4A3F7C; }
+  .howto li{ margin-bottom:6px; }
+  .howto li strong{ color:var(--purple); }
+
+  /* ===== MOCKUPS ===== */
+  .mockups{ max-width:900px; margin:10px auto 0; padding:0 6%; }
+  .mock-inner{ background:var(--bg-tint); border-radius:26px; padding:30px 28px; }
+  .mock-inner h2{ font-size:1.2rem; color:var(--purple); margin-bottom:6px; }
+  .mock-aviso{ font-size:.86rem; color:#4A3F7C; background:#fff; border:1.5px solid var(--lavender); border-radius:16px; padding:14px 18px; margin:12px 0 22px; }
+  .mock-aviso strong{ color:var(--purple); }
+  .mock-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .mock-card{ background:#fff; border-radius:18px; overflow:hidden; border:1.5px solid var(--placeholder-border); cursor:zoom-in; padding:0; text-align:left; font-family:inherit; }
+  .mock-card img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--bg-tint); }
+  .mock-card span{ display:block; padding:10px 14px 12px; font-size:.8rem; font-weight:700; color:var(--purple); }
+  .lightbox{ position:fixed; inset:0; z-index:400; background:rgba(30,20,70,.88); display:none; align-items:center; justify-content:center; padding:24px; flex-direction:column; gap:12px; cursor:zoom-out; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:82vh; border-radius:14px; }
+  .lightbox p{ color:#fff; font-size:.86rem; font-weight:600; }
+  @media(max-width:600px){ .mockups{ padding:0 5%; } .mock-inner{ padding:22px 16px; border-radius:22px; } .mock-grid{ grid-template-columns:1fr 1fr; gap:10px; } .mock-card span{ font-size:.74rem; padding:8px 10px 10px; } }
+
+  /* toast */
+  .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(120px); background:var(--ink); color:#fff;
+    padding:14px 26px; border-radius:26px; font-size:0.86rem; font-weight:600; transition:transform .3s; z-index:300;}
+  .toast.show{ transform:translateX(-50%) translateY(0);}
+
+  footer{ padding:40px 6%; color:#7A6FB0; font-size:0.8rem; text-align:center; background:var(--bg-tint);}
+
+  @media(max-width:600px){
+    header{ padding:14px 5%;}
+    .logo img{ height:38px;}
+    .header-tag{ font-size:0.66rem; padding:5px 11px;}
+
+    .project-head{ padding:32px 5% 26px;}
+    .project-head h1{ font-size:1.45rem;}
+    .project-head .client{ font-size:0.86rem;}
+    .project-head .deadline, .round-badge{ display:block; margin:10px auto 0; width:fit-content;}
+
+    .progress-wrap, .howto, .items, .summary{ padding-left:5%; padding-right:5%;}
+    .howto-inner{ padding:18px 20px;}
+    .items{ margin-top:34px;}
+
+    .item{ padding:18px 16px; border-radius:20px; margin-bottom:26px;}
+    .item-head h2{ font-size:1.02rem;}
+    .item .desc{ font-size:0.82rem; margin-bottom:16px;}
+
+    /* mídia ocupa mais tela no celular */
+    .media img, .slides img{ max-height:64vh;}
+    .media img.vertical, .media video.vertical{ max-height:68vh;}
+
+    /* setas do slider maiores e mais próximas da borda, pra dedo alcançar */
+    .sl-btn{ width:44px; height:44px; font-size:1.3rem;}
+    .sl-btn.prev{ left:6px;} .sl-btn.next{ right:6px;}
+
+    /* botões em largura cheia, empilhados — evita toque errado */
+    .actions{ flex-direction:column; gap:10px;}
+    .actions .btn{ width:100%; padding:15px;}
+    .adjust-panel{ padding:18px 16px;}
+    .adjust-panel textarea{ min-height:130px; font-size:1rem;} /* 1rem evita zoom automático no iPhone */
+    .audio-row{ gap:10px;}
+    .audio-row audio{ width:100%;}
+    .btn-rec{ width:100%; padding:14px;}
+    .send-row{ flex-direction:column;}
+    .send-row .btn, .send-row .btn-undo{ width:100%;}
+
+    .summary-inner{ padding:28px 20px; border-radius:22px;}
+    .btn-final{ width:100%;}
+    .toast{ left:5%; right:5%; transform:translateY(120px); width:90%; text-align:center;}
+    .toast.show{ transform:translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar" hidden>Página de exemplo: pode testar à vontade, nada é enviado.</div>
+
+<header>
+  <div class="logo"><a href="../index.html" aria-label="Fábula Digital"><img src="../assets/icone-fabula-roxo.png" alt="Fábula Digital" width="28" height="46"></a></div>
+  <span class="header-tag">Área de aprovação</span>
+</header>
+
+<section class="project-head">
+  <h1 id="projName"></h1>
+  <div class="client" id="projClient"></div>
+  <div>
+    <span class="deadline" id="projDeadline"></span>
+    <span class="round-badge" id="projRound"></span>
+  </div>
+</section>
+
+<div class="progress-wrap">
+  <div class="progress-line"><span id="progressTxt"></span></div>
+  <div class="progress-bar"><span id="progressFill"></span></div>
+</div>
+
+<div class="howto">
+  <div class="howto-inner">
+    <h3>Como funciona</h3>
+    <p>Confira cada arte abaixo e responda item por item: <strong>Aprovar</strong> se estiver tudo certo, ou <strong>Preciso de ajustes</strong> para pedir alterações (por texto ou por áudio).</p>
+    <p>Depois de responder tudo, confirme no final da página. Suas respostas ficam salvas neste aparelho, então você pode fechar e voltar depois.</p>
+    <hr>
+    <h3>Como dar um bom feedback</h3>
+    <ul>
+      <li><strong>Seja específica:</strong> diga o que mudar e onde. "Aumentar o nome no topo" ajuda mais do que "não gostei do título".</li>
+      <li><strong>Conte a sensação que você busca:</strong> "quero algo mais delicado" ou "mais divertido" nos ajuda a acertar o caminho.</li>
+      <li><strong>Reúna tudo numa resposta só:</strong> junte todos os ajustes de um item de uma vez, para evitar idas e vindas.</li>
+      <li><strong>Diga também o que você gostou:</strong> assim sabemos o que manter.</li>
+      <li><strong>Use referências:</strong> um exemplo ou uma cor que você viu e amou vale mais que mil palavras.</li>
+      <li><strong>Confira com atenção:</strong> nomes, idades, datas, horários e endereços. É a parte mais importante de revisar.</li>
+      <li><strong>Prefere falar?</strong> Grave um áudio explicando item por item, com calma. A fala é transcrita para a caixa de texto.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="items" id="itemsWrap"></div>
+
+<div class="mockups" id="mockSec" hidden>
+  <div class="mock-inner">
+    <h2 id="mockTitulo">Mockups</h2>
+    <div class="mock-aviso"><strong>Importante:</strong> os mockups são <strong>apenas sugestões de uso</strong> das suas artes, para você visualizar como elas podem ficar aplicadas. Eles não precisam de aprovação e você pode <strong>combinar os elementos como preferir</strong>: trocar as cores de lugar, usar uma estampa em outro item, juntar ilustrações de peças diferentes, e assim por diante.</div>
+    <div class="mock-grid" id="mockGrid"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+
+<div class="summary">
+  <div class="summary-inner">
+    <h2>Tudo certo por aqui?</h2>
+    <p id="summaryTxt">Responda todos os itens acima para liberar a confirmação final.</p>
+    <button class="btn-final" id="finalBtn" disabled onclick="enviarFinal()">Confirmar e enviar</button>
+    <div class="signed" id="signedInfo"></div>
+    <div class="after-send" id="afterSend"></div>
+  </div>
+</div>
+
+<footer>Fábula Digital · Página de aprovação · link privado, não indexado</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="../assets/config-formularios.js"></script>
+<script>
+const PROJETO = {
+  demo: true,
+  nome: "Projeto de exemplo · Festa Encantada",
+  cliente: "Cliente Exemplo",
+  prazoResposta: "Retorno esperado até 30/12",
+  rodada: 1,
+  rodadasTotal: 3,
+  whatsapp: window.FABULA.WHATSAPP,
+
+  itens: [
+    {
+      id: "identidade",
+      titulo: "Identidade Visual",
+      descricao: "Paleta de cores, estampas e elementos gráficos da festa.",
+      tipo: "galeria",
+      imagens: ["../imagens/blog/livraria-paleta.jpg", "../imagens/blog/livraria-estampas.jpg", "../imagens/blog/livraria-ilustracoes.jpg"]
+    },
+    {
+      id: "convite",
+      titulo: "Convite Digital",
+      descricao: "Arte final do convite, pronta para enviar no WhatsApp.",
+      tipo: "imagem",
+      imagem: "../imagens/blog/livraria-convite.jpg",
+      orientacao: "horizontal"
+    },
+    {
+      id: "bandeirinha",
+      titulo: "Bandeirinha Personalizada",
+      descricao: "Ilustração aplicada na decoração da mesa.",
+      tipo: "imagem",
+      imagem: "../imagens/blog/livraria-bandeirinha-rato.jpg",
+      orientacao: "vertical"
+    }
+  ],
+
+  // Mockups: sugestões de uso, não precisam de aprovação. Apague este bloco se não houver.
+  mockups: {
+    titulo: "Mockups: sugestões de uso",
+    imagens: [
+      { src: "../imagens/blog/livraria-embalagem.jpg", legenda: "Embalagem" },
+      { src: "../imagens/blog/livraria-etiqueta.jpg", legenda: "Etiqueta" },
+      { src: "../imagens/blog/livraria-selo.jpg", legenda: "Selo em padrão" },
+      { src: "../imagens/blog/livraria-cone-forminhas.jpg", legenda: "Cone de forminhas" }
+    ]
+  }
+};
+
+/* Respostas e controle de gravação (não mexer) */
+const respostas = {};   // { itemId: {status, comentario, audioURL} }
+const gravadores = {};
+
+/* ---------- monta a página a partir dos dados ---------- */
+const CHAVE = 'fabula_aprovacao_' + location.pathname;
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(PROJETO.demo) document.getElementById('demoBar').hidden = false;
+document.title = 'Aprovação de artes · ' + PROJETO.nome;
+document.getElementById('projName').textContent = PROJETO.nome;
+document.getElementById('projClient').textContent = PROJETO.cliente;
+document.getElementById('projDeadline').textContent = PROJETO.prazoResposta;
+document.getElementById('projRound').textContent = PROJETO.rodadasTotal
+  ? `${PROJETO.rodada}ª de ${PROJETO.rodadasTotal} rodadas disponíveis`
+  : `${PROJETO.rodada}ª rodada`;
+
+function midiaHTML(it){
+  if(it.tipo === 'video'){
+    const vert = it.orientacao === 'vertical';
+    return `<div class="media ${vert ? 'is-vertical' : ''}">
+      <video class="${vert ? 'vertical' : ''}" controls playsinline ${it.poster ? `poster="${it.poster}"` : ''}>
+        <source src="${it.video}" type="video/mp4">
+        Seu navegador não consegue exibir este vídeo.
+      </video></div>`;
+  }
+  if(it.tipo === 'galeria'){
+    return `<div class="media slider">
+        <div class="slides" id="slides-${it.id}">
+          ${it.imagens.map(src => `<div><img src="${src}" alt="${esc(it.titulo)}"></div>`).join('')}
+        </div>
+        <button class="sl-btn prev" onclick="mover('${it.id}',-1)">‹</button>
+        <button class="sl-btn next" onclick="mover('${it.id}',1)">›</button>
+      </div>
+      <div class="dots" id="dots-${it.id}">
+        ${it.imagens.map((_,i) => `<i class="${i===0?'on':''}" onclick="irPara('${it.id}',${i})"></i>`).join('')}
+      </div>
+      <div class="counter" id="counter-${it.id}">1 de ${it.imagens.length}</div>`;
+  }
+  return `<div class="media"><img class="${it.orientacao === 'vertical' ? 'vertical' : ''}" src="${it.imagem}" alt="${esc(it.titulo)}"></div>`;
+}
+
+document.getElementById('itemsWrap').innerHTML = PROJETO.itens.map(it => `
+  <div class="item" id="item-${it.id}">
+    <div class="item-head">
+      <div>
+        <h2>${esc(it.titulo)}</h2>
+      </div>
+      <span class="status pending" id="status-${it.id}">Aguardando</span>
+    </div>
+    <p class="desc">${esc(it.descricao)}</p>
+    ${midiaHTML(it)}
+    <div class="actions" id="actions-${it.id}">
+      <button class="btn btn-ok" onclick="aprovar('${it.id}')">Aprovar</button>
+      <button class="btn btn-adj" onclick="abrirAjustes('${it.id}')">Preciso de ajustes</button>
+    </div>
+    <div class="adjust-panel" id="panel-${it.id}">
+      <label>O que você gostaria de ajustar?</label>
+      <textarea id="txt-${it.id}" placeholder="Descreva aqui o que precisa mudar..."></textarea>
+      <div class="audio-row">
+        <button class="btn-rec" id="rec-${it.id}" onclick="toggleGravacao('${it.id}')">🎤 Gravar áudio</button>
+        <span class="rec-time" id="rectime-${it.id}"></span>
+        <audio id="audio-${it.id}" controls style="display:none;"></audio>
+        <button class="btn-undo" id="delaudio-${it.id}" style="display:none;" onclick="apagarAudio('${it.id}')">Apagar áudio</button>
+      </div>
+      <p class="hint transc" id="transc-${it.id}" style="display:none;">✍️ Transcrevendo sua fala para a caixa acima — você pode corrigir o texto depois de parar.</p>
+      <div class="send-row">
+        <button class="btn btn-adj" onclick="enviarAjuste('${it.id}')">Enviar pedido de ajuste</button>
+        <button class="btn-undo" onclick="fecharAjustes('${it.id}')">Cancelar</button>
+      </div>
+      <p class="hint" style="margin-top:12px;">Prefere explicar falando? Grave um áudio — às vezes é mais fácil que escrever.</p>
+    </div>
+  </div>`).join('');
+
+
+/* ---------- mockups (opcional) ---------- */
+(function(){
+  const m = PROJETO.mockups;
+  if(!m || !m.imagens || !m.imagens.length) return;
+  document.getElementById('mockSec').hidden = false;
+  document.getElementById('mockTitulo').textContent = m.titulo || 'Mockups: sugestões de uso';
+  document.getElementById('mockGrid').innerHTML = m.imagens.map((x, i) =>
+    `<button type="button" class="mock-card" onclick="abrirMock(${i})"><img src="${esc(x.src)}" alt="${esc(x.legenda || 'Mockup')}" loading="lazy"><span>${esc(x.legenda || '')}</span></button>`).join('');
+})();
+function abrirMock(i){
+  const x = PROJETO.mockups.imagens[i];
+  document.getElementById('lbImg').src = x.src; document.getElementById('lbCap').textContent = x.legenda || '';
+  document.getElementById('lightbox').classList.add('open');
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
+
+/* ---------- slider ---------- */
+const posAtual = {};
+function mover(id, dir){
+  const el = document.getElementById('slides-'+id);
+  const total = PROJETO.itens.find(i=>i.id===id).imagens.length;
+  posAtual[id] = Math.max(0, Math.min(total-1, (posAtual[id]||0) + dir));
+  irPara(id, posAtual[id]);
+}
+function irPara(id, i){
+  const el = document.getElementById('slides-'+id);
+  posAtual[id] = i;
+  el.scrollTo({ left: el.clientWidth * i, behavior:'smooth' });
+  const total = PROJETO.itens.find(x=>x.id===id).imagens.length;
+  document.querySelectorAll(`#dots-${id} i`).forEach((d,idx)=> d.classList.toggle('on', idx===i));
+  document.getElementById('counter-'+id).textContent = `${i+1} de ${total}`;
+}
+
+/* ---------- aprovar / ajustes ---------- */
+function aprovar(id, silencioso){
+  respostas[id] = { status:'aprovado', comentario:'', audio:null, quando:new Date().toISOString() };
+  const item = document.getElementById('item-'+id);
+  item.classList.add('approved'); item.classList.remove('revision');
+  const st = document.getElementById('status-'+id);
+  st.className = 'status approved'; st.textContent = '✓ Aprovado';
+  document.getElementById('actions-'+id).innerHTML =
+    `<button class="btn-undo" onclick="desfazer('${id}')">Desfazer aprovação</button>`;
+  fecharAjustes(id);
+  if(!silencioso){ salvarResposta(id); atualizarProgresso(); toast('Item aprovado!'); }
+}
+
+function abrirAjustes(id){ document.getElementById('panel-'+id).classList.add('open'); }
+function fecharAjustes(id){ document.getElementById('panel-'+id).classList.remove('open'); }
+
+function marcarAjustes(id, comentario){
+  const item = document.getElementById('item-'+id);
+  item.classList.add('revision'); item.classList.remove('approved');
+  const st = document.getElementById('status-'+id);
+  st.className = 'status revision'; st.textContent = '✎ Ajustes pedidos';
+  document.getElementById('actions-'+id).innerHTML =
+    (comentario ? `<div class="coment-feito" style="width:100%">${esc(comentario)}</div>` : '') +
+    `<button class="btn-undo" onclick="desfazer('${id}')">Desfazer</button>`;
+  fecharAjustes(id);
+}
+function enviarAjuste(id){
+  const txt = document.getElementById('txt-'+id).value.trim();
+  const temAudio = respostas[id] && respostas[id].audioURL;
+  if(!txt && !temAudio){ toast('Escreva ou grave o que precisa ajustar'); return; }
+  respostas[id] = Object.assign({}, respostas[id], {
+    status:'ajustes', comentario:txt, quando:new Date().toISOString()
+  });
+  marcarAjustes(id, txt);
+  salvarResposta(id);
+  atualizarProgresso();
+  toast('Pedido de ajuste registrado');
+}
+
+function desfazer(id){
+  delete respostas[id]; salvarResposta(id);
+  const item = document.getElementById('item-'+id);
+  item.classList.remove('approved','revision');
+  const st = document.getElementById('status-'+id);
+  st.className = 'status pending'; st.textContent = 'Aguardando';
+  document.getElementById('actions-'+id).innerHTML =
+    `<button class="btn btn-ok" onclick="aprovar('${id}')">Aprovar</button>
+     <button class="btn btn-adj" onclick="abrirAjustes('${id}')">Preciso de ajustes</button>`;
+  atualizarProgresso();
+}
+
+/* ---------- gravação de áudio ---------- */
+/* A transcrição usa o reconhecimento de voz do próprio navegador
+   (Web Speech API). Funciona em Chrome, Edge, Safari (macOS 14.1+ /
+   iOS 14.5+) e Samsung Internet. No Firefox não roda — nesse caso a
+   gravação continua funcionando normalmente, só não transcreve. */
+const TemTranscricao = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
+
+async function toggleGravacao(id){
+  const btn = document.getElementById('rec-'+id);
+  if(gravadores[id] && gravadores[id].rec.state === 'recording'){
+    gravadores[id].rec.stop();
+    clearInterval(gravadores[id].timer);
+    if(gravadores[id].sr){ try{ gravadores[id].sr.stop(); }catch(e){} }
+    btn.classList.remove('recording'); btn.textContent = '🎤 Gravar novamente';
+    document.getElementById('rectime-'+id).textContent = '';
+    return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    const rec = new MediaRecorder(stream);
+    const chunks = [];
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = () => {
+      const blob = new Blob(chunks, { type:'audio/webm' });
+      const url = URL.createObjectURL(blob);
+      const player = document.getElementById('audio-'+id);
+      player.src = url; player.style.display = 'block';
+      document.getElementById('delaudio-'+id).style.display = 'inline-block';
+      respostas[id] = Object.assign({}, respostas[id], { audioBlob:blob, audioURL:url });
+      stream.getTracks().forEach(t => t.stop());
+    };
+    rec.start();
+
+    // --- transcrição ao vivo, escrevendo direto na caixa de texto ---
+    let sr = null;
+    if(TemTranscricao){
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      sr = new SR();
+      sr.lang = 'pt-BR';
+      sr.continuous = true;
+      sr.interimResults = true;
+      const campo = document.getElementById('txt-'+id);
+      const textoBase = campo.value ? campo.value.trim() + ' ' : '';
+      sr.onresult = e => {
+        let finalTxt = '', parcial = '';
+        for(let i = 0; i < e.results.length; i++){
+          if(e.results[i].isFinal) finalTxt += e.results[i][0].transcript;
+          else parcial += e.results[i][0].transcript;
+        }
+        campo.value = textoBase + finalTxt + parcial;
+      };
+      sr.onerror = () => {};
+      try{ sr.start(); document.getElementById('transc-'+id).style.display = 'block'; }catch(e){}
+    }
+
+    let seg = 0;
+    const timer = setInterval(()=>{
+      seg++;
+      document.getElementById('rectime-'+id).textContent =
+        `● ${String(Math.floor(seg/60)).padStart(2,'0')}:${String(seg%60).padStart(2,'0')}`;
+    },1000);
+    gravadores[id] = { rec, timer, sr };
+    btn.classList.add('recording'); btn.textContent = '⏹ Parar gravação';
+  }catch(err){
+    toast('Não conseguimos acessar o microfone');
+  }
+}
+function apagarAudio(id){
+  const player = document.getElementById('audio-'+id);
+  player.src = ''; player.style.display = 'none';
+  document.getElementById('delaudio-'+id).style.display = 'none';
+  document.getElementById('rec-'+id).textContent = '🎤 Gravar áudio';
+  if(respostas[id]){ delete respostas[id].audioBlob; delete respostas[id].audioURL; }
+}
+
+/* ---------- progresso ---------- */
+function atualizarProgresso(){
+  const total = PROJETO.itens.length;
+  const feitos = Object.keys(respostas).filter(k => respostas[k].status).length;
+  const aprovados = Object.values(respostas).filter(r => r.status === 'aprovado').length;
+  document.getElementById('progressFill').style.width = (feitos/total*100) + '%';
+  document.getElementById('progressTxt').textContent =
+    `${feitos} de ${total} itens respondidos · ${aprovados} aprovado${aprovados===1?'':'s'}`;
+
+  const btn = document.getElementById('finalBtn');
+  const txt = document.getElementById('summaryTxt');
+  if(feitos === total){
+    btn.disabled = false;
+    txt.textContent = aprovados === total
+      ? 'Tudo aprovado! Confirme abaixo e seguimos para a produção.'
+      : 'Alguns itens precisam de ajustes. Confirme abaixo pra gente receber seu retorno.';
+  }else{
+    btn.disabled = true;
+    txt.textContent = 'Responda todos os itens acima para liberar a confirmação final.';
+  }
+}
+atualizarProgresso();
+
+/* ---------- salvar cada resposta ---------- */
+function salvarResposta(id){
+  // guarda no navegador do cliente pra ele não perder o progresso
+  try{
+    const copia = {};
+    Object.keys(respostas).forEach(k => {
+      copia[k] = { status:respostas[k].status, comentario:respostas[k].comentario, quando:respostas[k].quando };
+    });
+    localStorage.setItem(CHAVE, JSON.stringify(copia));
+  }catch(e){}
+
+}
+
+/* ---------- envio final ---------- */
+let jaEnviou = false;
+function enviarFinal(){
+  const agora = new Date().toLocaleString('pt-BR');
+  const linhas = [];
+  let msg = `*Aprovação de artes: ${PROJETO.nome}*\nCliente: ${PROJETO.cliente}\nRodada: ${PROJETO.rodada}${PROJETO.rodadasTotal ? ' de ' + PROJETO.rodadasTotal : ''}\nData: ${agora}\n\n`;
+  PROJETO.itens.forEach(it => {
+    const r = respostas[it.id];
+    if(!r) return;
+    const resumo = r.status === 'aprovado' ? 'APROVADO' : 'AJUSTES' + (r.comentario ? ': ' + r.comentario : '') + (r.audioURL ? ' (+ áudio)' : '');
+    linhas.push([it.titulo, resumo]);
+    msg += (r.status === 'aprovado' ? '✓ ' : '✎ ') + it.titulo + ': ' + resumo + '\n';
+  });
+  const temAudio = Object.values(respostas).some(r => r.audioURL);
+  if(temAudio) msg += '\n(Gravei áudio(s): vou enviar em seguida por aqui.)';
+
+  if(PROJETO.demo){
+    toast('Modo exemplo: nada foi enviado');
+    document.getElementById('afterSend').innerHTML = '';
+    return;
+  }
+  document.getElementById('signedInfo').textContent = 'Registrado em ' + agora + ' por ' + PROJETO.cliente;
+  const btn = document.getElementById('finalBtn'); btn.textContent = 'Enviar de novo'; btn.classList.add('enviado');
+  // 1) grava na planilha da Fábula (sem travar a tela se falhar)
+  try{
+    const campos = [['Projeto', PROJETO.nome], ['Cliente', PROJETO.cliente], ['Rodada', PROJETO.rodada + 'ª' + (PROJETO.rodadasTotal ? ' de ' + PROJETO.rodadasTotal : '')],
+      ['Resultado', Object.values(respostas).every(r => r.status === 'aprovado') ? 'Tudo aprovado' : 'Pedidos de ajuste']]
+      .concat(linhas);
+    if(typeof fabulaEnviar === 'function') fabulaEnviar('aprovacao', campos).catch(()=>{});
+  }catch(e){}
+  // 2) abre o WhatsApp com o resumo pronto
+  window.open('https://wa.me/' + PROJETO.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
+  jaEnviou = true;
+
+  // 3) se há áudio, deixa baixar para mandar no WhatsApp
+  const audios = PROJETO.itens.filter(it => respostas[it.id] && respostas[it.id].audioURL);
+  document.getElementById('afterSend').innerHTML =
+    'Suas respostas foram registradas. Se o WhatsApp não abriu, <a href="https://wa.me/' + esc(PROJETO.whatsapp) + '" target="_blank" rel="noopener">clique aqui</a>.' +
+    (audios.length ? '<div style="margin-top:10px;">Você gravou áudio: baixe e envie no WhatsApp junto com a mensagem:<br>' +
+      audios.map(it => '<a class="btn-dl" style="color:#fff" download="audio-' + esc(it.id) + '.webm" href="' + respostas[it.id].audioURL + '">' + esc(it.titulo) + '</a>').join('') + '</div>' : '');
+  toast('Respostas enviadas!');
+}
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(txt){
+  const t = document.getElementById('toast');
+  t.textContent = txt; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+}
+
+/* avisa se a pessoa tentar sair com respostas ainda não enviadas */
+window.addEventListener('beforeunload', e => {
+  if(!jaEnviou && !PROJETO.demo && Object.keys(respostas).length > 0){ e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ---------- restaura respostas salvas neste aparelho ---------- */
+(function restaurar(){
+  let salvo = null;
+  try{ salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null'); }catch(e){}
+  if(!salvo) return;
+  PROJETO.itens.forEach(it => {
+    const r = salvo[it.id]; if(!r || !r.status) return;
+    if(r.status === 'aprovado') aprovar(it.id, true);
+    else { document.getElementById('txt-' + it.id).value = r.comentario || ''; respostas[it.id] = { status:'ajustes', comentario:r.comentario || '', quando:r.quando }; marcarAjustes(it.id, r.comentario); }
+  });
+  atualizarProgresso();
+})();
+
+</script>
+
+</body>
+</html>
