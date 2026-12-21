@@ -41,6 +41,8 @@ import { PRODUCTS } from './products-data.js';
 export const CONFIG = {
   // dias em que você trabalha / despacha (0=domingo ... 6=sábado)
   diasUteis: [1, 2, 3, 4, 5],
+  // dias sem trabalho além dos feriados nacionais (ex.: ['2026-12-24', '2026-12-31']). Formato AAAA-MM-DD.
+  diasFolgaExtras: [],
   // até quantos dias à frente o calendário mostra datas
   horizonteDias: 120,
 
@@ -97,7 +99,29 @@ export function formatarCurta(k){ return String(k).split('-').reverse().join('/'
 
 const meioDia = (d = new Date()) => { const n = new Date(d); n.setHours(12, 0, 0, 0); return n; };
 const somarDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-export const ehUtil = (d) => CONFIG.diasUteis.includes(d.getDay());
+/* ---------- feriados nacionais (você não trabalha neles; exceções, só à mão) ---------- */
+const pascoa = (ano) => {            // algoritmo de Meeus/Jones/Butcher (calendário gregoriano)
+  const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(ano, mes - 1, dia, 12);
+};
+const FIXOS = ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'];
+const cacheFeriados = {};
+export function feriadosDoAno(ano){
+  if(cacheFeriados[ano]) return cacheFeriados[ano];
+  const p = pascoa(ano); p.setDate(p.getDate() - 2);   // Sexta-feira Santa
+  const mm = String(p.getMonth() + 1).padStart(2, '0'), dd = String(p.getDate()).padStart(2, '0');
+  return (cacheFeriados[ano] = new Set([...FIXOS.map(x => ano + '-' + x), ano + '-' + mm + '-' + dd]));
+}
+export function ehFeriado(d){
+  const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  return feriadosDoAno(d.getFullYear()).has(k) || CONFIG.diasFolgaExtras.includes(k);
+}
+export const ehUtil = (d) => CONFIG.diasUteis.includes(d.getDay()) && !ehFeriado(d);
 
 /** primeiro dia útil DEPOIS de `hoje` */
 export function proximoDiaUtil(hoje = new Date()){
