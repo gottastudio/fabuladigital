@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da agenda · Fábula Digital</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#7D79D8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7D79D8; --purple-deep:#5F58C4; --blue:#B3DBFF; --lavender:#BDB7FF; --pink:#F1B3FF; --mint:#C2F9DC;
+    --ink:#3B2E73; --bg-tint:#F6F4FE; --white:#FFFFFF; --placeholder-border:#C9BEEF;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:'Quicksand',sans-serif; color:var(--ink); background:var(--white); line-height:1.55; }
+  header{ display:flex; align-items:center; justify-content:space-between; padding:16px 6%; background:var(--purple); color:#fff; }
+  header img{ height:46px; width:auto; display:block; }
+  header .quem{ display:flex; align-items:center; gap:12px; font-size:.85rem; font-weight:600; }
+  .wrap{ max-width:1000px; margin:0 auto; padding:34px 6% 80px; display:flex; flex-direction:column; gap:22px; }
+  h1{ font-size:1.6rem; color:var(--purple); }
+  .sub{ color:#6A5FA8; font-size:.92rem; margin-top:4px; }
+  .card{ background:var(--bg-tint); border-radius:22px; padding:26px 28px; }
+  .card.branco{ background:#fff; border:1.5px solid var(--placeholder-border); }
+  .card h2{ font-size:1.15rem; color:var(--purple-deep); margin-bottom:6px; }
+  .hint{ font-size:.82rem; color:#6A5FA8; }
+  .btn{ display:inline-block; font-family:inherit; font-weight:700; font-size:.85rem; border:0; border-radius:22px; padding:10px 20px; background:var(--purple); color:#fff; cursor:pointer; }
+  .btn:hover{ background:var(--purple-deep); }
+  .btn.outline{ background:#fff; color:var(--purple-deep); box-shadow:inset 0 0 0 1.5px var(--purple); }
+  .btn.perigo{ background:#fff; color:#B03030; box-shadow:inset 0 0 0 1.5px #E3A5A5; }
+  .btn:disabled{ opacity:.5; cursor:default; }
+  .btn.pq{ padding:7px 14px; font-size:.78rem; }
+  header .btn{ background:rgba(255,255,255,.2); }
+  label.l{ display:block; font-size:.8rem; font-weight:700; color:var(--purple); margin:14px 0 5px; }
+  input, select{ width:100%; font-family:inherit; font-size:.92rem; color:var(--ink); padding:11px 14px; border-radius:13px; border:1.5px solid var(--placeholder-border); background:#fff; }
+  .chk{ display:flex; gap:8px; align-items:flex-start; font-size:.86rem; margin:12px 0 0; }
+  .chk input{ width:auto; margin-top:4px; }
+  .msg{ border-radius:14px; padding:11px 16px; font-size:.86rem; }
+  .msg.ok{ background:#E2FBEE; color:#1D6B45; } .msg.erro{ background:#FFE3E3; color:#8E2A2A; } .msg.info{ background:#EEEBFF; color:var(--purple-deep); }
+  .layout{ display:grid; grid-template-columns:minmax(300px,430px) 1fr; gap:28px; align-items:start; margin-top:18px; }
+  .editor{ background:#fff; border-radius:18px; padding:18px 20px; border:1.5px solid var(--placeholder-border); }
+  .editor h3{ font-size:1rem; color:var(--purple-deep); }
+  .editor h3::first-letter{ text-transform:uppercase; }
+  .dias{ display:flex; gap:12px; flex-wrap:wrap; margin:6px 0 10px; font-size:.84rem; }
+  .dias label{ display:flex; gap:5px; align-items:center; }
+  .dias input{ width:auto; }
+  .linha{ display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+  .linha > div{ flex:1; min-width:140px; }
+  .res{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:11px 0; border-top:1px dashed var(--placeholder-border); font-size:.88rem; }
+  .res:first-child{ border-top:0; }
+  .tag{ background:#FFE7B8; border-radius:8px; padding:2px 9px; font-size:.7rem; font-weight:700; margin-left:6px; }
+  code{ background:#fff; padding:8px 12px; border-radius:10px; display:inline-block; word-break:break-all; font-size:.82rem; }
+  [hidden]{ display:none !important; }
+  @media(max-width:800px){ .layout{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/icone-fabula-roxo.png" alt="" style="filter:brightness(0) invert(1);opacity:.95">
+  <div class="quem" id="quem" hidden><span id="quemEmail"></span><button type="button" class="btn pq" id="btnSair">Sair</button></div>
+</header>
+
+<main class="wrap">
+  <div>
+    <h1>Painel da agenda</h1>
+    <p class="sub">Área privada. Aqui você controla os dias que a cliente vê no calendário do Orçamento.</p>
+  </div>
+
+  <p id="aviso" class="msg info" role="status" hidden></p>
+
+  <div class="card" id="boxLogin" hidden>
+    <h2>Acesso restrito</h2>
+    <p class="hint" style="margin-bottom:14px;">Entre com a conta Google que é de administradora.</p>
+    <button type="button" class="btn" id="btnEntrar">Entrar com o Google</button>
+  </div>
+
+  <div class="card" id="boxNegado" hidden>
+    <h2>Esta conta ainda não é de administradora</h2>
+    <p class="hint" style="margin:6px 0 12px;">No console do Firebase, em Firestore Database > Dados, crie a coleção <strong>admins</strong> com um documento cujo ID seja o código abaixo e um campo <strong>ativo</strong> (boolean) = <strong>true</strong>. Depois recarregue esta página.</p>
+    <p><code id="meuUid"></code> <button type="button" class="btn outline pq" id="btnCopiarUid">Copiar código</button></p>
+  </div>
+
+  <div id="painel" hidden style="display:flex;flex-direction:column;gap:22px;">
+    <div class="card">
+      <h2>Calendário de projetos (horas)</h2>
+      <p class="hint">Cada dia vale 8h (padrão do site). Clique num dia para ver e ajustar. Fins de semana e feriados nacionais já aparecem fechados.</p>
+      <div class="layout">
+        <div>
+          <div id="calAdmin"></div>
+          <p class="hint" style="margin-top:12px;"><b>x/y</b> = horas usadas / limite do dia. ⚡ = você aceita encaixe urgente.</p>
+        </div>
+        <div>
+          <div class="editor" id="editorDia" hidden>
+            <h3 id="edTitulo"></h3>
+            <label class="l" for="edUsado">Horas já ocupadas</label>
+            <input id="edUsado" type="number" min="0" step="1">
+            <label class="l" for="edLimite">Limite do dia (vazio = padrão: <span id="edPadrao"></span>h)</label>
+            <input id="edLimite" type="number" min="0" step="1" placeholder="padrão">
+            <label class="chk"><input type="checkbox" id="edBloq"><span>Dia bloqueado (folga, compromisso, exceção)</span></label>
+            <label class="chk"><input type="checkbox" id="edUrg"><span>Aceito encaixe urgente neste dia (com taxa)</span></label>
+            <button type="button" class="btn pq" id="edSalvar" style="margin-top:16px;">Salvar dia</button>
+          </div>
+          <p class="hint" id="edVazio">Escolha um dia no calendário para editar.</p>
+
+          <div class="editor" style="margin-top:16px;">
+            <h3>Bloquear um período</h3>
+            <p class="hint">Férias, viagem, recesso. Não mexe nas horas já reservadas.</p>
+            <div class="linha">
+              <div><label class="l" for="blIni">De</label><input id="blIni" type="date"></div>
+              <div><label class="l" for="blFim">Até</label><input id="blFim" type="date"></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+              <button type="button" class="btn pq" id="blBloquear">Bloquear</button>
+              <button type="button" class="btn outline pq" id="blLiberar">Liberar</button>
+            </div>
+          </div>
+
+          <div class="editor" style="margin-top:16px;">
+            <h3>Limite de horas em lote</h3>
+            <p class="hint">Aplica ao mês que está aberto no calendário.</p>
+            <div class="dias" id="loteDias">
+              <label><input type="checkbox" value="1" checked> seg</label><label><input type="checkbox" value="2" checked> ter</label>
+              <label><input type="checkbox" value="3" checked> qua</label><label><input type="checkbox" value="4" checked> qui</label>
+              <label><input type="checkbox" value="5" checked> sex</label>
+            </div>
+            <div class="linha">
+              <div><input id="loteLimite" type="number" min="0" step="1" placeholder="horas por dia"></div>
+              <button type="button" class="btn outline pq" id="loteAplicar">Aplicar neste mês</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card branco">
+      <h2>Reservar projeto (orçamento fechado)</h2>
+      <p class="hint">Quando a cliente aprova, reserve aqui: as horas saem dos dias livres, andando para trás a partir da data de entrega.</p>
+      <div class="linha">
+        <div><label class="l" for="resPacote">Pacote</label><select id="resPacote"></select></div>
+        <div><label class="l" for="resData">Entrega das artes</label><input id="resData" type="date"></div>
+        <div><label class="l" for="resNota">Anotação (só você vê)</label><input id="resNota" maxlength="120" placeholder="ex.: Liza, 4 anos"></div>
+      </div>
+      <p id="resPrevia" class="msg info" style="margin-top:12px;" hidden></p>
+      <label class="chk"><input type="checkbox" id="resForcar"><span>Reservar mesmo se a data estiver indisponível (encaixe manual ou feriado aberto por você)</span></label>
+      <button type="button" class="btn" id="resBtn" style="margin-top:14px;">Reservar horas</button>
+
+      <h2 style="margin-top:28px;">Projetos reservados</h2>
+      <div id="resLista"></div>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+  import { auth, db } from './assets/firebase-config.js';
+  import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { collection, onSnapshot, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import { CONFIG, chave, formatarChave, formatarCurta, dataDeChave, statusProjeto, limiteDoDia, pacotePorId, ehUtil } from './assets/agenda.js';
+  import { reservarProjeto, cancelarReservaProjeto, salvarDia, aplicarLimiteEmLote, bloquearDias } from './assets/agenda-admin.js';
+  import { criarCalendario } from './assets/calendario.js';
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  let agenda = {};            // { 'AAAA-MM-DD': {usado, limite, bloqueado, urgencia} }
+  let reservas = [];
+  let cal = null, diaSel = null, paradores = [];
+
+  let timer;
+  function aviso(texto, tipo = 'info'){
+    const t = $('aviso'); t.textContent = texto; t.className = 'msg ' + tipo; t.hidden = false;
+    clearTimeout(timer); timer = setTimeout(() => { t.hidden = true; }, 6500);
+  }
+
+  /* ---------- acesso ---------- */
+  $('btnEntrar').addEventListener('click', async () => {
+    try{ await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch(e){
+      console.error(e);
+      aviso(e.code === 'auth/unauthorized-domain'
+        ? 'Este endereço ainda não está autorizado no Firebase (Authentication > Configurações > Domínios autorizados).'
+        : 'Não consegui entrar (' + (e.code || 'erro') + ').', 'erro');
+    }
+  });
+  $('btnSair').addEventListener('click', () => signOut(auth));
+  $('btnCopiarUid').addEventListener('click', async () => { await navigator.clipboard.writeText($('meuUid').textContent); aviso('Código copiado.', 'ok'); });
+
+  const parar = () => { paradores.forEach(f => f()); paradores = []; };
+
+  onAuthStateChanged(auth, async (user) => {
+    parar();
+    ['boxLogin', 'boxNegado', 'painel', 'quem'].forEach(i => $(i).hidden = true);
+    if(!user){ $('boxLogin').hidden = false; return; }
+    $('quemEmail').textContent = user.email || ''; $('quem').hidden = false;
+    let admin = false;
+    try{ admin = (await getDoc(doc(db, 'admins', user.uid))).exists(); }
+    catch(e){ console.warn('Painel: não consegui checar admin.', e); }
+    if(!admin){ $('meuUid').textContent = user.uid; $('boxNegado').hidden = false; return; }
+    $('painel').hidden = false;
+    iniciar();
+  });
+
+  function iniciar(){
+    paradores.push(onSnapshot(collection(db, 'agendas', 'projetos', 'dias'), (snap) => {
+      const d = {}; snap.forEach(x => { d[x.id] = x.data(); });
+      agenda = d; desenhar(); previa();
+    }, (e) => { console.error(e); aviso('Não consegui carregar a agenda (' + (e.code || 'erro') + ').', 'erro'); }));
+    paradores.push(onSnapshot(collection(db, 'reservasProjetos'), (snap) => {
+      reservas = snap.docs.map(d => ({ id: d.id, r: d.data() })); listar();
+    }, (e) => console.error(e)));
+  }
+
+  /* ---------- calendário ---------- */
+  function infoDia(k, d){
+    if(!ehUtil(d)) return { estado: 'adm-fechado', selecionavel: false };
+    const reg = agenda[k] || {};
+    const lim = limiteDoDia('projetos', reg), usado = reg.usado || 0;
+    const estado = reg.bloqueado ? 'adm-bloq' : usado >= lim ? 'adm-cheio' : usado > 0 ? 'adm-parcial' : 'adm-livre';
+    return { estado, selecionavel: true, rotulo: reg.bloqueado ? 'bloq.' : `${usado}/${lim}${reg.urgencia ? '⚡' : ''}`, titulo: reg.urgencia ? 'Aceita encaixe urgente' : '' };
+  }
+  function desenhar(){
+    if(!cal){
+      cal = criarCalendario($('calAdmin'), {
+        getDia: infoDia, mesesAtras: 1, mesesAFrente: 8,
+        legenda: [{ estado: 'adm-livre', texto: 'Livre' }, { estado: 'adm-parcial', texto: 'Parcial' }, { estado: 'adm-cheio', texto: 'Cheio' }, { estado: 'adm-bloq', texto: 'Bloqueado' }],
+        onSelect: abrirEditor
+      });
+    } else cal.atualizar();
+    if(diaSel) abrirEditor(diaSel, true);
+  }
+  function abrirEditor(k, manter){
+    diaSel = k;
+    const reg = agenda[k] || {};
+    $('editorDia').hidden = false; $('edVazio').hidden = true;
+    $('edTitulo').textContent = formatarChave(k);
+    $('edPadrao').textContent = CONFIG.projetos.limiteDia;
+    if(!manter || document.activeElement.closest && !document.activeElement.closest('#editorDia')){
+      $('edUsado').value = reg.usado || 0;
+      $('edLimite').value = Number.isFinite(reg.limite) ? reg.limite : '';
+      $('edBloq').checked = !!reg.bloqueado; $('edUrg').checked = !!reg.urgencia;
+    }
+  }
+  $('edSalvar').addEventListener('click', async () => {
+    if(!diaSel) return;
+    try{
+      await salvarDia('projetos', diaSel, { usado: $('edUsado').value, limite: $('edLimite').value, bloqueado: $('edBloq').checked, urgencia: $('edUrg').checked });
+      aviso('Dia salvo: ' + formatarCurta(diaSel), 'ok');
+    }catch(e){ aviso(e.message || 'Não consegui salvar.', 'erro'); }
+  });
+
+  /* bloquear período */
+  function chavesEntre(ini, fim){
+    const out = []; if(!ini || !fim) return out;
+    for(let d = dataDeChave(ini); d <= dataDeChave(fim); d.setDate(d.getDate() + 1)) out.push(chave(d));
+    return out;
+  }
+  async function periodo(bloqueado){
+    const ks = chavesEntre($('blIni').value, $('blFim').value);
+    if(!ks.length){ aviso('Escolha as duas datas (a segunda não pode ser antes da primeira).', 'erro'); return; }
+    if(ks.length > 120){ aviso('Período grande demais (máximo 120 dias por vez).', 'erro'); return; }
+    try{ await bloquearDias('projetos', ks, bloqueado); aviso(`${ks.length} dia(s) ${bloqueado ? 'bloqueados' : 'liberados'}.`, 'ok'); }
+    catch(e){ aviso(e.message || 'Não consegui.', 'erro'); }
+  }
+  $('blBloquear').addEventListener('click', () => periodo(true));
+  $('blLiberar').addEventListener('click', () => periodo(false));
+
+  /* limite em lote */
+  $('loteAplicar').addEventListener('click', async () => {
+    const dias = [...document.querySelectorAll('#loteDias input:checked')].map(i => Number(i.value));
+    if(!dias.length){ aviso('Marque pelo menos um dia da semana.', 'erro'); return; }
+    if($('loteLimite').value === ''){ aviso('Digite o limite de horas.', 'erro'); return; }
+    const m = cal.mesAtual(), total = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), ks = [];
+    for(let d = 1; d <= total; d++){ const dt = new Date(m.getFullYear(), m.getMonth(), d, 12); if(dias.includes(dt.getDay())) ks.push(chave(dt)); }
+    try{ await aplicarLimiteEmLote('projetos', ks, $('loteLimite').value); aviso(`Limite aplicado a ${ks.length} dia(s).`, 'ok'); }
+    catch(e){ aviso(e.message || 'Não consegui aplicar.', 'erro'); }
+  });
+
+  /* ---------- reservas ---------- */
+  $('resPacote').innerHTML = CONFIG.pacotes.map(p => `<option value="${esc(p.id)}">${esc(p.nome)} (${p.horas}h)</option>`).join('');
+  function previa(){
+    const el = $('resPrevia'), pac = pacotePorId($('resPacote').value), data = $('resData').value;
+    if(!pac || !data){ el.hidden = true; return; }
+    const st = statusProjeto(pac.horas, dataDeChave(data), agenda);
+    const aloc = st.alocacao ? Object.entries(st.alocacao).sort().map(([k, h]) => `${formatarCurta(k)} (${h}h)`).join(', ') : '';
+    let txt;
+    if(st.estado === 'livre') txt = `Livre. ${pac.horas}h serão reservadas: ${aloc}.`;
+    else if(st.estado === 'urgente') txt = `Encaixe urgente (cobrar +${Math.round(CONFIG.urgencia.taxa * 100)}% sobre o pacote). Horas: ${aloc}.`;
+    else txt = 'Data indisponível (' + ({ cheio: 'sem horas livres antes dela', bloqueado: 'dia bloqueado', passado: 'data já passou', 'fora-do-calendario': 'fim de semana ou feriado', horizonte: 'longe demais' }[st.motivo] || st.motivo) + '). Marque a opção abaixo para reservar mesmo assim.';
+    el.textContent = txt; el.className = 'msg ' + (st.estado === 'indisponivel' ? 'erro' : 'info'); el.hidden = false;
+  }
+  ['resPacote', 'resData'].forEach(i => $(i).addEventListener('input', previa));
+  $('resBtn').addEventListener('click', async () => {
+    const b = $('resBtn'); b.disabled = true;
+    try{
+      const r = await reservarProjeto({ pacoteId: $('resPacote').value, entrega: $('resData').value, nota: $('resNota').value.trim(), forcar: $('resForcar').checked });
+      aviso('Projeto reservado' + (r.urgente ? ' (urgente: cobrar a taxa).' : '.'), 'ok');
+      $('resNota').value = ''; $('resForcar').checked = false;
+    }catch(e){ aviso(e.message || 'Não consegui reservar.', 'erro'); }
+    b.disabled = false;
+  });
+  function listar(){
+    const at = reservas.filter(({ r }) => r.status === 'ativo').sort((a, b) => String(a.r.entrega).localeCompare(String(b.r.entrega)));
+    $('resLista').innerHTML = at.length ? at.map(({ id, r }) => `
+      <div class="res"><span><strong>${esc(formatarCurta(r.entrega))}</strong> · ${esc(r.pacoteNome)} · ${esc(r.horas)}h${r.urgente ? '<span class="tag">urgente</span>' : ''}${r.nota ? ' · ' + esc(r.nota) : ''}</span>
+      <button type="button" class="btn perigo pq" data-cancelar="${esc(id)}">Cancelar reserva</button></div>`).join('')
+      : '<p class="hint">Nenhum projeto reservado.</p>';
+  }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-cancelar]'); if(!b) return;
+    if(!confirm('Cancelar esta reserva? As horas voltam para a agenda.')) return;
+    try{ await cancelarReservaProjeto(b.dataset.cancelar); aviso('Reserva cancelada e horas devolvidas.', 'ok'); }
+    catch(err){ aviso(err.message || 'Não consegui cancelar.', 'erro'); }
+  });
+</script>
+</body>
+</html>
