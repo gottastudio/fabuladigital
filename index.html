@@ -732,5 +732,6 @@
     if(!sp || !tw || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function(e){ sp.classList.toggle('pausado', !e[0].isIntersecting); }).observe(tw); })();
 </script>
+<script src="assets/protecao-imagens.js" defer></script>
 </body>
 </html>
