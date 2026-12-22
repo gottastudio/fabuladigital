@@ -442,6 +442,9 @@
   .pin-load{ cursor:pointer; font-family:inherit; background:transparent; }
   .pin-wrap{ display:flex; flex-direction:column; align-items:center; width:100%; max-width:1440px; margin:0 auto; }
   .pin-wrap .pin-grid{ width:100%; }
+  .pin-aviso{ width:100%; max-width:760px; margin:0 auto 26px; padding:30px 28px; border-radius:24px; background:linear-gradient(135deg,#F3EEFF,#FBEFFF 60%,#EAF3FF); text-align:center; color:var(--ink); }
+  .pin-aviso p{ text-wrap:balance; font-family:'Guyot Headline',serif; font-style:italic; font-size:1.35rem; line-height:1.35; margin:0 0 8px; }
+  .pin-aviso small{ display:block; font-size:.85rem; opacity:.8; line-height:1.5; }
 
 
   /* ===== brilhos flutuando no fundo do banner (só opacidade/posição: leve) ===== */
@@ -543,16 +546,14 @@
        mais recentes do perfil @fabuladigital e se atualiza sozinho.
        Ele só carrega depois que a pessoa clica em "Aceitar" no aviso de
        cookies (LGPD). Enquanto isso (ou se alguém rejeitar os cookies / o
-       Pinterest estiver fora do ar), aparece o grid de 4 imagens abaixo,
-       que leva ao perfil. Pra trocar essas 4 imagens: imagens/home/pin-1..4.jpg
+       Pinterest estiver fora do ar), aparece um aviso simples (sem fotos)
+       com os botões que levam ao perfil.
        ===================================================================== -->
   <div class="pin-wrap" id="pinWrap">
     <div class="pin-embed" id="pinEmbed" hidden></div>
-    <div class="pin-grid" id="pinGrid">
-      <a class="pin reveal" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Ver no Pinterest da Fábula"><img src="imagens/home/pin-1.jpg" alt="Inspiração da Fábula Digital no Pinterest" loading="lazy"></a>
-      <a class="pin reveal reveal-d1" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Ver no Pinterest da Fábula"><img src="imagens/home/pin-2.jpg" alt="Inspiração da Fábula Digital no Pinterest" loading="lazy"></a>
-      <a class="pin reveal reveal-d2" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Ver no Pinterest da Fábula"><img src="imagens/home/pin-3.jpg" alt="Inspiração da Fábula Digital no Pinterest" loading="lazy"></a>
-      <a class="pin reveal reveal-d3" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Ver no Pinterest da Fábula"><img src="imagens/home/pin-4.jpg" alt="Inspiração da Fábula Digital no Pinterest" loading="lazy"></a>
+    <div class="pin-aviso" id="pinGrid">
+      <p>Nossas inspirações mais recentes, de todos os tipos de festa, ficam no&nbsp;Pinterest&nbsp;✶</p>
+      <small>Aceite os cookies ou clique em “Ver os últimos pins aqui” para vê-las sem sair do site.</small>
     </div>
     <div class="pin-actions" id="pinActions">
       <a class="pin-follow" href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8-.02-2 .2-2.9.2-.9 1.4-6 1.4-6s-.35-.7-.35-1.75c0-1.65.95-2.88 2.15-2.88 1 0 1.5.75 1.5 1.65 0 1-.65 2.5-1 3.9-.28 1.15.6 2.1 1.75 2.1 2.1 0 3.6-2.7 3.6-5.9 0-2.45-1.7-4.3-4.75-4.3-3.5 0-5.65 2.6-5.65 5.5 0 1 .3 1.7.8 2.25.22.26.25.37.17.68l-.22.88c-.08.3-.3.4-.55.3-1.5-.6-2.2-2.25-2.2-4.1 0-3.05 2.6-6.7 7.6-6.7 4.1 0 6.8 3 6.8 6.1 0 4.2-2.3 7.3-5.7 7.3-1.15 0-2.2-.62-2.57-1.3l-.7 2.7c-.25 1-1 2.2-1.5 2.95A10 10 0 1 0 12 2z"/></svg>Siga no Pinterest</a>
@@ -633,7 +634,7 @@
 <script>
   /* Pinterest ao vivo — ver comentário na seção "Inspire-se".
      Carrega sozinho depois de "Aceitar" nos cookies, ou quando a pessoa clica em "Ver os últimos pins aqui".
-     Se o widget do Pinterest não responder, volta ao grid de imagens (e as mensagens abaixo aparecem no console, F12). */
+     Se o widget do Pinterest não responder, volta ao aviso simples (e as mensagens abaixo aparecem no console, F12). */
   (function(){
     var PERFIL = 'https://br.pinterest.com/fabuladigital/';
     var wrap = document.getElementById('pinEmbed'), grid = document.getElementById('pinGrid'), box = document.getElementById('pinWrap'), acoes = document.getElementById('pinActions');
@@ -642,7 +643,7 @@
     function log(m){ try{ console.info('[Pinterest] ' + m); }catch(e){} }
     function ok(){ return !!wrap.querySelector('span, iframe'); }
     function mostraFallback(on){ grid.style.display = on ? '' : 'none'; if(acoes) acoes.style.display = on ? '' : 'none'; }
-    function falhou(){ if(ok()) return; log('o widget não respondeu; mostrando o grid de imagens'); wrap.hidden = true; wrap.innerHTML = ''; mostraFallback(true); iniciou = false; }
+    function falhou(){ if(ok()) return; log('o widget não respondeu; mostrando o aviso simples'); wrap.hidden = true; wrap.innerHTML = ''; mostraFallback(true); iniciou = false; }
     /* deixa só uma fileira de pins: esconde o cabeçalho (foto + nome do perfil) e a barra de rolagem,
        e mantém embaixo o botão "Siga no Pinterest" do próprio widget */
     function ajusta(){
