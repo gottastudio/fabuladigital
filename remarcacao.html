@@ -224,8 +224,13 @@ const q = new URLSearchParams(location.search);
 if(q.get('n')) $('nome').value = q.get('n').slice(0, 80);
 if(q.get('f')) $('festa').value = q.get('f').slice(0, 100);
 
+/* serviço combinado no link (?s=nome do serviço&h=horas na agenda) e referência do Balcão (?r=F-2026-065) */
+const hCustom = Number(q.get('h'));
+const custom = (hCustom >= 1 && hCustom <= 24) ? { id: 'custom', nome: (q.get('s') || 'Projeto combinado').slice(0, 100), horas: hCustom } : null;
+const ref = (q.get('r') || '').slice(0, 40);
+
 const box = $('pacoteOpcoes');
-box.innerHTML = CONFIG.pacotes.map(p =>
+box.innerHTML = (custom ? `<label><input type="radio" name="pacote" value="custom"> <span>${esc(custom.nome)}</span></label>` : '') + CONFIG.pacotes.map(p =>
   `<label><input type="radio" name="pacote" value="${esc(p.id)}"> <span>${esc(p.nome)}</span></label>`).join('')
   + `<label><input type="radio" name="pacote" value="outro"> <span>${esc(CONFIG.outroProjeto.nome)}</span></label>`;
 
@@ -267,7 +272,7 @@ function usarCalendario(){
 
 async function escolherPacote(v){
   box.querySelectorAll('label').forEach(l => l.classList.toggle('checked', l.querySelector('input').checked));
-  st.pacote = v === 'outro' ? { id: 'outro', nome: CONFIG.outroProjeto.nome, horas: CONFIG.outroProjeto.horas } : pacotePorId(v);
+  st.pacote = v === 'custom' ? custom : v === 'outro' ? { id: 'outro', nome: CONFIG.outroProjeto.nome, horas: CONFIG.outroProjeto.horas } : pacotePorId(v);
   if(!st.pacote) return;
   if(!st.ocup && !st.falhou){
     try{ st.ocup = await buscarAgenda('projetos'); }
@@ -279,7 +284,7 @@ async function escolherPacote(v){
 box.addEventListener('change', (e) => escolherPacote(e.target.value));
 
 // pacote vindo do link
-const p0 = q.get('p');
+const p0 = custom ? 'custom' : q.get('p');
 if(p0){
   const r = box.querySelector(`input[value="${CSS.escape(p0)}"]`);
   if(r){ r.checked = true; escolherPacote(p0); }
@@ -304,6 +309,7 @@ $('remForm').addEventListener('submit', async function(e){
     ['Nome', nome],
     ['E-mail ou WhatsApp', contato],
     ['Festa ou projeto', $('festa').value.trim()],
+    ['Referência (Balcão)', ref],
     ['Pacote', st.pacote.nome],
     ['Nova data desejada', dataTxt],
     ['Encaixe urgente', calendarioAtivo ? (st.urgente ? `Sim (+${taxaTxt} sobre o pacote)` : 'Não') : ''],
