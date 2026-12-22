@@ -104,7 +104,19 @@
 
 <script src="posts-data.js"></script>
 <script>
-  const sorted = [...posts].sort((a,b) => new Date(b.date) - new Date(a.date));
+  // ?categoria=Freebie mostra só os posts dessa categoria (usado pelo link da bio)
+  const cat = new URLSearchParams(location.search).get('categoria');
+  const NOMES = { 'Freebie': 'freebies' };
+  let sorted = [...posts].sort((a,b) => new Date(b.date) - new Date(a.date));
+  if(cat){
+    const filtrados = sorted.filter(p => p.category === cat);
+    if(filtrados.length){
+      sorted = filtrados;
+      document.querySelector('.intro h1').innerHTML = 'Todos os <em>' + (NOMES[cat] || cat.toLowerCase()) + '</em>';
+      document.title = (NOMES[cat] ? NOMES[cat].charAt(0).toUpperCase() + NOMES[cat].slice(1) : cat) + ' · Contos de Fábula · Fábula Digital';
+      document.querySelector('.intro').insertAdjacentHTML('beforeend', '<p style="margin-top:10px;font-size:.9rem;"><a href="blog-todos.html" style="color:#7D79D8;font-weight:700;">Ver todos os posts</a></p>');
+    }
+  }
   document.getElementById('allPosts').innerHTML = sorted.map(p => `
     <div class="post">
       <a href="${p.url}">

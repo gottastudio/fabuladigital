@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fábula Digital ✶ Branding Party</title>
+<meta name="description" content="Apaixonados por celebrar! Identidade visual, convites e papelaria personalizada para festas. Orçamento, freebies, cliparts e consultoria para eventos.">
+<link rel="canonical" href="https://fabuladigital.com.br/bio">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FDFCFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fábula Digital">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fábula Digital ✶ Branding Party">
+<meta property="og:description" content="Apaixonados por celebrar! Orçamento, freebies, cliparts e consultoria para eventos.">
+<meta property="og:url" content="https://fabuladigital.com.br/bio">
+<meta property="og:image" content="https://fabuladigital.com.br/midia/capa-compartilhamento.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/okg3dcg.css">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7D79D8; --purple-deep:#5F58C4; --ink:#3B2E73; --soft:#8A7FC0; --lavender:#BDB7FF; --mint:#C2F9DC; --pink:#F1B3FF;
+    --paper:#FDFCFF;
+    --blob-blue:#BCE6FC; --blob-lilac:#D8CCFF; --blob-pink:#FFD3EC; --blob-mint:#CCF7E5; --blob-peach:#FFE9C6;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--paper); }
+  body{ font-family:'Quicksand',sans-serif; color:var(--ink); line-height:1.5; overflow-x:hidden; min-height:100vh; -webkit-tap-highlight-color:transparent; }
+  a{ color:inherit; text-decoration:none; }
+
+  /* fundo "aurora" da página Em breve, só que mais claro */
+  .aurora{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .aurora span{ position:absolute; border-radius:50%; filter:blur(70px); opacity:.5; will-change:transform; }
+  .aurora span:nth-child(1){ width:min(46vw,520px); height:min(46vw,520px); top:-10%; left:-8%; background:var(--blob-blue); animation:drift1 26s ease-in-out infinite alternate; }
+  .aurora span:nth-child(2){ width:min(38vw,430px); height:min(38vw,430px); top:5%; right:-10%; background:var(--blob-pink); animation:drift2 22s ease-in-out infinite alternate; }
+  .aurora span:nth-child(3){ width:min(42vw,480px); height:min(42vw,480px); bottom:-14%; left:8%; background:var(--blob-lilac); animation:drift3 30s ease-in-out infinite alternate; }
+  .aurora span:nth-child(4){ width:min(34vw,380px); height:min(34vw,380px); bottom:-6%; right:6%; background:var(--blob-mint); animation:drift1 24s ease-in-out infinite alternate-reverse; }
+  .aurora span:nth-child(5){ width:min(26vw,300px); height:min(26vw,300px); top:38%; left:42%; background:var(--blob-peach); opacity:.35; animation:drift2 28s ease-in-out infinite alternate; }
+  @keyframes drift1{ from{ transform:translate(0,0) scale(1);} to{ transform:translate(4%,6%) scale(1.08);} }
+  @keyframes drift2{ from{ transform:translate(0,0) scale(1);} to{ transform:translate(-5%,4%) scale(1.06);} }
+  @keyframes drift3{ from{ transform:translate(0,0) scale(1);} to{ transform:translate(3%,-5%) scale(1.05);} }
+  @media (max-width:600px){ .aurora span{ width:70vw !important; height:70vw !important; } }
+  @media (prefers-reduced-motion:reduce){ .aurora span{ animation:none !important; } }
+
+  .bio{ position:relative; z-index:1; max-width:480px; margin:0 auto; padding:44px 20px 40px; display:flex; flex-direction:column; align-items:center; }
+
+  .avatar{ width:96px; height:96px; border-radius:50%; box-shadow:0 10px 30px rgba(95,88,196,.30); display:block; }
+  .avatar img{ width:100%; height:100%; display:block; border-radius:50%; }
+  h1{ margin-top:18px; font-size:1.45rem; line-height:1.25; color:var(--purple); text-align:center; font-weight:700; text-wrap:balance; }
+    .frase{ margin-top:6px; color:var(--soft); font-weight:600; font-size:.98rem; text-align:center; }
+
+  .redes{ display:flex; gap:12px; margin-top:20px; justify-content:center; flex-wrap:wrap; }
+  .redes a{ width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.75); border:1.5px solid rgba(189,183,255,.8); display:flex; align-items:center; justify-content:center; color:var(--purple-deep); transition:transform .15s, background .15s, color .15s; backdrop-filter:blur(6px); }
+  .redes a svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .redes a:hover, .redes a:focus-visible{ background:var(--purple); color:#fff; transform:translateY(-2px); }
+
+  /* Fada */
+  .fada{ width:100%; margin-top:24px; display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:26px; background:linear-gradient(135deg,#8C88E6,#5F58C4); color:#fff; box-shadow:0 12px 28px rgba(95,88,196,.30); transition:transform .15s; }
+  .fada:hover, .fada:focus-visible{ transform:translateY(-2px); }
+  .fada .ico{ width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .fada .ico svg{ width:24px; height:24px; fill:#fff; }
+  .fada b{ display:block; font-size:1rem; line-height:1.25; }
+  .fada small{ display:block; font-size:.82rem; opacity:.92; margin-top:2px; font-weight:500; line-height:1.35; }
+  .fada .seta{ margin-left:auto; flex-shrink:0; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+
+  h2{ width:100%; margin:30px 0 12px; font-size:.82rem; letter-spacing:.09em; text-transform:uppercase; font-weight:700; color:var(--purple-deep); display:flex; align-items:center; gap:8px; }
+  h2::before{ content:"✶"; color:#E58BFB; font-size:1rem; letter-spacing:0; }
+
+  /* carrossel "Como eu posso te ajudar?" */
+  .carrossel{ position:relative; width:calc(100% + 40px); margin:0 -20px; }
+  .trilho{ display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 16px; scroll-padding:0 20px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .trilho::-webkit-scrollbar{ display:none; }
+  .cartao{ flex:0 0 168px; scroll-snap-align:start; display:flex; flex-direction:column; background:rgba(255,255,255,.82); border-radius:22px; overflow:hidden; box-shadow:0 8px 22px rgba(95,88,196,.14); transition:transform .15s; backdrop-filter:blur(6px); }
+  .cartao:hover, .cartao:focus-visible{ transform:translateY(-3px); }
+  .cartao .foto{ aspect-ratio:1/1; background:var(--lavender); position:relative; overflow:hidden; }
+  .cartao .foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .cartao .txt{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; flex:1; }
+  .cartao strong{ font-size:.9rem; line-height:1.25; }
+  .cartao span.d{ font-size:.76rem; color:var(--soft); font-weight:500; line-height:1.35; }
+  .cartao .bt{ margin-top:auto; align-self:flex-start; padding:7px 14px; border-radius:20px; background:var(--purple); color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; }
+  .cartao span.d{ margin-bottom:8px; }
+  .prox, .ant{ position:absolute; top:34%; width:40px; height:40px; border-radius:50%; border:0; background:#fff; color:var(--purple-deep); box-shadow:0 6px 16px rgba(95,88,196,.28); font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:2; }
+  .prox{ right:12px; }
+  .ant{ left:12px; }
+  .ant[hidden], .prox[hidden]{ display:none; }
+
+  /* blog */
+  .post{ width:100%; display:flex; gap:14px; align-items:stretch; background:rgba(255,255,255,.82); border-radius:22px; padding:10px; box-shadow:0 8px 22px rgba(95,88,196,.14); backdrop-filter:blur(6px); transition:transform .15s; }
+  .post:hover, .post:focus-visible{ transform:translateY(-2px); }
+  .post .mini{ flex:0 0 104px; border-radius:16px; overflow:hidden; background:var(--lavender); }
+  .post .mini img{ width:100%; height:100%; object-fit:cover; display:block; min-height:104px; }
+  .post .info{ display:flex; flex-direction:column; justify-content:center; gap:4px; padding:4px 6px 4px 0; min-width:0; }
+  .post .cat{ align-self:flex-start; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background:var(--mint); color:var(--ink); padding:3px 9px; border-radius:12px; }
+  .post strong{ font-size:.94rem; line-height:1.3; }
+  .post .ler{ font-size:.78rem; font-weight:700; color:var(--purple-deep); margin-top:2px; }
+
+  /* youtube */
+  .yt{ width:100%; display:block; position:relative; border-radius:22px; overflow:hidden; box-shadow:0 8px 22px rgba(95,88,196,.16); transition:transform .15s; background:linear-gradient(135deg,#BDB7FF,#F1B3FF 55%,#B3DBFF); aspect-ratio:16/8; }
+  .yt:hover, .yt:focus-visible{ transform:translateY(-2px); }
+  .yt img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .yt .play{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:62px; height:44px; border-radius:14px; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(59,46,115,.25); }
+  .yt .play svg{ width:22px; height:22px; fill:var(--purple-deep); }
+  .yt .rotulo{ position:absolute; left:0; right:0; bottom:0; padding:26px 16px 12px; background:linear-gradient(transparent,rgba(59,46,115,.55)); color:#fff; font-weight:700; font-size:.92rem; }
+  .yt.sem-foto .rotulo{ background:none; padding:0 16px 14px; color:var(--ink); }
+
+  .vertudo{ margin-top:10px; font-size:.8rem; font-weight:700; color:var(--purple-deep); }
+  .vertudo:hover{ text-decoration:underline; }
+
+  /* whatsapp */
+  .zap{ width:100%; margin-top:30px; background:rgba(194,249,220,.85); border-radius:26px; padding:18px 18px 16px; box-shadow:0 8px 22px rgba(60,160,110,.16); backdrop-filter:blur(6px); display:block; }
+  .zap .topo{ display:flex; align-items:center; gap:12px; }
+  .zap .topo .ico{ width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.7); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .zap .topo .ico svg{ width:22px; height:22px; fill:none; stroke:#1f7a4d; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .zap b{ display:block; font-size:1rem; }
+  .zap small{ display:block; font-size:.84rem; color:#2c6a4b; font-weight:600; }
+  .zap .go{ margin-top:14px; display:block; text-align:center; padding:12px; border-radius:20px; background:rgba(255,255,255,.7); font-weight:700; font-size:.88rem; color:#1f6d45; transition:background .15s; }
+  .zap:hover .go, .zap:focus-visible .go{ background:#fff; }
+
+  footer{ margin-top:34px; text-align:center; font-size:.76rem; color:var(--soft); }
+  footer a{ text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+<main class="bio">
+  <a class="avatar" href="index.html" aria-label="Fábula Digital — site"><img src="favicon.png" alt="Fábula Digital" width="96" height="96"></a>
+  <h1>Fábula Digital ✶ Branding&nbsp;Party</h1>
+  <p class="frase">Apaixonados por celebrar!</p>
+
+  <nav class="redes" aria-label="Redes sociais e contato">
+    <a href="mailto:contato@fabuladigital.com.br" aria-label="E-mail" title="E-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a>
+    <a href="https://www.instagram.com/fabuladigitall/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+    <a href="https://br.pinterest.com/fabuladigital/" target="_blank" rel="noopener" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 18c1-3 1.6-6 2.2-8.6.5-2 3.4-1.7 3.2.4-.2 2.1-1.2 4.6-3 4.6-1 0-1.5-.7-1.3-1.7"/></svg></a>
+    <a href="https://www.tiktok.com/@fabuladigital" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path d="M14 4v9.6a3 3 0 1 1-2.4-2.94"/><path d="M14 4c.5 2.3 2.1 3.7 4.3 3.9"/></svg></a>
+    <a href="https://www.youtube.com/@fabuladigital" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+  </nav>
+
+  <a class="fada" href="https://wa.me/5521997787956?text=Ol%C3%A1%2C%20Fada!%20Preciso%20de%20ajuda%20para%20decidir" target="_blank" rel="noopener">
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
+    <span><b>Precisa de ajuda para decidir?</b><small>Fale com a Fada, nossa assistente virtual.</small></span>
+    <span class="seta" aria-hidden="true">→</span>
+  </a>
+
+  <h2>Como eu posso te ajudar?</h2>
+  <div class="carrossel">
+    <div class="trilho" id="trilho">
+      <a class="cartao" href="orcamento.html">
+        <div class="foto"><img src="imagens/home/bento-lilas.jpg" alt="" loading="lazy"></div>
+        <div class="txt"><strong>Serviços personalizados</strong><span class="d">Identidade visual e papelaria para a sua festa.</span><span class="bt">Pedir orçamento</span></div>
+      </a>
+      <a class="cartao" href="https://www.etsy.com/shop/FableDig" target="_blank" rel="noopener">
+        <div class="foto"><img src="imagens/bio/cliparts-etsy.jpg" alt="" loading="lazy"></div>
+        <div class="txt"><strong>Cliparts no Etsy</strong><span class="d">Kits de ilustração para você criar as suas artes.</span><span class="bt">Ver na loja</span></div>
+      </a>
+      <a class="cartao" href="https://wa.me/5521997787956?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consultoria%20para%20o%20meu%20evento" target="_blank" rel="noopener">
+        <div class="foto"><img src="imagens/bio/consultoria-castelo.jpg" alt="" loading="lazy"></div>
+        <div class="txt"><strong>Consultoria para eventos</strong><span class="d">Planejamento e direção criativa para a sua festa.</span><span class="bt">Agendar</span></div>
+      </a>
+      <a class="cartao" href="blog-todos.html?categoria=Freebie">
+        <div class="foto"><img src="imagens/blog/freebie-capa.jpg" alt="" loading="lazy"></div>
+        <div class="txt"><strong>Freebies do blog</strong><span class="d">Printables grátis para organizar o seu evento.</span><span class="bt">Baixar grátis</span></div>
+      </a>
+    </div>
+    <button type="button" class="ant" id="ant" aria-label="Voltar às opções anteriores" hidden>‹</button>
+    <button type="button" class="prox" id="prox" aria-label="Ver mais opções">›</button>
+  </div>
+
+  <h2>No blog</h2>
+  <a class="post" id="post" href="blog.html" hidden>
+    <span class="mini"><img id="postImg" src="" alt=""></span>
+    <span class="info"><span class="cat" id="postCat"></span><strong id="postTitulo"></strong><span class="ler">Ler no blog →</span></span>
+  </a>
+
+  <h2>No YouTube</h2>
+  <a class="yt sem-foto" id="yt" href="https://www.youtube.com/@fabuladigital" target="_blank" rel="noopener" aria-label="Canal da Fábula Digital no YouTube">
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    <span class="rotulo" id="ytRotulo">Assista ao canal da Fábula</span>
+  </a>
+  <a class="vertudo" href="https://www.youtube.com/@fabuladigital" target="_blank" rel="noopener">Ver o canal →</a>
+
+  <a class="zap" href="https://wa.me/5521997787956?text=Ol%C3%A1!%20Vim%20pelo%20link%20da%20bio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">
+    <span class="topo"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.2 18.8z"/></svg></span><span><b>WhatsApp</b><small>(21) 99778-7956</small></span></span>
+    <span class="go">Iniciar conversa →</span>
+  </a>
+
+  <footer>Fábula Digital © · <a href="index.html">fabuladigital.com.br</a></footer>
+</main>
+
+<script src="posts-data.js"></script>
+<script>
+/* ---- carrossel: seta "próximo" ---- */
+(function(){
+  var t = document.getElementById('trilho'), b = document.getElementById('prox'), a = document.getElementById('ant');
+  function atualiza(){ b.hidden = t.scrollLeft + t.clientWidth >= t.scrollWidth - 8; a.hidden = t.scrollLeft <= 8; }
+  b.addEventListener('click', function(){ t.scrollBy({ left: 182, behavior: 'smooth' }); });
+  a.addEventListener('click', function(){ t.scrollBy({ left: -182, behavior: 'smooth' }); });
+  t.addEventListener('scroll', atualiza, { passive: true }); window.addEventListener('resize', atualiza); atualiza();
+})();
+
+/* ---- post em destaque: vem de posts-data.js (o mesmo do blog) ---- */
+(function(){
+  try{
+    if(typeof posts === 'undefined' || !posts.length) return;
+    /* POST_FIXO: deixe '' para mostrar sempre o post mais recente, ou coloque o "slug" de um post do posts-data.js para fixá-lo */
+    var POST_FIXO = 'novo-site';
+    var p = posts.filter(function(x){ return x.slug === POST_FIXO; })[0]
+         || posts.reduce(function(a, x){ return String(x.date) > String(a.date) ? x : a; }, posts[0]);
+    var el = document.getElementById('post');
+    el.href = p.url;
+    document.getElementById('postImg').src = p.image;
+    document.getElementById('postImg').alt = '';
+    document.getElementById('postCat').textContent = p.category || 'Blog';
+    document.getElementById('postTitulo').textContent = p.title;
+    el.hidden = false;
+  }catch(e){}
+})();
+
+/* ---- YouTube: para mostrar a miniatura de um vídeo, cole o código dele aqui.
+   Ex.: youtube.com/watch?v=AbCdEf12345  ->  videoId: 'AbCdEf12345'  (deixe '' para o cartão sem foto) ---- */
+(function(){
+  var YT = { videoId: 'ghFW8ozwrXA', titulo: 'Nosso vídeo mais visto' };
+  if(!YT.videoId) return;
+  var a = document.getElementById('yt'), id = encodeURIComponent(YT.videoId);
+  a.href = 'https://www.youtube.com/watch?v=' + id;
+  var img = new Image(); img.alt = '';
+  /* miniatura atualizada pelo próprio YouTube; se a de alta resolução não existir, usa a média */
+  var tentativas = ['maxresdefault', 'mqdefault'], i = 0;
+  img.onload = function(){
+    if(img.naturalWidth < 200 && i < tentativas.length - 1){ i++; img.src = 'https://i.ytimg.com/vi/' + id + '/' + tentativas[i] + '.jpg'; return; }
+    a.classList.remove('sem-foto'); a.insertBefore(img, a.firstChild);
+  };
+  img.onerror = function(){ if(i < tentativas.length - 1){ i++; img.src = 'https://i.ytimg.com/vi/' + id + '/' + tentativas[i] + '.jpg'; } };
+  img.src = 'https://i.ytimg.com/vi/' + id + '/' + tentativas[0] + '.jpg';
+  if(YT.titulo) document.getElementById('ytRotulo').textContent = YT.titulo;
+})();
+</script>
+<script src="assets/protecao-imagens.js" defer></script>
+</body>
+</html>
