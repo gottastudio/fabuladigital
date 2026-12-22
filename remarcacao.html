@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remarcar a data do seu projeto · Fábula Digital</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7D79D8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/okg3dcg.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7D79D8; --blue:#B3DBFF; --lavender:#BDB7FF; --pink:#F1B3FF; --mint:#C2F9DC;
+    --ink:#3B2E73; --bg-tint:#F6F4FE; --white:#FFFFFF; --placeholder-border:#C9BEEF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Quicksand', sans-serif; color:var(--ink); background:var(--white); line-height:1.55;}
+  em{ font-family:'guyot-headline','Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; color:var(--pink);}
+
+  header{ display:flex; align-items:center; justify-content:space-between; padding:18px 6%; background:var(--white);}
+  .logo img{ height:34px;}
+  nav ul{ list-style:none; display:flex; gap:26px; font-weight:600; font-size:0.9rem;}
+  nav li.active{ color:var(--pink);}
+  nav a{ color:inherit; text-decoration:none;}
+
+  .hero{ text-align:center; padding:60px 6% 20px;}
+  .hero h1{ font-size:2rem; color:var(--purple);}
+  .hero p{ color:#8A7FC0; font-size:0.92rem; margin-top:8px;}
+
+  .wrap{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; max-width:1000px; margin:44px auto 100px; padding:0 6%; align-items:stretch;}
+
+  .form-card{ background:var(--bg-tint); border-radius:24px; padding:36px 32px;}
+  label.field-label{ display:block; font-size:0.8rem; font-weight:700; color:var(--purple); margin:18px 0 6px;}
+  label.field-label:first-child{ margin-top:0;}
+  input[type=text], input[type=email], textarea{
+    width:100%; padding:13px 16px; border-radius:14px; border:1.5px solid var(--placeholder-border);
+    font-family:'Quicksand'; font-size:0.92rem; color:var(--ink); background:var(--white);
+  }
+  textarea{ min-height:140px; resize:vertical;}
+  .btn{ display:inline-block; background:var(--purple); color:var(--white); border:none; padding:14px 30px; border-radius:26px; font-weight:700; font-size:0.92rem; cursor:pointer; margin-top:22px;}
+
+  .info-card{ display:flex; flex-direction:column; justify-content:space-between; gap:22px;}
+  .info-item{ background:var(--white); border:1.5px solid var(--placeholder-border); border-radius:18px; padding:20px 22px;}
+  .info-item .k{ font-size:0.75rem; font-weight:700; color:var(--purple); text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;}
+  .info-item .v{ font-size:0.92rem;}
+  .info-item a{ color:var(--ink); text-decoration:none;}
+  .socials{ display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;}
+  .socials a{ background:var(--bg-tint); border:1px solid var(--lavender); border-radius:16px; padding:7px 14px; font-size:0.78rem; font-weight:600; color:var(--purple); text-decoration:none;}
+
+  .success{ display:none; text-align:center; padding:60px 6%;}
+  .success.show{ display:block;}
+  .success .icon{ width:70px; height:70px; border-radius:50%; background:var(--mint); margin:0 auto 20px; display:flex; align-items:center; justify-content:center; font-size:1.8rem;}
+
+  footer{ padding:60px 6% 40px; color:#7A6FB0; font-size:0.85rem; text-align:center; background:var(--bg-tint);}
+  footer nav{ margin-top:16px;} footer nav a{ color:#7A6FB0; margin:0 10px; text-decoration:underline; font-weight:400;}
+
+  @media(max-width:800px){ .wrap{ grid-template-columns:1fr;} nav ul{ display:none;} }
+</style>
+<style id="menu-mobile">
+  header{ position:relative; }
+  .menu-toggle{ display:none; background:#F6F4FE; border:0; width:44px; height:44px; border-radius:50%; cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px; flex-shrink:0; }
+  .menu-toggle span{ display:block; width:20px; height:2px; background:#5F58C4; border-radius:2px; }
+  @media(max-width:800px){
+    .menu-toggle{ display:flex; }
+    header nav ul{ display:none !important; }
+    header.open nav ul{ display:flex !important; flex-direction:column; gap:0 !important; position:absolute; top:100%; left:6%; right:6%; background:#fff; border-radius:20px; box-shadow:0 12px 30px rgba(59,46,115,.22); padding:10px 0; z-index:60; }
+    header.open nav ul li{ padding:13px 24px; }
+    header.open nav ul li a{ display:block; }
+  }
+  .ph-img{ border-width:0 !important; background:#F6F4FE; }
+  .stop .ph-img{ border-width:3px !important; }
+  .wrap a{ color:#7D79D8; }
+</style>
+<style>
+  .envio-erro{ display:none; margin:18px 0 0; padding:16px 18px; border-radius:16px; background:#FFF4F8; border:1.5px solid #F1B3FF; color:#3B2E73; font-size:.9rem; }
+  .envio-erro a{ color:#5F58C4; font-weight:700; }
+  .hp-campo{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+</style>
+<script src="assets/config-formularios.js"></script>
+<style id="header-v2">
+  /* ícone da marca à esquerda; menu à direita; link da página atual em roxo (o rosa não tinha contraste no branco) */
+  header .logo img{ height:46px; width:auto; display:block; filter:drop-shadow(0 2px 5px rgba(95,88,196,.28)); }
+  header nav li.active, header nav li.active a{ color:#5F58C4 !important; font-weight:700; }
+  header nav a:hover{ color:#5F58C4; }
+</style>
+<style id="contato-v2">
+  /* redes sociais: ícones dentro dos "holders" (antes eram os nomes) */
+  .socials{ gap:12px; margin-top:10px; }
+  .socials a.ico{ width:44px; height:44px; padding:0; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--bg-tint); border:1.5px solid var(--lavender); color:var(--purple); transition:background .15s, transform .15s; }
+  .socials a.ico svg{ width:20px; height:20px; fill:var(--purple); transition:fill .15s; }
+  .socials a.ico:hover, .socials a.ico:focus-visible{ background:var(--purple); transform:translateY(-2px); }
+  .socials a.ico:hover svg, .socials a.ico:focus-visible svg{ fill:#fff; }
+</style>
+<style id="rodape-legal">.rodape-legal{ display:block; margin-top:6px; font-size:.8rem; opacity:.9; }</style>
+<style id="contato-help">
+  /* "Como podemos te ajudar?" (veio da página Sobre) */
+  .help{ padding:64px 0 0; text-align:center; }
+  .help h2{ color:var(--purple); font-size:1.8rem; margin-bottom:36px; }
+  .help-sep{ max-width:1000px; margin:56px auto 0; padding:0 6%; }
+  .help-sep hr{ border:0; border-top:1.5px solid var(--placeholder-border); margin:0; }
+  .form-intro{ font-size:1rem; font-weight:600; color:#8A7FC0; line-height:1.5; margin-bottom:22px; }
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1000px; margin:0 auto; padding:0 6%; }   /* mesma largura do formulário logo abaixo */
+  .card{ border-radius:22px; padding:32px 26px; text-align:left; }
+  .card h3{ font-size:1.1rem; margin-bottom:12px; }
+  .card p{ font-size:.92rem; }
+  .card.c1{ background:var(--lavender); color:var(--ink); }
+  .card.c2{ background:var(--purple); color:var(--white); }
+  .card.c3{ background:var(--pink); color:var(--ink); }
+  @media(max-width:800px){ .cards{ grid-template-columns:1fr; } }
+  @media(max-width:480px){ .help h2{ font-size:1.55rem; padding:0 6%; } }
+</style>
+<style id="remarcacao-css">
+  .rem{ max-width:680px; margin:10px auto 90px; padding:0 6%; }
+  .rem .hero{ padding:46px 0 22px; }
+  .rem .form-card{ padding:30px 28px; }
+  .rem h3.sub{ font-size:.95rem; color:var(--purple); margin:26px 0 8px; }
+  .rem .hint{ font-size:.86rem; color:#8A7FC0; line-height:1.5; }
+  .rem .options{ display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+  .rem .options label{ display:flex; align-items:center; gap:12px; border:1.5px solid var(--placeholder-border); border-radius:14px; padding:11px 15px; cursor:pointer; font-size:.9rem; background:var(--white); }
+  .rem .options label:hover{ border-color:var(--purple); }
+  .rem .options label.checked{ border-color:var(--purple); background:#fff; box-shadow:0 0 0 1.5px var(--purple) inset; }
+  .rem .options input{ accent-color:var(--purple); width:18px; height:18px; flex-shrink:0; }
+  .rem .agenda-resumo{ background:var(--white); border-radius:14px; padding:12px 16px; font-size:.88rem; margin-top:14px; line-height:1.5; }
+  .rem .agenda-resumo.urgente{ background:#FFF1D6; }
+  .rem input[type=date]{ width:100%; padding:13px 16px; border-radius:14px; border:1.5px solid var(--placeholder-border); font-family:'Quicksand'; font-size:.92rem; color:var(--ink); background:var(--white); }
+  .rem .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .rem .fcal{ max-width:100%; }
+  .rem .fcal-sem, .rem .fcal-grid{ grid-template-columns:repeat(7,minmax(0,1fr)); }
+  .rem .fcal-dia{ min-height:0; }
+  @media(max-width:600px){
+    .rem .form-card{ padding:24px 18px; }
+    .rem .hero h1{ font-size:1.6rem; }
+  }
+  .rem .faltou{ display:none; margin-top:12px; font-size:.84rem; color:#B03A62; font-weight:600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><a href="index.html" aria-label="Fábula Digital — página inicial"><img src="assets/icone-fabula-roxo.png" alt="Fábula Digital" width="28" height="46"></a></div>
+    <nav><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="orcamento.html">Orçamento</a></li>
+      <li><a href="contato.html">Fale Conosco</a></li>
+    </ul></nav>
+  <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+</header>
+
+<main class="rem">
+  <section class="hero" style="padding-left:0;padding-right:0;">
+    <h1>Vamos remarcar a sua <em>data</em></h1>
+    <p>Escolha abaixo uma nova data disponível. Ela só fica reservada depois que a gente confirmar com você.</p>
+  </section>
+
+  <div class="form-card" id="cartao">
+    <form id="remForm" novalidate>
+      <label class="field-label" for="nome">Seu nome</label>
+      <input type="text" id="nome" autocomplete="name" required>
+
+      <label class="field-label" for="contato">WhatsApp ou e-mail</label>
+      <input type="text" id="contato" placeholder="(00) 00000-0000 ou seu@email.com" autocomplete="off" required>
+
+      <label class="field-label" for="festa">Festa ou projeto <span style="font-weight:500;color:#8A7FC0">(opcional)</span></label>
+      <input type="text" id="festa" placeholder="Ex.: aniversário da Liza">
+
+      <h3 class="sub">Qual projeto você contratou?</h3>
+      <p class="hint">Isso ajuda a mostrar só as datas em que o seu projeto cabe na agenda. Se não souber, escolha a última opção.</p>
+      <div class="options" id="pacoteOpcoes"></div>
+
+      <div id="agendaArea" style="display:none; margin-top:24px;">
+        <h3 class="sub" style="margin-top:0;">Para quando você quer receber as artes?</h3>
+        <p class="hint">Dias em amarelo são encaixes urgentes, com taxa adicional que combinamos com você. Dias riscados não estão disponíveis.</p>
+        <div id="calRem" style="margin-top:12px;"></div>
+        <p id="agendaResumo" class="agenda-resumo" style="display:none;"></p>
+      </div>
+
+      <div id="agendaManual" style="display:none; margin-top:24px;">
+        <h3 class="sub" style="margin-top:0;">Para quando você quer receber as artes?</h3>
+        <p class="hint" style="margin-bottom:10px;">Não conseguimos carregar o calendário agora. Informe a data desejada e confirmamos com você.</p>
+        <input type="date" id="dataManual">
+      </div>
+
+      <label class="field-label" for="mensagem">Quer nos contar mais alguma coisa? <span style="font-weight:500;color:#8A7FC0">(opcional)</span></label>
+      <textarea id="mensagem" style="min-height:90px;"></textarea>
+
+      <div class="hp-campo" aria-hidden="true"><input type="text" id="hpSite" tabindex="-1" autocomplete="off"></div>
+      <p class="faltou" id="faltou"></p>
+      <button type="submit" class="btn" id="enviarBtn">Enviar pedido de remarcação</button>
+    </form>
+
+    <div class="envio-erro" id="envioErro"></div>
+
+    <div class="success" id="successMsg" style="padding:30px 0;">
+      <div class="icon">✓</div>
+      <h2 style="color:var(--purple); margin-bottom:8px;">Pedido enviado!</h2>
+      <p style="color:#8A7FC0; font-size:.92rem;">Recebemos a sua nova data. Vamos confirmar com você por WhatsApp ou e-mail. A data só fica reservada depois dessa confirmação.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Fábula Digital © Todos os direitos reservados<span class="rodape-legal">CNPJ 44.152.610/0001-86 · Paracambi — RJ</span>
+  <nav><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a></nav>
+</footer>
+
+<script type="module">
+import { criarCalendario } from './assets/calendario.js';
+import { CONFIG, buscarAgenda, statusProjeto, pacotePorId, formatarChave, formatarCurta } from './assets/agenda.js';
+
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const taxaTxt = Math.round(CONFIG.urgencia.taxa * 100) + '%';
+const st = { pacote: null, data: '', urgente: false, ocup: null, falhou: false };
+let cal = null;
+
+/* o link pode vir preenchido: remarcacao.html?n=Marina&f=Aniversário da Liza&p=convite */
+const q = new URLSearchParams(location.search);
+if(q.get('n')) $('nome').value = q.get('n').slice(0, 80);
+if(q.get('f')) $('festa').value = q.get('f').slice(0, 100);
+
+const box = $('pacoteOpcoes');
+box.innerHTML = CONFIG.pacotes.map(p =>
+  `<label><input type="radio" name="pacote" value="${esc(p.id)}"> <span>${esc(p.nome)}</span></label>`).join('')
+  + `<label><input type="radio" name="pacote" value="outro"> <span>${esc(CONFIG.outroProjeto.nome)}</span></label>`;
+
+function resumo(){
+  const el = $('agendaResumo');
+  if(!st.data){ el.style.display = 'none'; return; }
+  el.textContent = `Nova data desejada: ${formatarChave(st.data)}.`
+    + (st.urgente ? ` Encaixe urgente: há taxa de ${taxaTxt} sobre o valor do pacote, que combinamos com você.` : '')
+    + ' A data só fica reservada depois da nossa confirmação.';
+  el.className = 'agenda-resumo' + (st.urgente ? ' urgente' : '');
+  el.style.display = 'block';
+}
+const estadoDe = (k) => statusProjeto(st.pacote.horas, new Date(k + 'T12:00:00'), st.ocup);
+
+function usarCalendario(){
+  $('agendaArea').style.display = 'block';
+  $('agendaManual').style.display = 'none';
+  if(!cal){
+    cal = criarCalendario($('calRem'), {
+      getDia: (k, d) => {
+        if(!st.pacote || !st.ocup) return { estado: 'indisponivel', selecionavel: false };
+        const r = statusProjeto(st.pacote.horas, d, st.ocup);
+        return { estado: r.estado, selecionavel: r.selecionavel, titulo: r.estado === 'urgente' ? 'Encaixe urgente (+' + taxaTxt + ')' : '' };
+      },
+      legenda: [
+        { estado: 'livre', texto: 'Disponível' },
+        { estado: 'urgente', texto: 'Encaixe urgente (+' + taxaTxt + ')' },
+        { estado: 'indisponivel', texto: 'Indisponível' }
+      ],
+      onSelect: (k) => { st.data = k; st.urgente = estadoDe(k).urgente; resumo(); }
+    });
+  }
+  if(st.data && !estadoDe(st.data).selecionavel){ st.data = ''; st.urgente = false; }
+  else if(st.data){ st.urgente = estadoDe(st.data).urgente; }
+  cal.selecionar(st.data || null);
+  cal.atualizar();
+  resumo();
+}
+
+async function escolherPacote(v){
+  box.querySelectorAll('label').forEach(l => l.classList.toggle('checked', l.querySelector('input').checked));
+  st.pacote = v === 'outro' ? { id: 'outro', nome: CONFIG.outroProjeto.nome, horas: CONFIG.outroProjeto.horas } : pacotePorId(v);
+  if(!st.pacote) return;
+  if(!st.ocup && !st.falhou){
+    try{ st.ocup = await buscarAgenda('projetos'); }
+    catch(err){ console.warn('Remarcação: não consegui ler a agenda.', err); st.falhou = true; }
+  }
+  if(st.falhou){ $('agendaArea').style.display = 'none'; $('agendaManual').style.display = 'block'; return; }
+  usarCalendario();
+}
+box.addEventListener('change', (e) => escolherPacote(e.target.value));
+
+// pacote vindo do link
+const p0 = q.get('p');
+if(p0){
+  const r = box.querySelector(`input[value="${CSS.escape(p0)}"]`);
+  if(r){ r.checked = true; escolherPacote(p0); }
+}
+
+/* ------------------------- envio ------------------------- */
+$('remForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn = $('enviarBtn'), erro = $('envioErro'), falta = $('faltou');
+  erro.style.display = 'none'; falta.style.display = 'none';
+  const nome = $('nome').value.trim(), contato = $('contato').value.trim();
+  const calendarioAtivo = st.pacote && !st.falhou;
+  const dataTxt = calendarioAtivo ? (st.data ? formatarCurta(st.data) + ' (' + formatarChave(st.data).split(',')[0] + ')' : '') : ($('dataManual').value ? $('dataManual').value.split('-').reverse().join('/') : '');
+  let msg = '';
+  if(!nome) msg = 'Conte o seu nome para a gente saber quem é.';
+  else if(!contato) msg = 'Deixe um WhatsApp ou e-mail para confirmarmos com você.';
+  else if(!st.pacote) msg = 'Escolha o projeto que você contratou (ou a última opção, se não souber).';
+  else if(!dataTxt) msg = 'Escolha a nova data no calendário.';
+  if(msg){ falta.textContent = msg; falta.style.display = 'block'; return; }
+
+  const campos = [
+    ['Nome', nome],
+    ['E-mail ou WhatsApp', contato],
+    ['Festa ou projeto', $('festa').value.trim()],
+    ['Pacote', st.pacote.nome],
+    ['Nova data desejada', dataTxt],
+    ['Encaixe urgente', calendarioAtivo ? (st.urgente ? `Sim (+${taxaTxt} sobre o pacote)` : 'Não') : ''],
+    ['Mensagem', $('mensagem').value.trim()]
+  ].filter(c => c[1]);
+  const mostraOk = () => { this.style.display = 'none'; $('successMsg').classList.add('show'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  if($('hpSite').value){ mostraOk(); return; }
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  try{
+    await window.fabulaEnviar('remarcacao', campos);
+    mostraOk();
+  }catch(err){
+    btn.disabled = false; btn.textContent = 'Enviar pedido de remarcação';
+    erro.innerHTML = 'Não conseguimos enviar por aqui agora. <a href="' + window.fabulaZapLink('Olá! Quero remarcar a data do meu projeto:', campos) + '" target="_blank" rel="noopener">Clique para enviar pelo WhatsApp</a> ou escreva para <a href="mailto:' + window.FABULA.EMAIL + '">' + window.FABULA.EMAIL + '</a>.';
+    erro.style.display = 'block';
+  }
+});
+</script>
+
+<!-- ===== AVISO DE COOKIES (LGPD) ===== -->
+<div id="cookieBanner" class="cookie-banner">
+  <p>Usamos cookies para melhorar sua experiência no site. Ao continuar navegando, você concorda com nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="cookie-btns">
+    <button onclick="cookieConsent('rejected')" class="cookie-btn ghost">Rejeitar</button>
+    <button onclick="cookieConsent('accepted')" class="cookie-btn">Aceitar</button>
+  </div>
+</div>
+<style>
+  .cookie-banner{ position:fixed; left:0; right:0; bottom:0; z-index:200; background:var(--ink,#3B2E73); color:#fff; padding:18px 6%; display:none; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; font-family:'Quicksand',sans-serif; font-size:0.85rem;}
+  .cookie-banner.show{ display:flex;}
+  .cookie-banner a{ color:#fff; text-decoration:underline;}
+  .cookie-btns{ display:flex; gap:10px; flex-shrink:0;}
+  .cookie-btn{ border:none; padding:10px 20px; border-radius:20px; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:'Quicksand',sans-serif;}
+  .cookie-btn:not(.ghost){ background:var(--pink,#F1B3FF); color:var(--ink,#3B2E73);}
+  .cookie-btn.ghost{ background:transparent; border:1.5px solid rgba(255,255,255,.6); color:#fff;}
+  @media(max-width:600px){ .cookie-banner{ flex-direction:column; align-items:flex-start;} }
+</style>
+<script>
+  (function(){
+    var consent = localStorage.getItem('fabula_cookie_consent');
+    if(!consent){ document.getElementById('cookieBanner').classList.add('show'); }
+  })();
+  function cookieConsent(choice){
+    localStorage.setItem('fabula_cookie_consent', choice);
+    document.getElementById('cookieBanner').classList.remove('show');
+  }
+</script>
+
+<script src="assets/protecao-imagens.js" defer></script>
+</body>
+</html>

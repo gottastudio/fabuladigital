@@ -4,5 +4,6 @@ Disallow: /stefany-e-marcos/
 Disallow: /downloads/
 Disallow: /painel-agenda.html
 Disallow: /aprovacao/
+Disallow: /remarcacao.html
 
 Sitemap: https://fabuladigital.com.br/sitemap.xml
