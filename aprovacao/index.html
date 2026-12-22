@@ -132,6 +132,9 @@ textarea{min-height:90px;resize:vertical}
 .carregando{text-align:center;padding:60px 0;color:var(--suave)}
 details summary{cursor:pointer;color:var(--suave);font-size:.9rem;padding:6px 0}
 @media print{#demobar,.acoes,.noprint,#toast{display:none!important}.wrap{padding:0}}
+  .lgpd-rodape{ max-width:720px; margin:6px auto 34px; padding:0 18px; text-align:center; font-size:.78rem; line-height:1.6; color:#8c82ad; }
+  .lgpd-rodape a{ color:inherit; text-decoration:underline; margin:0 8px; }
+  @media print{ .lgpd-rodape{ display:none; } }
 </style>
 </head>
 <body>
@@ -518,7 +521,7 @@ async function clienteOrcamento(t, p) {
     ${!p.aceite && o.formasPagamento ? `<div class="card bloco"><h3>Formas de pagamento</h3><p>${formasHtml(o.formasPagamento, p)}</p></div>` : ''}
     ${o.termos ? `<div class="card bloco"><h3>Termos</h3><p class="small">${esc(o.termos)}</p></div>` : ''}
     ${p.aceite ? pagamento() : vencido ? `<div class="card"><h3 style="font-size:1.1rem">Este orçamento venceu</h3><p class="muted">Fale com a gente para receber um orçamento atualizado.</p>${p.marca?.whatsapp ? `<a class="btn pri full" href="https://wa.me/${digitos(p.marca.whatsapp)}" target="_blank" rel="noopener">Falar no WhatsApp</a>` : ''}</div>`
-      : `<div class="card" id="aceitar"><h2 style="font-size:1.35rem">Aceite do orçamento</h2><p class="muted small">Ao aceitar, você confirma os itens, valores e termos acima. Guardamos a data, a hora e um código que garante que o orçamento não foi alterado depois.</p>
+      : `<div class="card" id="aceitar"><h2 style="font-size:1.35rem">Aceite do orçamento</h2><p class="muted small">Ao aceitar, você confirma os itens, valores e termos acima. Guardamos a data, a hora e um código que garante que o orçamento não foi alterado depois. Seus dados (nome e, se informado, CPF ou CNPJ) são usados só para registrar este aceite, conforme a <a href="https://fabuladigital.com.br/privacidade.html" target="_blank" rel="noopener" style="text-decoration:underline">Política de Privacidade</a>.</p>
         <label>Nome completo</label><input type="text" id="an" value="${esc(p.cliente?.nome || '')}" autocomplete="name">
         <label>CPF ou CNPJ <span class="muted">(opcional)</span></label><input type="text" id="ad" inputmode="numeric" maxlength="18">
         <label class="check"><input type="checkbox" id="ac"> <span>Li e concordo com os itens, valores e termos deste orçamento.</span></label>
@@ -860,5 +863,6 @@ async function semear(s) {
   }
 })();
 </script>
+<footer class="lgpd-rodape noprint">Fábula Digital © Todos os direitos reservados · CNPJ 44.152.610/0001-86 · Paracambi — RJ<br><a href="https://fabuladigital.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a><a href="https://fabuladigital.com.br/termos.html" target="_blank" rel="noopener">Termos de Uso</a></footer>
 </body>
 </html>

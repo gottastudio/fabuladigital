@@ -128,6 +128,35 @@
     </div>`).join('');
 </script>
 
+<!-- ===== AVISO DE COOKIES (LGPD) ===== -->
+<div id="cookieBanner" class="cookie-banner">
+  <p>Usamos cookies para melhorar sua experiência no site. Ao continuar navegando, você concorda com nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="cookie-btns">
+    <button onclick="cookieConsent('rejected')" class="cookie-btn ghost">Rejeitar</button>
+    <button onclick="cookieConsent('accepted')" class="cookie-btn">Aceitar</button>
+  </div>
+</div>
+<style>
+  .cookie-banner{ position:fixed; left:0; right:0; bottom:0; z-index:200; background:var(--ink,#3B2E73); color:#fff; padding:18px 6%; display:none; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; font-family:'Quicksand',sans-serif; font-size:0.85rem;}
+  .cookie-banner.show{ display:flex;}
+  .cookie-banner a{ color:#fff; text-decoration:underline;}
+  .cookie-btns{ display:flex; gap:10px; flex-shrink:0;}
+  .cookie-btn{ border:none; padding:10px 20px; border-radius:20px; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:'Quicksand',sans-serif;}
+  .cookie-btn:not(.ghost){ background:var(--pink,#F1B3FF); color:var(--ink,#3B2E73);}
+  .cookie-btn.ghost{ background:transparent; border:1.5px solid rgba(255,255,255,.6); color:#fff;}
+  @media(max-width:600px){ .cookie-banner{ flex-direction:column; align-items:flex-start;} }
+</style>
+<script>
+  (function(){
+    var consent = localStorage.getItem('fabula_cookie_consent');
+    if(!consent){ document.getElementById('cookieBanner').classList.add('show'); }
+  })();
+  function cookieConsent(choice){
+    localStorage.setItem('fabula_cookie_consent', choice);
+    document.getElementById('cookieBanner').classList.remove('show');
+  }
+</script>
+
 <script src="assets/protecao-imagens.js" defer></script>
 </body>
 </html>
