@@ -104,6 +104,7 @@ textarea{min-height:90px;resize:vertical}
 .itens tr.tot td{border-bottom:0;font-weight:700;font-size:1.1rem;padding-top:14px}
 .bloco h3{font-size:1.05rem;margin-bottom:6px}
 .bloco p{margin:0;white-space:pre-wrap}
+.solicita{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--marca,#5b3fa0)}
 .check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:.95rem;color:var(--tinta)}
 .check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--marca)}
 .selo{border:1.5px dashed var(--ok);border-radius:var(--raio);padding:16px;background:#f3f9f5}
@@ -170,6 +171,19 @@ const fData = v => { const m = ms(v); return m ? new Date(m).toLocaleDateString(
 const fDataHora = v => { const m = ms(v); return m ? new Date(m).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''; };
 const primeiroNome = n => String(n || '').trim().split(/\s+/)[0] || '';
 const digitos = s => String(s || '').replace(/\D/g, '');
+/* Texto das formas de pagamento: a frase "Solicite o link de pagamento" vira um link em negrito
+   que abre o WhatsApp da marca com a mensagem pronta (sem WhatsApp, só fica em negrito). */
+function formasHtml(texto, p) {
+  let h = esc(texto);
+  const rx = /Solicite o link de pagamento\.?/;
+  if (!rx.test(h)) return h;
+  const num = digitos(p.marca?.whatsapp);
+  const msg = `Olá! Sobre o orçamento ${p.orcamento?.numero || ''}${p.projeto?.titulo ? ' (' + p.projeto.titulo + ')' : ''}: solicito o link de pagamento no cartão.`;
+  const alvo = num
+    ? `<a class="solicita" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Solicito o link de pagamento</a>.`
+    : `<b>Solicite o link de pagamento</b>.`;
+  return h.replace(rx, alvo);
+}
 const app = $('#app');
 
 function token(len = 22) {
@@ -461,6 +475,23 @@ async function clienteAprovacao(t, p) {
   });
 }
 
+/* Avisa a Fábula por e-mail (via Apps Script, o mesmo dos formulários do site) quando o orçamento é aceito.
+   Falhar aqui não afeta o aceite, que já foi gravado. */
+function notificarAceite(p, nome, hash) {
+  try {
+    if (store.demo) return;
+    const url = 'https://script.google.com/macros/s/AKfycbx9-_oLC93ElOKsj3DZjqLWPZzE8rxrLbqK2iZ8jPlrsgcojn-qQX6q4NWBkwVijEdVTQ/exec';
+    const o = p.orcamento || {};
+    const campos = [
+      ['Cliente', nome], ['Orçamento', o.numero || ''], ['Projeto', p.projeto?.titulo || ''],
+      ['Total', brl(totalOrc(o))], ['Decoradora', p.intermediaria?.nome || ''],
+      ['Código', String(hash || '').slice(0, 8).toUpperCase().replace(/(.{4})/, '$1-')],
+      ['Aceito em', new Date().toLocaleString('pt-BR')]
+    ].filter(c => c[1]);
+    fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: 'aceite', campos }) }).catch(() => {});
+  } catch (e) {}
+}
+
 async function clienteOrcamento(t, p) {
   const o = p.orcamento || {}, total = totalOrc(o);
   const venc = o.validade ? new Date(o.validade + 'T23:59:59') : null;
@@ -470,7 +501,7 @@ async function clienteOrcamento(t, p) {
   const pagamento = () => {
     const pg = p.pagamento || {};
     if (!pg.pix && !pg.link) return '';
-    return `<div class="card bloco"><h3>Pagamento</h3>${o.formasPagamento ? `<p class="muted small" style="margin-bottom:10px">${esc(o.formasPagamento)}</p>` : ''}
+    return `<div class="card bloco"><h3>Pagamento</h3>${o.formasPagamento ? `<p class="muted small" style="margin-bottom:10px">${formasHtml(o.formasPagamento, p)}</p>` : ''}
       ${pg.pix ? `<label style="margin-top:0">Chave Pix</label><div class="row"><div class="pix">${esc(pg.pix)}</div><button class="btn sm" id="cpix">Copiar</button></div>` : ''}
       ${pg.link ? `<a class="btn full" style="margin-top:12px" href="${esc(pg.link)}" target="_blank" rel="noopener">Pagar com cartão</a>` : ''}
       ${p.marca?.whatsapp ? `<p class="small muted" style="margin:12px 0 0">Depois do pagamento, envie o comprovante pelo <a href="https://wa.me/${digitos(p.marca.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : ''}</div>`;
@@ -484,7 +515,7 @@ async function clienteOrcamento(t, p) {
       ${Number(o.desconto) ? `<tr><td>Desconto</td><td>− ${brl(o.desconto)}</td></tr>` : ''}<tr class="tot"><td>Total</td><td>${brl(total)}</td></tr></table></div>
     ${o.prazo ? `<div class="card bloco"><h3>Prazo</h3><p>${esc(o.prazo)}</p></div>` : ''}
     ${o.cronograma ? `<div class="card bloco"><h3>Cronograma</h3><p>${esc(o.cronograma)}</p></div>` : ''}
-    ${!p.aceite && o.formasPagamento ? `<div class="card bloco"><h3>Formas de pagamento</h3><p>${esc(o.formasPagamento)}</p></div>` : ''}
+    ${!p.aceite && o.formasPagamento ? `<div class="card bloco"><h3>Formas de pagamento</h3><p>${formasHtml(o.formasPagamento, p)}</p></div>` : ''}
     ${o.termos ? `<div class="card bloco"><h3>Termos</h3><p class="small">${esc(o.termos)}</p></div>` : ''}
     ${p.aceite ? pagamento() : vencido ? `<div class="card"><h3 style="font-size:1.1rem">Este orçamento venceu</h3><p class="muted">Fale com a gente para receber um orçamento atualizado.</p>${p.marca?.whatsapp ? `<a class="btn pri full" href="https://wa.me/${digitos(p.marca.whatsapp)}" target="_blank" rel="noopener">Falar no WhatsApp</a>` : ''}</div>`
       : `<div class="card" id="aceitar"><h2 style="font-size:1.35rem">Aceite do orçamento</h2><p class="muted small">Ao aceitar, você confirma os itens, valores e termos acima. Guardamos a data, a hora e um código que garante que o orçamento não foi alterado depois.</p>
@@ -505,6 +536,7 @@ async function clienteOrcamento(t, p) {
       try {
         const hash = await sha256(stable(conteudoOrcamento(p)));
         await store.updatePortal(t, { aceite: { nome: $('#an').value.trim().slice(0, 120), documento: $('#ad').value.trim().slice(0, 20), em: store.now(), hash, dispositivo: navigator.userAgent.slice(0, 200) }, status: 'aceito', atualizadoEm: store.now() });
+        notificarAceite(p, $('#an').value.trim(), hash);
         toast('Orçamento aceito!'); render();
       } catch (e) { console.error(e); toast('Não foi possível registrar. Tente de novo.'); ab.disabled = false; ab.textContent = 'Aceitar orçamento'; }
     };
