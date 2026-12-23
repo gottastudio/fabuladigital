@@ -20,7 +20,7 @@
   *{box-sizing:border-box; margin:0; padding:0;}
   [hidden]{ display:none !important; }
   body{ font-family:'Quicksand', sans-serif; color:var(--ink); background:var(--bg-tint); line-height:1.55; min-height:100vh; }
-  em{ font-family:'guyot-headline','Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; color:var(--pink); }
+  em{ font-family:'guyot-headline','Guyot Headline','Playfair Display', serif; font-style:italic; font-weight:600; color:#CE96DB; }
   a{ color:var(--purple); }
   h1,h2,h3{ line-height:1.25; }
 
@@ -53,9 +53,7 @@
   /* ---------- área (menu lateral + conteúdo) ---------- */
   .app{ display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
   .lado{ background:#fff; border-right:1.5px solid #E5DFFA; padding:26px 18px; display:flex; flex-direction:column; gap:6px; position:sticky; top:0; height:100vh; }
-  .lado .marca{ display:flex; align-items:center; gap:10px; padding:0 8px 18px; }
-  .lado .marca img{ height:40px; }
-  .lado .marca span{ font-weight:700; font-size:.82rem; color:var(--soft); line-height:1.3; }
+  .lado .marca{ padding:6px 14px 18px; font-weight:700; font-size:1.25rem; color:var(--purple); line-height:1.25; }
   .lado a.item{ display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px; text-decoration:none; color:var(--ink); font-weight:600; font-size:.94rem; }
   .lado a.item svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
   .lado a.item:hover{ background:var(--bg-tint); }
@@ -80,6 +78,10 @@
   .cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
   .vazio{ background:#fff; border-radius:22px; padding:30px; text-align:center; color:var(--soft); font-weight:600; }
 
+  /* aviso de desconto vencendo */
+  .aviso-venc{ background:#FFF1D6; border:1.5px solid #F3D79A; border-radius:18px; padding:16px 20px; margin-bottom:22px; font-weight:600; font-size:.92rem; line-height:1.5; }
+  .aviso-venc a{ display:inline-block; margin-top:8px; font-weight:700; }
+
   /* benefícios */
   .nivel-atual{ background:var(--purple); color:#fff; border-radius:24px; padding:28px; margin-bottom:18px; }
   .nivel-atual small{ display:block; font-weight:700; opacity:.85; font-size:.8rem; letter-spacing:.04em; text-transform:uppercase; }
@@ -96,8 +98,6 @@
   .cupom h2{ font-size:1.02rem; color:var(--purple); margin-bottom:6px; }
   .cupom .codigo{ display:inline-block; font:700 1.5rem 'Quicksand',sans-serif; letter-spacing:.04em; background:var(--bg-tint); border:2px dashed var(--lavender); border-radius:14px; padding:8px 18px; margin:10px 0 14px; }
   .cupom .acoes{ display:flex; gap:10px; flex-wrap:wrap; }
-  .pill-nivel{ display:inline-block; margin:-8px 0 20px; background:#fff; border:1.5px solid var(--lavender); border-radius:20px; padding:6px 14px; font-weight:700; font-size:.86rem; color:var(--ink); text-decoration:none; }
-  .pill-nivel:hover{ border-color:var(--purple); }
   @media(max-width:820px){ .niveis{ grid-template-columns:1fr; } .nivel-atual{ padding:22px 20px; } }
 
   /* calculadora */
@@ -126,7 +126,7 @@
   @media(max-width:820px){
     .app{ display:block; }
     .lado{ position:static; height:auto; flex-direction:row; align-items:center; gap:6px; overflow-x:auto; padding:12px 14px; border-right:0; border-bottom:1.5px solid #E5DFFA; }
-    .lado .marca{ padding:0 6px 0 0; } .lado .marca span{ display:none; }
+    .lado .marca{ padding:0 8px 0 4px; font-size:1rem; white-space:nowrap; }
     .lado a.item{ white-space:nowrap; padding:10px 14px; font-size:.86rem; } .lado a.item svg{ display:none; }
     .lado .rodape{ margin:0 0 0 auto; padding:0 6px; border:0; display:flex; align-items:center; white-space:nowrap; }
     .lado .rodape span{ display:none; } .lado .rodape button{ margin:0; }
@@ -168,9 +168,9 @@
 <!-- ============ ÁREA ============ -->
 <div class="app" id="app" hidden>
   <aside class="lado">
-    <div class="marca"><img src="assets/icone-fabula-roxo.png" alt="" width="24" height="40"><span>Área das<br>decoradoras</span></div>
-    <a class="item" href="#catalogo" data-p="catalogo"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Catálogo</a>
+    <div class="marca">Olá, <em id="nomeSaudacao"></em>!</div>
     <a class="item" href="#beneficios" data-p="beneficios"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg>Benefícios</a>
+    <a class="item" href="#catalogo" data-p="catalogo"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Catálogo</a>
     <a class="item" href="#calculadora" data-p="calculadora"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Calculadora</a>
     <a class="item" href="#agenda" data-p="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
     <a class="item" href="#editar" data-p="editar" id="itemEditar" hidden><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>Editar tabela</a>
@@ -178,11 +178,11 @@
   </aside>
 
   <main class="conteudo">
+    <div class="aviso-venc" id="avisoVenc" hidden></div>
 
     <section id="p-catalogo">
-      <h1>Olá, <em id="nomeSaudacao"></em>!</h1>
+      <h1>Nosso <em>catálogo</em></h1>
       <p class="intro">Aqui estão os nossos serviços e valores para decoradoras parceiras. Os valores são os da tabela; o desconto do seu nível entra no orçamento. Para fechar um projeto, peça um orçamento ou chame a gente no WhatsApp.</p>
-      <a class="pill-nivel" id="pillNivel" href="#beneficios" hidden></a>
       <div id="listaCatalogo"></div>
       <div class="cta" id="ctaCatalogo" hidden>
         <a class="btn" href="orcamento.html">Solicite seu orçamento</a>
@@ -289,9 +289,11 @@ const BALCAO_CFG = {
 function lerTabela(texto){
   const grupos = []; let g = null;
   for(const bruta of String(texto || '').split(/\r?\n/)){
-    const l = bruta.trim();
+    const marcador = /^\s*[-•*–]\s+/.test(bruta);
+    const l = bruta.trim().replace(/^[-•*–]\s+/, '');
     if(!l || /^-{2,}$/.test(l)) continue;
     const i = l.lastIndexOf(' - ');
+    if(i < 0 && marcador){ if(!g){ g = { nome: '', itens: [] }; grupos.push(g); } g.itens.push({ nome: l, rotulo: 'Sob consulta' }); continue; }
     if(i < 0){ g = { nome: l, itens: [] }; grupos.push(g); continue; }
     if(!g){ g = { nome: '', itens: [] }; grupos.push(g); }
     const nome = l.slice(0, i).trim(), v = l.slice(i + 3).trim();
@@ -364,8 +366,8 @@ function abrirArea(){
   $('quem').textContent = st.user.email || '';
   $('itemEditar').hidden = !st.admin;
   $('zapCatalogo').href = zap('Olá! Sou decoradora parceira' + (st.nome ? ' (' + st.nome + ')' : '') + ' e quero conversar sobre um orçamento.');
-  desenharCatalogo(); desenharBeneficios(); prepararCalculadora(); preencherEditor();
-  irPara((location.hash || '#catalogo').slice(1));
+  desenharCatalogo(); desenharBeneficios(); desenharAvisoVenc(); prepararCalculadora(); preencherEditor();
+  irPara((location.hash || (st.admin && !st.token ? '#catalogo' : '#beneficios')).slice(1));
 }
 
 /* ------------------------------ benefícios (nível automático) ------------------------------ */
@@ -389,11 +391,23 @@ function nivelAtual(){
   const ate = n === 1 ? somaDias(d[0], janela) : n >= 2 ? somaDias(d[n - 2], janela) : '';
   return { n, i, pct, janela, ate, cupom: b.cupom || st.cupom || '' };
 }
-function desenharBeneficios(){
-  const el = $('boxBeneficios'), pill = $('pillNivel');
-  if(st.admin && !st.token){ pill.hidden = true; el.innerHTML = '<div class="vazio">Você está como administradora, então não tem nível. Para ver esta tela como a decoradora vê, entre com a conta dela.</div>'; return; }
+function desenharAvisoVenc(){
+  const el = $('avisoVenc'); el.hidden = true;
+  if(!st.ben || (st.admin && !st.token)) return;
   const v = nivelAtual();
-  pill.textContent = 'Seu desconto: ' + v.pct[v.i] + '% (nível ' + (v.i + 1) + ') · ver benefícios'; pill.hidden = false;
+  if(!v.n || !v.ate) return;
+  const dias = Math.round((new Date(v.ate + 'T12:00:00') - new Date(ymd(new Date()) + 'T12:00:00')) / 86400000);
+  if(dias < 0 || dias > 7) return;
+  const quando = dias === 0 ? 'vence hoje' : dias === 1 ? 'vence amanhã' : 'vence em ' + dias + ' dias';
+  el.innerHTML = '⏰ Seu desconto de ' + v.pct[v.i] + '% ' + quando + ' (' + dataBR(v.ate) + '). '
+    + (v.n >= 2 ? 'Faça um novo pedido até lá para continuar com ' + v.pct[2] + '%.' : 'Faça um novo pedido até lá para manter o desconto e chegar a ' + v.pct[2] + '%.')
+    + ' Depois dessa data, volta para ' + v.pct[0] + '%.<br><a href="orcamento.html">Solicite seu orçamento</a>';
+  el.hidden = false;
+}
+function desenharBeneficios(){
+  const el = $('boxBeneficios');
+  if(st.admin && !st.token){ el.innerHTML = '<div class="vazio">Você está como administradora, então não tem nível. Para ver esta tela como a decoradora vê, entre com a conta dela.</div>'; return; }
+  const v = nivelAtual();
   const msg = !st.ben ? 'Ainda não conseguimos carregar o seu histórico. Se o seu desconto não aparecer no orçamento, fale com a Mônica.'
     : v.n === 0 ? 'Faça um pedido para subir para ' + v.pct[1] + '% de desconto.'
     : v.n === 1 ? 'Seu nível vale até ' + dataBR(v.ate) + '. Faça mais um pedido até lá para chegar a ' + v.pct[2] + '%.'
@@ -402,7 +416,7 @@ function desenharBeneficios(){
   el.innerHTML = '<div class="nivel-atual"><small>Seu nível agora</small><strong>Nível ' + (v.i + 1) + ' · ' + v.pct[v.i] + '% de desconto</strong>'
     + '<p>Pedidos aprovados nos últimos ' + v.janela + ' dias: ' + v.n + '</p><p style="margin-top:6px;">' + esc(msg) + '</p></div>'
     + '<div class="niveis">' + v.pct.map((p, k) => '<div class="nv' + (k === v.i ? ' on' : '') + '"><div class="p">' + p + '%</div><h3>Nível ' + (k + 1) + '</h3><p>' + esc(quando[k] || '') + '</p>' + (k === v.i ? '<span class="aqui">Você está aqui</span>' : '') + '</div>').join('') + '</div>'
-    + '<div class="cupom" style="margin-top:0;margin-bottom:14px;"><h2>Encaixe sem taxa de urgência</h2><p class="dica">Em qualquer nível, você tem 1 encaixe urgente por mês sem a taxa adicional. É só escolher um dia em amarelo na aba Agenda e a gente confirma com você.</p></div>'
+    + '<div class="cupom" style="margin-top:16px;margin-bottom:14px;"><h2>Encaixe sem taxa de urgência</h2><p class="dica">Em qualquer nível, você tem 1 encaixe urgente por mês sem a taxa adicional. É só escolher um dia em amarelo na aba Agenda e a gente confirma com você.</p></div>'
     + '<p class="dica">Se passar ' + v.janela + ' dias sem pedido, o desconto volta para o nível 1. O percentual do seu nível entra sozinho no orçamento.</p>'
     + (v.cupom ? '<div class="cupom"><h2>Seu cupom</h2><p class="dica">10% de desconto nos kits digitais da Fábula no Etsy e, quando abrir, na loja da Fábula. Você pode usar e também passar para as suas clientes.</p>'
       + '<span class="codigo" id="codCupom">' + esc(v.cupom) + '</span><div class="acoes"><button type="button" class="btn" id="btnCopiar">Copiar cupom</button><a class="btn sec" id="btnZapCupom" target="_blank" rel="noopener" href="' + zap('Oi! Use o cupom ' + v.cupom + ' e ganhe 10% de desconto nos kits digitais da Fábula Digital no Etsy (loja FableDig).') + '">Enviar para uma cliente</a></div></div>' : '');
@@ -425,7 +439,7 @@ function desenharCatalogo(){
     const v = i.calc ? '<span class="v"><a href="#calculadora">Calcular aqui →</a></span>'
       : i.preco != null ? '<span class="v">' + reais(i.preco) + '</span>'
       : '<span class="v sob">' + esc(i.rotulo || 'Sob consulta') + '</span>';
-    return '<div class="linha"><span class="n">' + esc(i.nome) + '</span>' + v + '</div>';
+    return '<div class="linha"><span class="n">' + esc(String(i.nome).replace(/^[-•*–]\s+/, '')) + '</span>' + v + '</div>';
   }).join('') + '</div>').join('');
 }
 
@@ -508,7 +522,7 @@ $('btnSalvar').addEventListener('click', async () => {
 
 /* ------------------------------ menu ------------------------------ */
 function irPara(p){
-  if(!['catalogo', 'beneficios', 'calculadora', 'agenda', 'editar'].includes(p) || (p === 'editar' && !st.admin)) p = 'catalogo';
+  if(!['catalogo', 'beneficios', 'calculadora', 'agenda', 'editar'].includes(p) || (p === 'editar' && !st.admin)) p = 'beneficios';
   document.querySelectorAll('.conteudo > section').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
   document.querySelectorAll('.lado a.item').forEach(a => a.classList.toggle('on', a.dataset.p === p));
   if(p === 'agenda') abrirAgenda();
