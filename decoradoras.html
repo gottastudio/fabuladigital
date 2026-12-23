@@ -76,6 +76,12 @@
   .linha .v.sob{ color:var(--soft); font-weight:600; }
   .linha .v a{ font-weight:700; }
   .cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+  .ped .n small{ display:block; font-weight:500; color:var(--soft); font-size:.84rem; margin-top:2px; }
+  .ped .v{ text-align:right; white-space:normal; }
+  .ped .v small{ display:block; font-weight:600; color:var(--soft); font-size:.8rem; margin-top:4px; }
+  .selo{ display:inline-block; border-radius:20px; padding:3px 12px; font-size:.78rem; font-weight:700; background:#E8FBF2; color:#2C7A55; }
+  .selo.sinal{ background:#EEEBFF; color:var(--purple); }
+  .ped.passado{ opacity:.6; }
   .vazio{ background:#fff; border-radius:22px; padding:30px; text-align:center; color:var(--soft); font-weight:600; }
 
   /* aviso de desconto vencendo */
@@ -170,6 +176,7 @@
   <aside class="lado">
     <div class="marca">Olá, <em id="nomeSaudacao"></em>!</div>
     <a class="item" href="#beneficios" data-p="beneficios"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg>Benefícios</a>
+    <a class="item" href="#pedidos" data-p="pedidos"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Meus pedidos</a>
     <a class="item" href="#catalogo" data-p="catalogo"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Catálogo</a>
     <a class="item" href="#calculadora" data-p="calculadora"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Calculadora</a>
     <a class="item" href="#agenda" data-p="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
@@ -179,6 +186,13 @@
 
   <main class="conteudo">
     <div class="aviso-venc" id="avisoVenc" hidden></div>
+
+    <section id="p-pedidos">
+      <h1>Meus <em>pedidos</em></h1>
+      <p class="intro">Aqui você acompanha os pedidos que já estão pagos e agendados. Para mudar alguma data ou tirar uma dúvida, fale com a gente no WhatsApp.</p>
+      <div id="listaPedidos"></div>
+      <div class="cta"><a class="btn sec" id="zapPedidos" href="#" target="_blank" rel="noopener">Falar sobre um pedido</a></div>
+    </section>
 
     <section id="p-catalogo">
       <h1>Nosso <em>catálogo</em></h1>
@@ -366,7 +380,8 @@ function abrirArea(){
   $('quem').textContent = st.user.email || '';
   $('itemEditar').hidden = !st.admin;
   $('zapCatalogo').href = zap('Olá! Sou decoradora parceira' + (st.nome ? ' (' + st.nome + ')' : '') + ' e quero conversar sobre um orçamento.');
-  desenharCatalogo(); desenharBeneficios(); desenharAvisoVenc(); prepararCalculadora(); preencherEditor();
+  $('zapPedidos').href = zap('Olá! Sou decoradora parceira' + (st.nome ? ' (' + st.nome + ')' : '') + ' e quero falar sobre um pedido.');
+  desenharCatalogo(); desenharBeneficios(); desenharPedidos(); desenharAvisoVenc(); prepararCalculadora(); preencherEditor();
   irPara((location.hash || (st.admin && !st.token ? '#catalogo' : '#beneficios')).slice(1));
 }
 
@@ -390,6 +405,19 @@ function nivelAtual(){
   const n = d.length, i = Math.min(n, pct.length - 1);
   const ate = n === 1 ? somaDias(d[0], janela) : n >= 2 ? somaDias(d[n - 2], janela) : '';
   return { n, i, pct, janela, ate, cupom: b.cupom || st.cupom || '' };
+}
+function desenharPedidos(){
+  const el = $('listaPedidos');
+  if(st.admin && !st.token){ el.innerHTML = '<div class="vazio">Você está como administradora. Para ver esta tela como a decoradora vê, entre com a conta dela.</div>'; return; }
+  if(!st.ben){ el.innerHTML = '<div class="vazio">Não conseguimos carregar os seus pedidos agora. Tente de novo mais tarde ou fale com a Mônica.</div>'; return; }
+  const l = (st.ben.lista || []).filter(x => x && (x.ent || x.ev));
+  if(!l.length){ el.innerHTML = '<div class="vazio">Quando um pedido seu estiver pago e agendado, ele aparece aqui.</div>'; return; }
+  const hoje = ymd(new Date());
+  el.innerHTML = '<div class="grupo ped-lista">' + l.map(x => {
+    const d = x.ent || x.ev, datas = [x.ent ? 'Entrega: ' + dataBR(x.ent) : '', x.ev ? 'Festa: ' + dataBR(x.ev) : ''].filter(Boolean).join(' · ');
+    return '<div class="linha ped' + (d < hoje ? ' passado' : '') + '"><span class="n">' + esc(x.t || 'Pedido') + '<small>' + (x.n ? 'Orçamento ' + esc(x.n) + ' · ' : '') + esc(datas) + '</small></span>'
+      + '<span class="v"><span class="selo' + (x.pago === 'total' ? '' : ' sinal') + '">' + (x.pago === 'total' ? 'Pago' : 'Sinal pago') + '</span></span></div>';
+  }).join('') + '</div>';
 }
 function desenharAvisoVenc(){
   const el = $('avisoVenc'); el.hidden = true;
@@ -522,7 +550,7 @@ $('btnSalvar').addEventListener('click', async () => {
 
 /* ------------------------------ menu ------------------------------ */
 function irPara(p){
-  if(!['catalogo', 'beneficios', 'calculadora', 'agenda', 'editar'].includes(p) || (p === 'editar' && !st.admin)) p = 'beneficios';
+  if(!['catalogo', 'beneficios', 'pedidos', 'calculadora', 'agenda', 'editar'].includes(p) || (p === 'editar' && !st.admin)) p = 'beneficios';
   document.querySelectorAll('.conteudo > section').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
   document.querySelectorAll('.lado a.item').forEach(a => a.classList.toggle('on', a.dataset.p === p));
   if(p === 'agenda') abrirAgenda();
