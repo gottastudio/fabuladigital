@@ -113,6 +113,14 @@
   @media(max-width:800px){ .cards{ grid-template-columns:1fr; } }
   @media(max-width:480px){ .help h2{ font-size:1.55rem; padding:0 6%; } }
 </style>
+<style id="embed-css">
+  /* ?embed=1: usado dentro da área das decoradoras (sem cabeçalho, rodapé nem aviso de cookies) */
+  html.embed header, html.embed footer, html.embed .cookie-banner, html.embed .rem .hero{ display:none !important; }
+  html.embed .rem{ margin:0 auto; padding:0; max-width:none; }
+  html.embed .rem .form-card{ box-shadow:none; }
+  html.embed, html.embed body{ background:transparent; }
+</style>
+<script>if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <style id="agendar-css">
   .rem{ max-width:680px; margin:10px auto 90px; padding:0 6%; }
   .rem .hero{ padding:46px 0 22px; }
@@ -178,7 +186,7 @@
 
       <div id="agendaArea" style="display:none; margin-top:24px;">
         <h3 class="sub" style="margin-top:0;">Qual data você prefere?</h3>
-        <p class="hint">Em projetos, é a data em que você quer receber as artes; em consultorias, é o dia do nosso encontro. Dias em amarelo são encaixes urgentes, com taxa adicional que combinamos com você. Dias riscados não estão disponíveis.</p>
+        <p class="hint">Em projetos, é a data em que você quer receber as artes; em consultorias, é o dia do nosso encontro. Dias em amarelo são encaixes urgentes, <span id="taxaDica">com taxa adicional que combinamos com você.</span> Dias riscados não estão disponíveis.</p>
         <div id="calRem" style="margin-top:12px;"></div>
         <p id="agendaResumo" class="agenda-resumo" style="display:none;"></p>
       </div>
@@ -221,6 +229,7 @@ import { CONFIG, buscarAgenda, statusProjeto, pacotePorId, formatarChave, format
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const taxaTxt = Math.round(CONFIG.urgencia.taxa * 100) + '%';
+const deco = /[?&]dec=1/.test(location.search);   /* vindo da área das decoradoras: encaixe urgente sem taxa */
 const st = { pacote: null, data: '', urgente: false, ocup: null, falhou: false };
 let cal = null;
 
@@ -229,6 +238,7 @@ let cal = null;
    s + h = serviço combinado e horas na agenda (ex.: s=Consultoria para eventos&h=2)
    u=1 = mostra só o serviço do link (sem a lista de pacotes) · r = referência do Balcão */
 const q = new URLSearchParams(location.search);
+if(deco) $('taxaDica').textContent = 'sem taxa adicional para você: é o benefício de decoradora parceira (1 encaixe por mês).';
 if(q.get('n')) $('nome').value = q.get('n').slice(0, 80);
 if(q.get('f')) $('festa').value = q.get('f').slice(0, 100);
 
@@ -246,7 +256,7 @@ function resumo(){
   const el = $('agendaResumo');
   if(!st.data){ el.style.display = 'none'; return; }
   el.textContent = `Data desejada: ${formatarChave(st.data)}.`
-    + (st.urgente ? ` Encaixe urgente: há taxa de ${taxaTxt} sobre o valor do pacote, que combinamos com você.` : '')
+    + (st.urgente ? (deco ? ' Encaixe urgente: sem taxa para decoradoras parceiras (1 por mês), a gente confirma com você.' : ` Encaixe urgente: há taxa de ${taxaTxt} sobre o valor do pacote, que combinamos com você.`) : '')
     + ' A data só fica reservada depois da nossa confirmação.';
   el.className = 'agenda-resumo' + (st.urgente ? ' urgente' : '');
   el.style.display = 'block';
@@ -261,11 +271,11 @@ function usarCalendario(){
       getDia: (k, d) => {
         if(!st.pacote || !st.ocup) return { estado: 'indisponivel', selecionavel: false };
         const r = statusProjeto(st.pacote.horas, d, st.ocup);
-        return { estado: r.estado, selecionavel: r.selecionavel, titulo: r.estado === 'urgente' ? 'Encaixe urgente (+' + taxaTxt + ')' : '' };
+        return { estado: r.estado, selecionavel: r.selecionavel, titulo: r.estado === 'urgente' ? (deco ? 'Encaixe urgente (sem taxa)' : 'Encaixe urgente (+' + taxaTxt + ')') : '' };
       },
       legenda: [
         { estado: 'livre', texto: 'Disponível' },
-        { estado: 'urgente', texto: 'Encaixe urgente (+' + taxaTxt + ')' },
+        { estado: 'urgente', texto: deco ? 'Encaixe urgente (sem taxa para você)' : 'Encaixe urgente (+' + taxaTxt + ')' },
         { estado: 'indisponivel', texto: 'Indisponível' }
       ],
       onSelect: (k) => { st.data = k; st.urgente = estadoDe(k).urgente; resumo(); }
@@ -300,6 +310,12 @@ if(p0){
   if(r){ r.checked = true; escolherPacote(p0); }
 }
 
+/* dentro da área das decoradoras: avisa a página-mãe a altura, para o quadro não ter barra de rolagem */
+if(window.parent !== window && /[?&]embed=1/.test(location.search)){
+  const avisar = () => parent.postMessage({ fabulaAltura: Math.ceil(document.body.getBoundingClientRect().height) }, location.origin);
+  new ResizeObserver(avisar).observe(document.body); window.addEventListener('load', avisar);
+}
+
 /* ------------------------- envio ------------------------- */
 $('remForm').addEventListener('submit', async function(e){
   e.preventDefault();
@@ -317,12 +333,13 @@ $('remForm').addEventListener('submit', async function(e){
 
   const campos = [
     ['Nome', nome],
+    ['Origem', (q.get('o') || '').slice(0, 60)],
     ['E-mail ou WhatsApp', contato],
     ['Festa ou projeto', $('festa').value.trim()],
     ['Referência (Balcão)', ref],
     ['Serviço', st.pacote.nome],
     ['Data desejada', dataTxt],
-    ['Encaixe urgente', calendarioAtivo ? (st.urgente ? `Sim (+${taxaTxt} sobre o pacote)` : 'Não') : ''],
+    ['Encaixe urgente', calendarioAtivo ? (st.urgente ? (deco ? 'Sim (sem taxa: benefício de decoradora, 1 por mês)' : `Sim (+${taxaTxt} sobre o pacote)`) : 'Não') : ''],
     ['Mensagem', $('mensagem').value.trim()]
   ].filter(c => c[1]);
   const mostraOk = () => { this.style.display = 'none'; $('successMsg').classList.add('show'); window.scrollTo({ top: 0, behavior: 'smooth' }); };

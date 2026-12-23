@@ -6,5 +6,6 @@ Disallow: /painel-agenda.html
 Disallow: /aprovacao/
 Disallow: /remarcacao.html
 Disallow: /agendar.html
+Disallow: /decoradoras.html
 
 Sitemap: https://fabuladigital.com.br/sitemap.xml
