@@ -109,7 +109,12 @@
   .calc .btn{ margin-top:18px; }
 
   /* agenda */
-  #quadroAgenda{ width:100%; border:0; display:block; min-height:520px; background:transparent; }
+  .agenda-card{ background:#fff; border-radius:24px; padding:26px 28px; box-shadow:0 8px 26px rgba(95,88,196,.07); max-width:560px; }
+  .agenda-card select{ width:100%; margin-top:6px; padding:12px 16px; border-radius:14px; border:1.5px solid var(--placeholder-border); font:600 .92rem 'Quicksand',sans-serif; color:var(--ink); background:#fff; }
+  .agenda-card .fcal{ max-width:100%; }
+  .agenda-card .fcal-sem, .agenda-card .fcal-grid{ grid-template-columns:repeat(7,minmax(0,1fr)); }
+  .agenda-card .fcal-dia{ min-height:0; }
+  @media(max-width:820px){ .agenda-card{ padding:20px 16px; } }
 
   /* editor */
   .editor{ background:#fff; border-radius:24px; padding:28px; box-shadow:0 8px 26px rgba(95,88,196,.07); }
@@ -208,8 +213,19 @@
 
     <section id="p-agenda">
       <h1>Agenda</h1>
-      <p class="intro">Escolha o serviço e veja as datas disponíveis. A data só fica reservada depois que a gente confirmar com você.</p>
-      <iframe id="quadroAgenda" title="Agenda da Fábula Digital" loading="lazy"></iframe>
+      <p class="intro">Veja as datas disponíveis para entrega. Para pedir uma data, solicite o orçamento ou fale com a Mônica: a data só fica reservada depois da confirmação.</p>
+      <div class="agenda-card">
+        <label class="dica" for="agServico" style="font-weight:700;">Ver datas para</label>
+        <select id="agServico"></select>
+        <div id="calHub" style="margin-top:16px;"></div>
+        <p class="dica" style="margin-top:12px;">Dias em amarelo são encaixes urgentes: para decoradoras parceiras, sem taxa (1 por mês). Dias riscados não estão disponíveis.</p>
+        <p class="aviso ok" id="agResumo" hidden></p>
+        <p class="aviso erro" id="agFalha" hidden>Não consegui carregar a agenda agora. Tente de novo em instantes ou chame a Mônica no WhatsApp.</p>
+      </div>
+      <div class="cta">
+        <a class="btn" href="orcamento.html">Solicite seu orçamento</a>
+        <a class="btn sec" id="zapAgenda" href="#" target="_blank" rel="noopener">Fale comigo no WhatsApp</a>
+      </div>
     </section>
 
     <section id="p-editar">
@@ -239,6 +255,8 @@
 
 <script type="module">
 import { auth, db } from './assets/firebase-config.js';
+import { criarCalendario } from './assets/calendario.js';
+import { CONFIG as AGENDA, buscarAgenda, statusProjeto, formatarChave } from './assets/agenda.js';
 import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc, setDoc, serverTimestamp, getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -430,15 +448,35 @@ function prepararCalculadora(){
 }
 ['cLarg', 'cAlt', 'cQtd'].forEach(id => $(id).addEventListener('input', calcular));
 
-/* ------------------------------ agenda ------------------------------ */
-function abrirAgenda(){
-  const f = $('quadroAgenda');
-  if(!f.getAttribute('src')) f.src = 'agendar.html?embed=1&dec=1&o=' + encodeURIComponent('Área das decoradoras') + '&n=' + encodeURIComponent(st.nome || '');
+/* ------------------------------ agenda (só consulta) ------------------------------ */
+const ag = { cal: null, ocup: null, falhou: false, servico: null, data: '' };
+const servicosAgenda = [{ id: 'outro', nome: 'Projeto geral (a partir de 8 horas)', horas: AGENDA.outroProjeto.horas }].concat(AGENDA.pacotes.map(p => ({ id: p.id, nome: p.nome, horas: p.horas })));
+function resumoAgenda(){
+  const el = $('agResumo');
+  if(!ag.data){ el.hidden = true; return; }
+  const urg = statusProjeto(ag.servico.horas, new Date(ag.data + 'T12:00:00'), ag.ocup).urgente;
+  el.textContent = formatarChave(ag.data) + ': ' + (urg ? 'encaixe urgente (sem taxa para você, 1 por mês).' : 'data disponível.') + ' Para pedir, solicite o orçamento ou chame a Mônica.';
+  el.hidden = false;
+  $('zapAgenda').href = zap('Olá! Sou decoradora parceira (' + st.nome + '). Quero saber sobre a data ' + ag.data.split('-').reverse().join('/') + ' para um projeto.');
 }
-window.addEventListener('message', (e) => {
-  if(e.origin !== location.origin || !e.data || typeof e.data.fabulaAltura !== 'number') return;
-  $('quadroAgenda').style.height = Math.max(520, e.data.fabulaAltura + 8) + 'px';
-});
+async function abrirAgenda(){
+  const sel = $('agServico');
+  if(!sel.options.length){
+    sel.innerHTML = servicosAgenda.map(x => '<option value="' + esc(x.id) + '">' + esc(x.nome) + '</option>').join('');
+    sel.addEventListener('change', () => { ag.servico = servicosAgenda.find(x => x.id === sel.value); ag.data = ''; if(ag.cal){ ag.cal.selecionar(null); ag.cal.atualizar(); } resumoAgenda(); });
+    ag.servico = servicosAgenda[0];
+    $('zapAgenda').href = zap('Olá! Sou decoradora parceira (' + st.nome + '). Quero saber sobre datas na agenda.');
+  }
+  if(ag.cal) return;
+  try{ ag.ocup = await buscarAgenda('projetos'); }catch(err){ console.warn('Agenda: não consegui ler.', err); ag.falhou = true; }
+  if(ag.falhou){ $('agFalha').hidden = false; return; }
+  ag.cal = criarCalendario($('calHub'), {
+    getDia: (k, d) => { const r = statusProjeto(ag.servico.horas, d, ag.ocup); return { estado: r.estado, selecionavel: r.selecionavel, titulo: r.estado === 'urgente' ? 'Encaixe urgente (sem taxa para você)' : '' }; },
+    legenda: [{ estado: 'livre', texto: 'Disponível' }, { estado: 'urgente', texto: 'Encaixe urgente' }, { estado: 'indisponivel', texto: 'Indisponível' }],
+    onSelect: (k) => { ag.data = k; resumoAgenda(); }
+  });
+  ag.cal.atualizar();
+}
 
 /* ------------------------------ editor (só administradora) ------------------------------ */
 function preencherEditor(){
