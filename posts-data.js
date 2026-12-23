@@ -15,6 +15,8 @@
    - title: título do post
    - excerpt: resumo curto (aparece nos cards)
    - category: categoria (aparece como etiqueta colorida)
+   - local: (opcional) cidade e estado da festa, ex.: "Aracaju, SE". Cria a etiqueta de local
+     e o reunidor em blog-todos.html?local=Aracaju%2C%20SE (use sempre o mesmo texto nos posts da mesma cidade)
    - date: data no formato AAAA-MM-DD (usada só pra ordenar)
    - dateLabel: data já formatada do jeito que você quer mostrar
    - readTime: tempo estimado de leitura
@@ -51,10 +53,11 @@ const posts = [
     title: "Lulududu's Enchanted Library: como nasce uma festa autoral",
     excerpt: "Do conceito às embalagens: o passo a passo da identidade criada para o aniversário de 2 anos de Luísa e Eduardo.",
     category: "Bastidores",
+    local: "Aracaju, SE",
     destaque: true,
     date: "2026-12-19",
     dateLabel: "19 de dezembro de 2026",
-    readTime: "4 min de leitura",
+    readTime: "3 min de leitura",
     image: "imagens/blog/livraria-capa.jpg",
     url: "post-livraria-encantada.html"
   }

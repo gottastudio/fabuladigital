@@ -115,6 +115,31 @@
   header nav a:hover{ color:#5F58C4; }
 </style>
 <style id="rodape-legal">.rodape-legal{ display:block; margin-top:6px; font-size:.8rem; opacity:.9; }</style>
+<style id="post-extras">
+  /* topo: botão voltar à esquerda, etiquetas (categoria + local) no centro */
+  .head-top{ max-width:1000px; margin:50px auto 18px; padding:0 6%; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; }
+  .head-top .tags{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; grid-column:2; }
+  .head-top .tag{ display:inline-block; background:var(--pink); color:var(--ink); font-size:0.72rem; font-weight:700; padding:4px 14px; border-radius:10px; margin:0; text-decoration:none; }
+  .head-top .tag.loc{ background:var(--mint); display:inline-flex; align-items:center; gap:5px; }
+  .head-top .tag.loc svg{ width:11px; height:11px; fill:currentColor; }
+  .head-top a.tag.loc:hover{ filter:brightness(.96); text-decoration:underline; }
+  .article-head{ margin-top:0 !important; }
+  .voltar{ display:inline-flex; align-items:center; gap:6px; background:var(--bg-tint); border:1px solid var(--placeholder-border); border-radius:16px; padding:7px 14px; font-size:0.78rem; color:var(--purple); text-decoration:none; font-weight:700; }
+  .voltar:hover{ background:#ECE8FC; }
+  .head-top .voltar{ grid-column:1; justify-self:start; }
+  article p a{ color:var(--purple); font-weight:600; }
+  .voltar-fim{ max-width:1000px; margin:0 auto 60px; padding:0 6%; }
+  .share{ margin-bottom:24px !important; }
+  @media(max-width:640px){
+    .head-top{ display:block; margin-top:34px; }
+    .head-top .tags{ margin-top:14px; }
+  }
+  /* autor: nome sublinhado com janelinha */
+  .autor{ position:relative; display:inline-block; color:var(--purple); font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:help; }
+  .autor-tip{ position:absolute; bottom:calc(100% + 10px); left:0; background:var(--ink); color:#fff; padding:10px 14px; border-radius:12px; font-family:'Quicksand',sans-serif; font-style:normal; font-weight:500; font-size:0.78rem; width:220px; text-align:left; line-height:1.4; text-decoration:none; opacity:0; visibility:hidden; transition:opacity .18s; pointer-events:none; z-index:20; }
+  .autor-tip::after{ content:''; position:absolute; top:100%; left:22px; border:6px solid transparent; border-top-color:var(--ink); }
+  .autor:hover .autor-tip, .autor:focus .autor-tip, .autor.active .autor-tip{ opacity:1; visibility:visible; }
+</style>
 </head>
 <body>
 
@@ -130,10 +155,14 @@
   <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
 </header>
 
+<div class="head-top">
+  <a class="voltar" href="blog.html">← Voltar ao blog</a>
+  <div class="tags"><span class="tag">Novidades</span></div>
+</div>
+
 <div class="article-head">
-  <span class="tag">Novidades</span>
   <h1>Um novo lugar para a sua história</h1>
-  <div class="meta">Por Mônica Oliveira · 19 de dezembro de 2026 · 2 min de leitura</div>
+  <div class="meta">Por <span class="autor" tabindex="0" role="button" aria-describedby="autorTip">Mônica Oliveira<span class="autor-tip" id="autorTip" role="tooltip">Mônica Oliveira, designer e proprietária da Fábula Digital.</span></span> · 19 de dezembro de 2026 · 2 min de leitura</div>
 </div>
 
 <div class="cover">
@@ -165,6 +194,8 @@
   <a href="https://wa.me/?text=Um%20novo%20lugar%20para%20a%20sua%20hist%C3%B3ria%20https%3A%2F%2Ffabuladigital.com.br%2Fpost-novo-site.html" target="_blank" rel="noopener">WhatsApp</a>
   <a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Ffabuladigital.com.br%2Fpost-novo-site.html&media=https%3A%2F%2Ffabuladigital.com.br%2Fimagens%2Fblog%2Fnovo-site-capa.jpg&description=Um%20novo%20lugar%20para%20a%20sua%20hist%C3%B3ria" target="_blank" rel="noopener">Pinterest</a>
 </div>
+
+<div class="voltar-fim"><a class="voltar" href="blog.html">← Voltar ao blog</a></div>
 
 
 <section class="cta">
@@ -207,6 +238,15 @@
 </script>
 
 <script src="assets/protecao-imagens.js" defer></script>
+<script>
+  /* toque/clique no nome do autor abre a janelinha (no desktop já abre ao passar o mouse) */
+  (function(){
+    var a = document.querySelector('.autor'); if(!a) return;
+    a.addEventListener('click', function(e){ e.stopPropagation(); a.classList.toggle('active'); });
+    document.addEventListener('click', function(){ a.classList.remove('active'); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') a.classList.remove('active'); });
+  })();
+</script>
 <script src="assets/analytics.js" defer></script>
 </body>
 </html>

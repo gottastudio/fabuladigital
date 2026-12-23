@@ -47,6 +47,9 @@
   .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:1100px; margin:0 auto; padding:0 6% 90px;}
   .post .ph-img{ aspect-ratio:4/3; margin-bottom:14px;}
   .post .tag{ font-size:0.68rem; font-weight:700; color:var(--purple); text-transform:uppercase; letter-spacing:.03em;}
+  .locais{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin-top:16px; font-size:.82rem; color:#8A7FC0; }
+  .locais a{ background:var(--mint); color:var(--ink); border-radius:12px; padding:4px 14px; font-weight:700; text-decoration:none; font-size:.75rem; }
+  .locais a:hover{ text-decoration:underline; }
   .post h3{ font-size:0.98rem; color:var(--ink); margin:6px 0 8px;}
   .post p{ font-size:0.85rem; color:#4A3F7C;}
   .post a{ color:inherit; text-decoration:none;}
@@ -105,23 +108,42 @@
 <script src="posts-data.js"></script>
 <script>
   // ?categoria=Freebie mostra só os posts dessa categoria (usado pelo link da bio)
-  const cat = new URLSearchParams(location.search).get('categoria');
+  // ?local=Aracaju%2C%20SE mostra só as festas daquele lugar (etiqueta de local dos posts)
+  const params = new URLSearchParams(location.search);
+  const cat = params.get('categoria'), local = params.get('local');
   const NOMES = { 'Freebie': 'freebies' };
+  const intro = document.querySelector('.intro');
+  const verTodos = '<p style="margin-top:10px;font-size:.9rem;"><a href="blog-todos.html" style="color:#7D79D8;font-weight:700;">Ver todos os posts</a></p>';
   let sorted = [...posts].sort((a,b) => new Date(b.date) - new Date(a.date));
   if(cat){
     const filtrados = sorted.filter(p => p.category === cat);
     if(filtrados.length){
       sorted = filtrados;
-      document.querySelector('.intro h1').innerHTML = 'Todos os <em>' + (NOMES[cat] || cat.toLowerCase()) + '</em>';
+      intro.querySelector('h1').innerHTML = 'Todos os <em>' + (NOMES[cat] || cat.toLowerCase()) + '</em>';
       document.title = (NOMES[cat] ? NOMES[cat].charAt(0).toUpperCase() + NOMES[cat].slice(1) : cat) + ' · Contos de Fábula · Fábula Digital';
-      document.querySelector('.intro').insertAdjacentHTML('beforeend', '<p style="margin-top:10px;font-size:.9rem;"><a href="blog-todos.html" style="color:#7D79D8;font-weight:700;">Ver todos os posts</a></p>');
+      intro.insertAdjacentHTML('beforeend', verTodos);
+    }
+  } else if(local){
+    const filtrados = sorted.filter(p => p.local === local);
+    if(filtrados.length){
+      sorted = filtrados;
+      const cidade = local.split(',')[0].trim();
+      intro.querySelector('h1').innerHTML = 'Festas em <em>' + cidade + '</em>';
+      document.title = 'Festas em ' + cidade + ' · Contos de Fábula · Fábula Digital';
+      intro.insertAdjacentHTML('beforeend', verTodos);
+    }
+  } else {
+    // sem filtro: mostra os lugares que já têm post, para navegar por local
+    const locais = [...new Set(sorted.filter(p => p.local).map(p => p.local))];
+    if(locais.length){
+      intro.insertAdjacentHTML('beforeend', '<div class="locais"><span>Por local:</span>' + locais.map(l => '<a href="blog-todos.html?local=' + encodeURIComponent(l) + '">' + l + '</a>').join('') + '</div>');
     }
   }
   document.getElementById('allPosts').innerHTML = sorted.map(p => `
     <div class="post">
       <a href="${p.url}">
         <img class="ph-img" src="${p.image}" alt="Capa do post ${p.title}">
-        <span class="tag">${p.category}</span>
+        <span class="tag">${p.category}</span>${p.local ? '<span class="tag"> · ' + p.local + '</span>' : ''}
         <h3>${p.title}</h3>
         <p>${p.excerpt}</p>
       </a>
