@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programas de vantagens · Fábula Digital</title>
+<meta name="description" content="Clube das Fabulosas, Amiga Festeira e Memórias Fabulosas: os programas de desconto da Fábula Digital.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7D79D8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/okg3dcg.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7D79D8; --blue:#B3DBFF; --lavender:#BDB7FF; --pink:#F1B3FF; --mint:#C2F9DC;
+    --ink:#3B2E73; --bg-tint:#F6F4FE; --white:#FFFFFF; --soft:#8A7FC0; --rosa-texto:#CE96DB;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Quicksand',sans-serif; color:var(--ink); background:linear-gradient(180deg,#F6F4FE 0%,#FFFFFF 38%); line-height:1.6; }
+  em{ font-family:'guyot-headline','Guyot Headline','Playfair Display',serif; font-style:italic; font-weight:600; color:var(--rosa-texto); }
+  a{ color:var(--purple); }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 6%; }
+
+  header{ padding:20px 6% 0; text-align:center; }
+  header img{ height:46px; width:auto; filter:drop-shadow(0 2px 5px rgba(95,88,196,.28)); }
+
+  .hero{ text-align:center; padding:34px 0 26px; }
+  .hero h1{ font-size:clamp(1.9rem,5vw,2.9rem); line-height:1.15; color:var(--purple); margin-bottom:14px; }
+  .hero p{ max-width:560px; margin:0 auto; color:var(--soft); font-weight:600; font-size:1.05rem; }
+
+  .resumo{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:8px 0 46px; }
+  .resumo a{ background:#fff; border-radius:22px; padding:20px 18px; text-decoration:none; color:var(--ink); box-shadow:0 8px 26px rgba(95,88,196,.09); transition:transform .15s; display:block; }
+  .resumo a:hover{ transform:translateY(-3px); }
+  .resumo b{ display:block; font-size:1.7rem; color:var(--purple); line-height:1.2; }
+  .resumo strong{ display:block; font-size:.98rem; margin:4px 0 2px; }
+  .resumo span{ font-size:.82rem; color:var(--soft); font-weight:600; }
+
+  .prog{ border-radius:30px; padding:40px 38px; margin-bottom:26px; scroll-margin-top:20px; }
+  .prog.a{ background:#EEEBFF; } .prog.b{ background:#FBEEFF; } .prog.c{ background:#E8FBF2; }
+  .tag{ display:inline-block; background:#fff; color:var(--purple); font-weight:700; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; border-radius:20px; padding:5px 14px; margin-bottom:14px; }
+  .prog h2{ font-size:clamp(1.6rem,4vw,2.2rem); line-height:1.2; color:var(--purple); margin-bottom:8px; }
+  .prog .lead{ font-size:1.05rem; font-weight:600; max-width:620px; margin-bottom:26px; }
+  .prog h3{ font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); margin:26px 0 12px; }
+
+  .passos{ list-style:none; display:grid; gap:12px; counter-reset:p; }
+  .passos li{ counter-increment:p; display:flex; gap:14px; align-items:flex-start; background:rgba(255,255,255,.75); border-radius:18px; padding:14px 18px; font-weight:600; font-size:.96rem; }
+  .passos li > span{ flex:1; }
+  .passos li::before{ content:counter(p); flex:0 0 30px; height:30px; border-radius:50%; background:var(--purple); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.9rem; }
+
+  .niveis{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .nv{ background:#fff; border-radius:20px; padding:18px; }
+  .nv b{ font-size:1.8rem; color:var(--purple); display:block; line-height:1.2; }
+  .nv strong{ font-size:.92rem; display:block; margin:2px 0 4px; }
+  .nv span{ font-size:.84rem; color:var(--soft); font-weight:600; display:block; }
+  .lista{ list-style:none; display:grid; gap:10px; }
+  .lista li{ background:rgba(255,255,255,.75); border-radius:16px; padding:12px 16px 12px 44px; position:relative; font-weight:600; font-size:.94rem; }
+  .lista li::before{ content:'✦'; position:absolute; left:17px; top:11px; color:var(--rosa-texto); }
+  .lista small{ display:block; font-weight:500; color:var(--soft); font-size:.84rem; }
+  .nota{ margin-top:16px; font-size:.86rem; color:var(--soft); font-weight:600; line-height:1.55; }
+  .cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .btn{ display:inline-block; border-radius:26px; background:var(--purple); color:#fff; font:700 .94rem 'Quicksand',sans-serif; padding:14px 28px; text-decoration:none; text-align:center; }
+  .btn:hover{ background:#6C68C9; }
+  .btn.sec{ background:#fff; color:var(--purple); border:1.5px solid var(--purple); }
+  .btn.sec:hover{ background:var(--bg-tint); }
+
+  .regras{ margin:30px 0 56px; font-size:.84rem; color:var(--soft); font-weight:600; text-align:center; }
+  .termos-wrap{ text-align:center; margin:-40px 0 56px; font-size:.84rem; }
+  .termos{ position:relative; display:inline-block; color:var(--purple); font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:help; }
+  .termos-tip{ position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:14px 16px 12px; border-radius:14px; font-family:'Quicksand',sans-serif; font-weight:500; font-size:.78rem; width:min(380px,88vw); text-align:left; line-height:1.45; text-decoration:none; opacity:0; visibility:hidden; transition:opacity .18s; pointer-events:none; z-index:20; }
+  .termos-tip::after{ content:''; position:absolute; top:100%; left:50%; margin-left:-6px; border:6px solid transparent; border-top-color:var(--ink); }
+  .termos-tip b{ display:block; font-size:.86rem; margin-bottom:6px; }
+  .termos-tip ul{ list-style:disc; padding-left:16px; display:grid; gap:6px; }
+  .termos:hover .termos-tip, .termos:focus .termos-tip, .termos.active .termos-tip{ opacity:1; visibility:visible; }
+  footer{ background:var(--bg-tint); text-align:center; padding:34px 6% 44px; font-size:.85rem; color:#8A7FC0; }
+  .rodape-legal{ display:block; margin-top:6px; font-size:.8rem; opacity:.9; }
+  footer nav{ margin-top:16px; } footer nav a{ color:#7A6FB0; margin:0 10px; text-decoration:underline; font-weight:400; }
+
+  @media(max-width:760px){
+    .resumo, .niveis{ grid-template-columns:1fr; }
+    .prog{ padding:30px 20px; border-radius:24px; }
+    .btn{ width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<header><a href="index.html" aria-label="Fábula Digital"><img src="assets/icone-fabula-roxo.png" alt="Fábula Digital" width="28" height="46"></a></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Vantagens para quem faz festa <em>com a gente</em></h1>
+    <p>Três jeitos de ganhar desconto na Fábula Digital. Escolha o que combina com você.</p>
+  </section>
+
+  <nav class="resumo" aria-label="Programas">
+    <a href="#clube"><b>até 15%</b><strong>Clube das Fabulosas</strong><span>Para decoradoras</span></a>
+    <a href="#amiga"><b>5% + 5%</b><strong>Amiga Festeira</strong><span>Para quem indica uma amiga</span></a>
+    <a href="#memorias"><b>5%</b><strong>Memórias Fabulosas</strong><span>Para quem compartilha as fotos da festa</span></a>
+  </nav>
+
+  <!-- ===== 1. CLUBE DAS FABULOSAS ===== -->
+  <section class="prog a" id="clube">
+    <span class="tag">Para decoradoras</span>
+    <h2>Clube das <em>Fabulosas</em></h2>
+    <p class="lead">Descontos que crescem a cada pedido e uma área exclusiva para facilitar o seu dia a dia com a Fábula.</p>
+
+    <h3>Como funciona</h3>
+    <ol class="passos">
+      <li><span>Chame a gente no WhatsApp e faça o seu cadastro.</span></li>
+      <li><span>Você recebe o acesso à área exclusiva do Clube, com login próprio.</span></li>
+      <li><span>O desconto entra sozinho nos seus orçamentos e sobe conforme os seus pedidos aprovados.</span></li>
+    </ol>
+
+    <h3>Seu desconto</h3>
+    <div class="niveis">
+      <div class="nv"><b>5%</b><strong>Nível 1</strong><span>Decoradora cadastrada. Percentual fixo, que não muda.</span></div>
+      <div class="nv"><b>10%</b><strong>Nível 2</strong><span>1 pedido aprovado nos últimos 30 dias.</span></div>
+      <div class="nv"><b>15%</b><strong>Nível 3</strong><span>2 ou mais pedidos aprovados nos últimos 30 dias.</span></div>
+    </div>
+    <p class="nota">Passou 30 dias sem pedido, o desconto volta para 5%. Antes de vencer, a gente te avisa por e-mail.</p>
+
+    <h3>Também no Clube</h3>
+    <ul class="lista">
+      <li>Encaixe urgente sem taxa<small>1 por mês, em qualquer nível.</small></li>
+      <li>Catálogo com os valores para decoradoras<small>Para consultar quando quiser.</small></li>
+      <li>Calculadora de metragem<small>Para painel e adesivo de chão.</small></li>
+      <li>Agenda com as datas disponíveis<small>Para planejar as entregas dos seus eventos.</small></li>
+      <li>Cupom com o seu nome<small>10% de desconto nos nossos kits digitais e impressos. Você pode usar e também passar para as suas clientes.</small></li>
+    </ul>
+
+    <div class="cta">
+      <a class="btn" href="https://wa.me/5521997787956?text=Ol%C3%A1%21%20Sou%20decoradora%20e%20quero%20entrar%20no%20Clube%20das%20Fabulosas." target="_blank" rel="noopener">Quero entrar no Clube</a>
+    </div>
+  </section>
+
+  <!-- ===== 2. AMIGA FESTEIRA ===== -->
+  <section class="prog b" id="amiga">
+    <span class="tag">Para quem indica</span>
+    <h2>Amiga <em>Festeira</em></h2>
+    <p class="lead">Indicou a Fábula para uma amiga? As duas ganham 5% de desconto.</p>
+
+    <h3>Como funciona</h3>
+    <ol class="passos">
+      <li><span>Conte para uma amiga que vai fazer uma festa com a Fábula Digital.</span></li>
+      <li><span>Ao pedir o orçamento, ela informa o seu número de WhatsApp no campo do formulário.</span></li>
+      <li><span>Quando o orçamento é aprovado, <b>ela ganha 5% de desconto no pacote</b> e <b>você ganha 5% de desconto no seu próximo pedido</b>.</span></li>
+    </ol>
+    <p class="nota">O desconto ficará registrado no seu cadastro. Indique quantas amigas quiser, o desconto é cumulativo.</p>
+
+    <div class="cta">
+      <a class="btn" href="orcamento.html">Fui indicada: pedir orçamento</a>
+      <a class="btn sec" href="https://wa.me/5521997787956?text=Ol%C3%A1%21%20Quero%20indicar%20uma%20amiga%20para%20a%20F%C3%A1bula%20Digital%20%28Amiga%20Festeira%29." target="_blank" rel="noopener">Quero indicar uma amiga</a>
+    </div>
+  </section>
+
+  <!-- ===== 3. MEMÓRIAS FABULOSAS ===== -->
+  <section class="prog c" id="memorias">
+    <span class="tag">Para quem compartilha</span>
+    <h2>Memórias <em>Fabulosas</em></h2>
+    <p class="lead">Compartilhe as fotos da sua festa com a gente e ganhe 5% de desconto.</p>
+
+    <h3>Como funciona</h3>
+    <ol class="passos">
+      <li><span>Depois da festa, mande as fotos pelo WhatsApp.</span></li>
+      <li><span>Eu te envio o termo de autorização de uso de imagem, para você conferir e assinar.</span></li>
+      <li><span>Você ganha 5% de desconto no seu próximo pedido.</span></li>
+    </ol>
+    <p class="nota">Só usarei as fotos enviadas, e apenas depois que você autorizar no termo. Não utilizamos fotos com crianças. Desconto cumulativo com a Amiga Festeira.</p>
+
+    <div class="cta">
+      <a class="btn" href="https://wa.me/5521997787956?text=Ol%C3%A1%21%20Quero%20participar%20das%20Mem%C3%B3rias%20Fabulosas%20e%20compartilhar%20as%20fotos%20da%20minha%20festa." target="_blank" rel="noopener">Quero participar</a>
+    </div>
+  </section>
+
+  <p class="regras">A Amiga Festeira e as Memórias Fabulosas podem ser somadas. Decoradoras e profissionais da área participam do Clube das Fabulosas.<br>Ficou com dúvida? <a href="https://wa.me/5521997787956?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20programas%20de%20vantagens." target="_blank" rel="noopener">Chame a gente no WhatsApp</a>.</p>
+  <div class="termos-wrap"><span class="termos" tabindex="0" role="button" aria-describedby="termosTip">Conheça os termos de uso<span class="termos-tip" id="termosTip" role="tooltip">
+    <b>Termos dos programas</b>
+    <ul>
+      <li>Amiga Festeira e Memórias Fabulosas não valem para decoradoras, designers de evento e papeleiras. O programa de vantagens para profissionais da área é o Clube das Fabulosas.</li>
+      <li>Amiga Festeira: a indicação precisa ser informada ao pedir o orçamento, não vale depois. A indicada deve ser cliente nova, e não vale indicar a si mesma.</li>
+      <li>Os descontos são aplicados depois da aprovação do orçamento, uma vez, no pedido seguinte. Ficam registrados no seu cadastro e valem por 12 meses.</li>
+      <li>Os descontos não são pagos em dinheiro nem podem ser transferidos para outra pessoa.</li>
+      <li>Memórias Fabulosas: o desconto vale pelo envio das fotos e pelo termo de autorização assinado. Enviar fotos não obriga a Fábula a publicá-las, e você pode retirar a autorização quando quiser.</li>
+      <li>Ao informar o WhatsApp de quem indicou, você confirma que ela sabe da indicação. O número é usado só para conferir o desconto.</li>
+      <li>Indicações falsas ou uso indevido cancelam os descontos.</li>
+      <li>Os programas podem mudar ou acabar, sem afetar descontos já registrados.</li>
+    </ul>
+  </span></span></div>
+</main>
+
+<footer>
+  Fábula Digital © Todos os direitos reservados<span class="rodape-legal">CNPJ 44.152.610/0001-86 · Paracambi — RJ</span>
+  <nav><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a></nav>
+</footer>
+
+<script>
+(function(){
+  var t=document.querySelector('.termos'); if(!t) return;
+  var tip=t.querySelector('.termos-tip');
+  t.addEventListener('click',function(e){ e.stopPropagation(); t.classList.toggle('active');
+    if(t.classList.contains('active')){ var r=tip.getBoundingClientRect(); if(r.top<8) window.scrollBy({top:r.top-16,behavior:'smooth'}); } });
+  document.addEventListener('click',function(){ t.classList.remove('active'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') t.classList.remove('active'); });
+})();
+</script>
+<!-- ===== AVISO DE COOKIES (LGPD) ===== -->
+<div id="cookieBanner" class="cookie-banner">
+  <p>Usamos cookies para melhorar sua experiência no site. Ao continuar navegando, você concorda com nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="cookie-btns">
+    <button onclick="cookieConsent('rejected')" class="cookie-btn ghost">Rejeitar</button>
+    <button onclick="cookieConsent('accepted')" class="cookie-btn">Aceitar</button>
+  </div>
+</div>
+<style>
+  .cookie-banner{ position:fixed; left:0; right:0; bottom:0; z-index:200; background:var(--ink,#3B2E73); color:#fff; padding:18px 6%; display:none; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; font-family:'Quicksand',sans-serif; font-size:0.85rem;}
+  .cookie-banner.show{ display:flex;}
+  .cookie-banner a{ color:#fff; text-decoration:underline;}
+  .cookie-btns{ display:flex; gap:10px; flex-shrink:0;}
+  .cookie-btn{ border:none; padding:10px 20px; border-radius:20px; font-weight:700; font-size:0.82rem; cursor:pointer; font-family:'Quicksand',sans-serif;}
+  .cookie-btn:not(.ghost){ background:var(--pink,#F1B3FF); color:var(--ink,#3B2E73);}
+  .cookie-btn.ghost{ background:transparent; border:1.5px solid rgba(255,255,255,.6); color:#fff;}
+  @media(max-width:600px){ .cookie-banner{ flex-direction:column; align-items:flex-start;} }
+</style>
+<script>
+  (function(){
+    var consent = localStorage.getItem('fabula_cookie_consent');
+    if(!consent){ document.getElementById('cookieBanner').classList.add('show'); }
+  })();
+  function cookieConsent(choice){
+    localStorage.setItem('fabula_cookie_consent', choice);
+    document.getElementById('cookieBanner').classList.remove('show');
+  }
+</script>
+
+<script src="assets/protecao-imagens.js" defer></script>
+<script src="assets/analytics.js" defer></script>
+</body>
+</html>
